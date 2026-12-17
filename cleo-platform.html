@@ -1,29 +1,29 @@
 <!doctype html>
 <!--
-  Cleo · Business Network Platform Landing Page (Aeso Technologies Inc.)
+  Cleo · Connected Business Network Platform Landing Page (Aeso Technologies Inc.)
   File: cleo-platform.html (clean URL: /cleo)
   Sibling product page: cleo-edge.html (clean URL: /edge and /)
   Operational app: index.html (clean URL: /app, /login, /signup, /plans)
 
-  Concept: Dithered (real-time Bayer 8x8 ordered dithering) x Apple Liquid Glass (true SVG
-  feDisplacementMap rim refraction) x MindCorpus spatial network & sovereign data dualism.
+  Design synthesis: Mindcorpus organic 3D stippled point-cloud minimalism & pure obsidian
+  void paired with Cleo Edge's floating refractive Liquid Glass capsule, Cleo Sans, real
+  product showcase, and live interactive architecture demonstrations.
 
   Availability honesty:
     - Cleo Edge (POS) is LIVE NOW in Beta (1.4.2-beta.1)
-    - Cleo Reach (CRM), Cleo Flow (BAS Automation), Cleo Core (ERP),
-      Cleo Mesh (System Integration), and Cleo Spark (Cross-cutting AI) are UNRELEASED / IN DEVELOPMENT.
+    - Cleo Reach (CRM), Cleo Flow (BAS), Cleo Core (ERP), Cleo Mesh (System Integration),
+      and Cleo Spark (Cross-cutting AI) are UNRELEASED / IN DEVELOPMENT.
 
   Built on styles/tokens.css (Docs/design/DESIGN_GUIDELINES.md).
   After any edit, run: node tools/update-security.js
 -->
-<html lang="en" data-page="platform">
+<html lang="en" data-page="platform" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121215">
+<meta name="theme-color" content="#000000">
 <title>Cleo · Connected business systems · Aeso</title>
-<meta name="description" content="Cleo by Aeso Technologies Inc. Start today with Cleo Edge (Beta 1.4.2-beta.1), our offline-first POS, as Reach, Flow, Core, Mesh, and Cleo Spark are built on one sovereign ledger.">
+<meta name="description" content="Cleo by Aeso Technologies Inc. Sell offline today with Cleo Edge (Beta 1.4.2-beta.1) while Reach, Flow, Core, Mesh, and Cleo Spark take shape on one sovereign ledger.">
 <link rel="canonical" href="https://cleopos.online/cleo">
 <link rel="preload" href="assets/fonts/HelveticaNeueLight.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/fonts/HelveticaNeueRoman.otf" as="font" type="font/otf" crossorigin>
@@ -37,173 +37,201 @@
 <link rel="stylesheet" href="styles/tokens.css">
 <script src="assets/clean-links.js" defer></script>
 <style>
-/* Cleo Platform Landing · Dithered x Liquid Glass · shared tokens from styles/tokens.css */
-:root {
-  --wrap: min(1200px, calc(100% - 2 * var(--gutter)));
-  --line: var(--separator);
+/* Cleo Platform Landing · Mindcorpus Stipple Minimalism x Apple Liquid Glass */
+:root[data-page="platform"] {
+  color-scheme: dark;
+  --void: #000000;
+  --void-soft: #060608;
+  --surface: #0d0d10;
+  --surface-raised: #141418;
+  --ink: #f5f5f7;
+  --ink-2: #9a9aa2;
+  --ink-3: #63636b;
+  --hairline: rgb(255 255 255 / .13);
+  --hairline-strong: rgb(255 255 255 / .24);
+  --fill-quiet: rgb(255 255 255 / .05);
+  --fill-hover: rgb(255 255 255 / .10);
+  --wrap: min(1240px, calc(100% - 2 * var(--gutter)));
   --mono: var(--font-mono);
-  --t-hero: 500 clamp(2.65rem, 5.4vw, 4.75rem) / 1.02 var(--font);
-  --t-statement: 500 clamp(1.75rem, 3.2vw, 2.85rem) / 1.14 var(--font);
-  --t-h2: 500 clamp(1.95rem, 3.5vw, 3rem) / 1.05 var(--font);
-  --t-h3: 500 1.125rem / 1.3 var(--font);
-  --t-lede: 400 clamp(1.0625rem, 1.25vw, 1.1875rem) / 1.55 var(--font);
-  --t-body: 400 0.9375rem / 1.6 var(--font);
-  --stage-bg: #0e0e11;
-  --stage-surface: #16161b;
-  --stage-border: rgb(255 255 255 / .12);
-  --stage-label: #f5f5f7;
-  --stage-label-2: #a9a9b0;
-  --stage-fill: rgb(255 255 255 / .08);
-  --stage-fill-strong: rgb(255 255 255 / .16);
-  --btn-top-shine: rgb(255 255 255 / .24);
-  --btn-drop: rgb(0 0 0 / .45);
-  --lens-bg-tint: rgb(255 255 255 / .09);
-  --lens-shadow-a: rgb(0 0 0 / .42);
-  --lens-shadow-b: rgb(0 0 0 / .22);
-  --stack-shine: rgb(255 255 255 / .22);
-  --knob-fill: #f9f9fb;
-  --knob-shadow: rgb(0 0 0 / .28);
-  --reactive-bg: #111115;
-  --reactive-ink: #f5f5f7;
-  --reactive-dot: rgb(255 255 255 / .12);
-  --reactive-pre-bg: rgb(255 255 255 / .07);
-  --reactive-pre-border: rgb(255 120 111 / .28);
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --stage-bg: #f8f8fb;
-    --stage-surface: #ffffff;
-    --stage-border: rgb(0 0 0 / .09);
-    --stage-label: #1d1d1f;
-    --stage-label-2: #59595e;
-    --stage-fill: rgb(120 120 128 / .10);
-    --stage-fill-strong: rgb(120 120 128 / .18);
-  }
+  --accent: #d40000;
+  --accent-hover: #ea1515;
+  --accent-text: #ff5b52;
+  --accent-fill: rgb(255 77 69 / .14);
+  --live: #34d399;
+  --live-fill: rgb(52 211 153 / .13);
+  --warn: #f59e0b;
+  --spectrum: linear-gradient(96deg, #ff3b30 0%, #ff9500 24%, #4ade80 50%, #38bdf8 74%, #c084fc 100%);
+  --t-hero: 700 clamp(3rem, 6.2vw, 5.4rem) / 0.96 var(--font);
+  --t-statement: 500 clamp(1.75rem, 3.2vw, 2.75rem) / 1.16 var(--font);
+  --t-h2: 500 clamp(1.9rem, 3.4vw, 2.9rem) / 1.06 var(--font);
+  --t-h3: 500 1.0625rem / 1.35 var(--font);
+  --t-lede: 400 clamp(1rem, 1.2vw, 1.125rem) / 1.58 var(--font);
+  --t-body: 400 0.9375rem / 1.62 var(--font);
+  --t-mono: 500 0.6875rem / 1.4 var(--mono);
+  --glass-bg: rgb(24 24 28 / .58);
+  --glass-bg-thick: rgb(20 20 24 / .74);
+  --glass-rim: rgb(255 255 255 / .19);
+  --glass-catch: rgb(255 255 255 / .09);
+  --glass-inner-shadow: rgb(0 0 0 / .45);
+  --btn-shine: rgb(255 255 255 / .24);
+  --btn-shadow: rgb(0 0 0 / .48);
+  --lens-bg: rgb(255 255 255 / .055);
+  --lens-shadow-a: rgb(0 0 0 / .55);
+  --lens-shadow-b: rgb(0 0 0 / .28);
+  --knob-fill: #f5f5f7;
+  --knob-shadow: rgb(0 0 0 / .38);
+  --dialog-bg: #111114;
+  --dialog-scrim: rgb(0 0 0 / .72);
+  --shot-shadow: rgb(0 0 0 / .65);
+  --switch-off: rgb(255 255 255 / .18);
+  --switch-on: #30d158;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html, body { overflow-x: clip; }
-html { scroll-behavior: smooth; scroll-padding-top: 86px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; min-height: 100vh; color: var(--label); font: var(--t-body); -webkit-font-smoothing: antialiased; position: relative; }
+html, body { overflow-x: clip; background: var(--void); }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--void); color: var(--ink);
+  font: var(--t-body);
+  -webkit-font-smoothing: antialiased;
+}
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; padding: 0; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
 p, h1, h2, h3, h4, figure, ul, ol, dl, dd, pre { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-h1, h2, h3 { text-wrap: balance; font-weight: 500; overflow-wrap: break-word; min-width: 0; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 p { text-wrap: pretty; }
 
 .wrap { width: var(--wrap); margin-inline: auto; }
-.mute { color: var(--label-2); }
+.mute { color: var(--ink-2); }
 .num { font-variant-numeric: tabular-nums; }
+.mono { font: var(--t-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
 .sr-only {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 .skip {
-  position: fixed; left: 16px; top: 12px; z-index: 90;
+  position: fixed; left: 16px; top: 14px; z-index: 90;
   padding: 10px 16px; border-radius: var(--radius-pill);
-  background: var(--bg-raised); color: var(--label); box-shadow: var(--shadow-2);
-  transform: translateY(-180%); transition: transform var(--dur-short) var(--ease-out);
+  background: var(--surface-raised); color: var(--ink); box-shadow: var(--shadow-2);
+  transform: translateY(-200%); transition: transform var(--dur-short) var(--ease-out);
 }
 .skip:focus-visible { transform: translateY(0); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 6px; }
 
-/* ---------- Full-Viewport Animated Bayer-8x8 Dithered Atmospheric Backdrop ---------- */
-.dither-bg {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  width: 100%; height: 100%; display: block;
-  image-rendering: pixelated;
-  opacity: 0.92;
+/* ---------- Liquid Glass Surfaces (Dark Obsidian Specular Refraction) ---------- */
+.lg {
+  position: relative;
+  background: linear-gradient(180deg, rgb(255 255 255 / .08), rgb(255 255 255 / .015) 42%, transparent 65%), var(--glass-bg);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%) var(--refract,);
+  box-shadow: 0 18px 44px -18px var(--btn-shadow), 0 2px 8px -2px rgb(0 0 0 / .4);
 }
-@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  .dither-bg { display: none; }
+.lg::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--glass-catch), inset 0 1px 0 0 var(--glass-rim), inset 0 -10px 24px -16px var(--glass-inner-shadow);
+}
+.lg-thick {
+  position: relative;
+  background: linear-gradient(180deg, rgb(255 255 255 / .07), rgb(255 255 255 / .01) 46%, transparent 70%), var(--glass-bg-thick);
+  -webkit-backdrop-filter: blur(34px) saturate(175%);
+  backdrop-filter: blur(34px) saturate(175%) var(--refract,);
+  box-shadow: 0 28px 64px -26px var(--btn-shadow);
+}
+.lg-thick::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 0 var(--glass-rim);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .lg, .lg-thick { background: var(--surface-raised); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-/* ---------- Buttons, Glass Surfaces & Status Chips ---------- */
+/* ---------- Buttons, Links & Minimal Status Pills ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 46px; padding: 0 22px; border-radius: var(--radius-pill);
-  font: 500 0.9375rem / 1 var(--font); letter-spacing: -0.005em; white-space: nowrap;
-  transition: transform var(--dur-medium) var(--ease-spring), background-color var(--dur-micro) ease, color var(--dur-micro) ease, box-shadow var(--dur-micro) ease;
+  min-height: 44px; padding: 0 20px; border-radius: var(--radius-pill);
+  font: 500 0.9375rem / 1 var(--font); letter-spacing: -0.006em; white-space: nowrap;
+  transition: transform var(--dur-medium) var(--ease-spring), background-color var(--dur-micro) ease, color var(--dur-micro) ease;
 }
 .btn:active { transform: scale(var(--press-scale)); transition-duration: var(--dur-micro); }
 .btn.red {
   background: var(--accent); color: var(--on-accent);
-  box-shadow: inset 0 1px 0 var(--btn-top-shine), 0 8px 20px -10px var(--btn-drop);
+  box-shadow: inset 0 1px 0 var(--btn-shine), 0 8px 20px -10px var(--btn-shadow);
 }
-.btn.glass-btn {
-  color: var(--glass-label);
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-.btn.line { box-shadow: inset 0 0 0 1px var(--line); color: var(--label); }
+.btn.glass-btn { color: var(--ink); }
 .btn.small { min-height: 36px; padding: 0 16px; font-size: 0.875rem; }
 @media (hover: hover) and (pointer: fine) {
   .btn.red:hover { background: var(--accent-hover); transform: translateY(-1px); }
-  .btn.glass-btn:hover, .btn.line:hover { background: var(--fill-strong); transform: translateY(-1px); }
+  .btn.glass-btn:hover { background-color: rgb(36 36 42 / .72); transform: translateY(-1px); }
 }
-.text-link {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 40px; color: var(--accent-text); font: 500 0.9375rem / 1 var(--font);
-  text-underline-offset: 0.2em;
+
+.arrow-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 38px; font: 500 0.9375rem / 1 var(--font); color: var(--ink);
+  transition: color var(--dur-micro) ease;
 }
-.text-link i { font-size: 15px; transition: transform var(--dur-short) var(--ease-out); }
+.arrow-link i { font-size: 15px; color: var(--ink-2); transition: transform var(--dur-short) var(--ease-out), color var(--dur-micro) ease; }
 @media (hover: hover) and (pointer: fine) {
-  .text-link:hover { text-decoration: underline; }
-  .text-link:hover i { transform: translateX(3px); }
+  .arrow-link:hover i { transform: translateX(4px); color: var(--ink); }
 }
 .icon-btn {
-  display: inline-grid; place-items: center; width: 44px; height: 44px;
-  border-radius: 50%; color: var(--label);
+  display: inline-grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 50%; color: var(--ink);
+  transition: background-color var(--dur-micro) ease;
 }
-@media (hover: hover) and (pointer: fine) { .icon-btn:hover { background: var(--fill); } }
+@media (hover: hover) and (pointer: fine) { .icon-btn:hover { background: var(--fill-hover); } }
 
-.chip {
+.tag {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 11px; border-radius: var(--radius-pill);
-  font: 500 0.75rem / 1.15 var(--font); white-space: nowrap;
+  padding: 4px 10px; border-radius: var(--radius-pill);
+  font: 500 0.72rem / 1.15 var(--font); letter-spacing: 0.01em; white-space: nowrap;
 }
-.chip.live { background: var(--success-fill); color: var(--success); }
-.chip.dev { background: var(--fill); color: var(--label-2); }
-.chip.spark { background: var(--accent-fill); color: var(--accent-text); }
+.tag.live { background: var(--live-fill); color: var(--live); }
+.tag.dev { background: var(--fill-quiet); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--hairline); }
+.tag.spark { background: var(--accent-fill); color: var(--accent-text); }
 
-/* ---------- Floating Liquid Glass Capsule Navigation (Exact Match to cleo-edge.html) ---------- */
-.nav-wrap { position: sticky; top: 12px; margin-top: 12px; z-index: 60; }
+/* ---------- Floating Refractive Liquid Glass Capsule Navigation ---------- */
+.nav-wrap {
+  position: fixed; top: 14px; left: 0; right: 0; z-index: 60;
+  pointer-events: none;
+}
 .nav-bar {
+  pointer-events: auto;
   width: var(--wrap); margin-inline: auto;
   border-radius: var(--radius-pill);
   transition: box-shadow var(--dur-short) ease;
 }
-.nav-bar.glass::before { display: block; }
-.nav-bar[data-scrolled] { box-shadow: var(--shadow-3); }
-.nav { display: flex; align-items: center; gap: 14px; padding: 0 10px 0 22px; height: 58px; }
-.brand { display: inline-flex; align-items: center; gap: 7px; color: var(--glass-label); }
+.nav-bar[data-scrolled] { box-shadow: 0 24px 54px -18px rgb(0 0 0 / .75); }
+.nav { display: flex; align-items: center; gap: 12px; padding: 0 10px 0 22px; height: 58px; }
+.brand { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
 .brand img { height: 22px; width: auto; }
 .brand .word {
   display: block; height: 13px; aspect-ratio: 1890 / 746; background: currentColor;
   -webkit-mask: url("assets/brand/cleo-wordmark.svg") center / contain no-repeat;
   mask: url("assets/brand/cleo-wordmark.svg") center / contain no-repeat;
 }
-.nav-links { display: flex; align-items: center; gap: 2px; margin-left: 26px; }
+.nav-links { display: flex; align-items: center; gap: 2px; margin-left: 24px; }
 .nav-links a {
   padding: 8px 13px; border-radius: var(--radius-pill);
-  font: 500 0.875rem / 1 var(--font); color: var(--glass-label-2);
+  font: 500 0.875rem / 1 var(--font); color: var(--ink-2);
   transition: color var(--dur-micro) ease, background-color var(--dur-micro) ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .nav-links a:hover { color: var(--glass-label); background: var(--fill); }
+  .nav-links a:hover { color: var(--ink); background: var(--fill-quiet); }
 }
 .nav-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .signin {
   padding: 8px 13px; border-radius: var(--radius-pill);
-  font: 500 0.875rem / 1 var(--font); color: var(--glass-label-2);
+  font: 500 0.875rem / 1 var(--font); color: var(--ink-2);
   transition: color var(--dur-micro) ease;
 }
-@media (hover: hover) and (pointer: fine) { .signin:hover { color: var(--glass-label); } }
+@media (hover: hover) and (pointer: fine) { .signin:hover { color: var(--ink); } }
 .menu-btn { display: none; }
 .mobile-nav {
+  pointer-events: auto;
   position: absolute; left: var(--gutter); right: var(--gutter); top: 68px;
   display: grid; gap: 2px; padding: 8px; border-radius: var(--radius-xl);
 }
@@ -211,502 +239,475 @@ p { text-wrap: pretty; }
 .mobile-nav a { padding: 14px 16px; border-radius: var(--radius-md); font: 500 1.0625rem / 1.2 var(--font); }
 @media (max-width: 899px) { .nav-links, .signin { display: none; } .menu-btn { display: inline-grid; } }
 
-/* ---------- Act I: Asymmetric Sculptural Hero (Zero Top Pill!) ---------- */
+/* ---------- ACT I: Pure-Void Mindcorpus Stippled Point-Cloud Hero ---------- */
 .hero {
   position: relative;
-  min-height: min(calc(100dvh - 82px), 840px);
-  display: grid; align-items: center;
-  padding-block: clamp(32px, 5vh, 64px) clamp(44px, 7vh, 84px);
-}
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr);
-  gap: clamp(28px, 4.5vw, 60px);
-  align-items: center;
-}
-.hero-copy { display: grid; gap: 24px; align-content: start; min-width: 0; }
-.hero-copy h1 {
-  font: var(--t-hero);
-  letter-spacing: -0.042em;
-}
-.hero-copy h1 .hw {
-  display: inline-block;
-  animation: hw-rise 460ms var(--ease-out) both;
-  animation-delay: calc(30ms + var(--i, 0) * 22ms);
-}
-@keyframes hw-rise { from { opacity: 0; transform: translateY(10px); } }
-.hero-lede {
-  font: var(--t-lede); color: var(--label-2); max-width: 42ch;
-}
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 2px; }
-.hero-ledger {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
-  padding-top: 18px; border-top: 1px solid var(--line);
-}
-.hero-ledger dt { font: 500 0.75rem / 1.2 var(--font); color: var(--label-2); margin-bottom: 4px; }
-.hero-ledger dd { font: 500 0.875rem / 1.35 var(--font); color: var(--label); }
-.hero-ledger dd.sub { color: var(--label-2); font-weight: 400; }
-
-/* Dithered 3D Sculpture Stage + Draggable Refractive Liquid Glass Lenses */
-.dither-stage {
-  position: relative;
-  border-radius: var(--radius-xl);
-  background: var(--stage-bg);
-  border: 1px solid var(--stage-border);
-  box-shadow: var(--shadow-3);
+  min-height: clamp(640px, 100dvh, 920px);
+  background: var(--void);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   overflow: hidden;
-  display: grid;
-  grid-template-rows: clamp(360px, 50vh, 470px) auto;
+  isolation: isolate;
+}
+.hero-canvas-layer {
+  position: absolute; inset: 0; z-index: 1;
+  cursor: grab; touch-action: pan-y;
+}
+.hero-canvas-layer:active { cursor: grabbing; }
+.hero-canvas-layer canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+}
+#hero-overlay { pointer-events: none; }
+.hero-vignette {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(38% 38% at 10% 90%, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .20) 58%, transparent 100%),
+    linear-gradient(to top, var(--void) 0%, transparent 10%);
+}
+
+.hero-inner {
+  position: relative; z-index: 3; pointer-events: none;
+  padding-top: 112px;
+  padding-bottom: clamp(40px, 6.5vh, 76px);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 32px;
+}
+.hero-copy {
+  pointer-events: auto;
+  display: grid; gap: 22px; max-width: 520px;
+}
+.hero-title {
+  font: var(--t-hero);
+  letter-spacing: -0.048em;
+  display: grid; gap: 0.02em;
+  background: var(--spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-title .hl { display: block; }
+.hero-lede {
+  font: var(--t-lede); color: var(--ink-2); max-width: 39ch;
+}
+.hero-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 2px;
+}
+
+/* Mindcorpus-inspired minimal bottom-right mode dot & whisper hint */
+.hero-corner {
+  pointer-events: auto;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-whisper {
+  font: var(--t-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.trace-dot {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 14px 0 11px; border-radius: var(--radius-pill);
+  font: 500 0.78rem / 1 var(--font); color: var(--ink-2);
+  transition: color var(--dur-micro) ease, transform var(--dur-medium) var(--ease-spring);
+}
+.trace-dot i.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ink-2);
+  transition: background-color var(--dur-short) ease, box-shadow var(--dur-short) ease;
+}
+.trace-dot[aria-pressed="true"] { color: var(--ink); }
+.trace-dot[aria-pressed="true"] i.dot {
+  background: var(--accent-text);
+  box-shadow: 0 0 10px var(--accent-text);
+}
+.trace-dot:active { transform: scale(var(--press-scale)); }
+
+/* ---------- Section Scaffolding (Hairlines & Vast Quiet Space) ---------- */
+.band {
+  position: relative;
+  background: var(--void);
+  padding-block: clamp(92px, 11.5vw, 154px);
+}
+.band::before {
+  content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0;
+  width: min(1240px, 94vw); height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--hairline) 16%, var(--hairline) 84%, transparent);
+}
+.band-head {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 24px clamp(28px, 5vw, 72px); align-items: end;
+}
+.band-head h2 { font: var(--t-h2); letter-spacing: -0.038em; font-weight: 500; }
+.band-head-r { display: grid; gap: 14px; justify-items: start; }
+.band-head-r p { font: var(--t-lede); color: var(--ink-2); max-width: 44ch; }
+
+/* ---------- ACT II: Scroll-Scrubbed Statement & 3 Borderless Stipple Figures ---------- */
+.statement {
+  font: var(--t-statement);
+  letter-spacing: -0.03em;
+  max-width: 27em;
+  color: var(--ink-2);
+}
+.statement b { color: var(--ink); font-weight: 500; }
+.statement .w { transition: opacity 240ms var(--ease-out); }
+.statement.scrub .w { opacity: 0.22; }
+.statement.scrub .w.on { opacity: 1; }
+
+.figs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(56px, 7vw, 88px);
+  border-top: 1px solid var(--hairline);
+}
+.fig {
+  display: grid; align-content: start; gap: 14px;
+  padding: 28px 28px 12px;
   min-width: 0;
 }
-.dither-viewport {
+.fig:first-child { padding-left: 0; }
+.fig:last-child { padding-right: 0; }
+.fig + .fig { border-left: 1px solid var(--hairline); }
+.fig-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fig-stage {
   position: relative;
-  width: 100%; height: 100%;
-  cursor: grab;
-  touch-action: pan-y;
+  height: 224px;
+  overflow: hidden;
+  display: grid; place-items: center;
+}
+.fig-stage canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+.fig h3 { font: var(--t-h3); letter-spacing: -0.014em; color: var(--ink); }
+.fig p { color: var(--ink-2); font-size: 0.9rem; line-height: 1.58; max-width: 34ch; }
+
+/* Fig 03 quiet inline offline control */
+.offline-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-top: 12px; border-top: 1px solid var(--hairline);
+  margin-top: 4px;
+}
+.offline-state {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 500 0.78rem / 1 var(--mono); color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.offline-state i.sdot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--live);
+  transition: background-color var(--dur-short) ease;
+}
+.fig[data-offline="true"] .offline-state i.sdot { background: var(--warn); }
+.offline-ctrls { display: flex; align-items: center; gap: 10px; }
+.mini-pill {
+  padding: 6px 11px; border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-strong); color: var(--ink);
+  font: 500 0.75rem / 1 var(--font);
+  transition: background-color var(--dur-micro) ease, transform var(--dur-medium) var(--ease-spring);
+}
+.mini-pill:active { transform: scale(var(--press-scale)); }
+@media (hover: hover) and (pointer: fine) { .mini-pill:hover { background: var(--fill-hover); } }
+
+.ios-switch {
+  position: relative; width: 44px; height: 26px; border-radius: 99px; flex: none;
+  background: var(--switch-on);
+  transition: background-color var(--dur-short) ease;
+}
+.ios-switch[aria-checked="false"] { background: var(--switch-off); }
+.ios-switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--knob-fill);
+  box-shadow: 0 2px 6px var(--knob-shadow);
+  transform: translateX(18px);
+  transition: transform var(--dur-medium) var(--ease-spring);
+}
+.ios-switch[aria-checked="false"]::after { transform: translateX(0); }
+
+/* Mindcorpus hairline expandable note */
+.arch-note {
+  margin-top: 42px;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.arch-note summary {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 0; cursor: pointer; list-style: none;
+  font: 500 0.875rem / 1 var(--font); color: var(--ink-2);
+  transition: color var(--dur-micro) ease;
+}
+.arch-note summary::-webkit-details-marker { display: none; }
+.arch-note summary:hover { color: var(--ink); }
+.arch-note summary i { font-size: 16px; transition: transform var(--dur-short) var(--ease-out); }
+.arch-note[open] summary i { transform: rotate(45deg); }
+.arch-note-body {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px;
+  padding-bottom: 26px; color: var(--ink-2); font-size: 0.875rem; line-height: 1.65;
+}
+
+/* ---------- ACT III: The Six Systems — Morphing Point-Cloud & Real Cleo Edge ---------- */
+.sys-dock-wrap {
+  margin-top: clamp(36px, 5vw, 56px);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.sys-dock {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  padding: 5px; border-radius: var(--radius-pill);
+}
+.sys-tab {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 38px; padding: 0 15px; border-radius: var(--radius-pill);
+  font: 500 0.875rem / 1 var(--font); color: var(--ink-2);
+  transition: background-color var(--dur-short) ease, color var(--dur-short) ease, box-shadow var(--dur-short) ease;
+}
+.sys-tab .s-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3);
+  transition: background-color var(--dur-short) ease, box-shadow var(--dur-short) ease;
+}
+.sys-tab[data-sys="edge"] .s-dot { background: var(--live); }
+.sys-tab[aria-selected="true"] {
+  background: rgb(255 255 255 / .12); color: var(--ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sys-tab:hover:not([aria-selected="true"]) { color: var(--ink); background: var(--fill-quiet); }
+}
+
+.sys-stage {
+  position: relative;
+  margin-top: 28px;
+  min-height: clamp(420px, 56vh, 560px);
+  display: grid; place-items: center;
   overflow: hidden;
 }
-.dither-viewport:active { cursor: grabbing; }
-.dither-viewport canvas {
-  display: block; width: 100%; height: 100%;
-  image-rendering: pixelated;
+#studio-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  cursor: grab; touch-action: pan-y;
 }
-.stage-top {
-  position: absolute; top: 14px; left: 14px; right: 14px; z-index: 4;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  pointer-events: none;
-}
-.stage-tag {
-  pointer-events: auto;
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 36px; padding: 0 13px; border-radius: var(--radius-pill);
-  font: 500 0.8125rem / 1 var(--font); color: var(--stage-label);
-}
-.stage-ctrls { display: inline-flex; gap: 8px; pointer-events: auto; }
-.stage-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 36px; padding: 0 13px; border-radius: var(--radius-pill);
-  font: 500 0.8125rem / 1 var(--font); color: var(--stage-label);
-  transition: transform var(--dur-medium) var(--ease-spring), background-color var(--dur-micro) ease;
-}
-.stage-btn:active { transform: scale(var(--press-scale)); }
-.stage-btn i.acc { color: var(--accent-text); }
+#studio-canvas:active { cursor: grabbing; }
 
-/* Floating Refractive Liquid Glass Lenses over Dithered 3D Sculpture */
+/* Real Cleo Edge showcase with Cleo Edge's soft bottom fade + draggable Liquid Glass lenses */
+.edge-showcase {
+  position: relative; z-index: 2;
+  width: min(920px, 100%);
+  padding-bottom: 58px;
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+}
+.edge-showcase[hidden] { display: none; }
+.edge-frame {
+  position: relative;
+  border-radius: clamp(14px, 1.8vw, 22px);
+  padding: 6px;
+  background: var(--surface-raised);
+  box-shadow: 0 0 0 1px var(--hairline), 0 44px 90px -36px var(--shot-shadow);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+.edge-frame img { width: 100%; height: auto; border-radius: clamp(10px, 1.3vw, 17px); }
+
+/* Draggable Refractive Liquid Glass Lenses (signature Cleo Edge touch) */
 .lens {
-  position: absolute; left: 0; top: 0; z-index: 3;
+  position: absolute; left: 0; top: 0; z-index: 4;
   touch-action: none; cursor: grab; will-change: transform;
-  background: var(--glass-sheen), var(--lens-tint, var(--lens-bg-tint));
-  -webkit-backdrop-filter: blur(1.5px) saturate(170%);
-  backdrop-filter: blur(1.5px) saturate(170%) var(--refract,);
-  box-shadow: 0 26px 52px -18px var(--lens-shadow-a), 0 8px 18px -8px var(--lens-shadow-b);
+  background: linear-gradient(180deg, rgb(255 255 255 / .14), rgb(255 255 255 / .02) 45%, transparent), var(--lens-bg);
+  -webkit-backdrop-filter: blur(1.5px) saturate(165%);
+  backdrop-filter: blur(1.5px) saturate(165%) var(--refract,);
+  box-shadow: 0 26px 56px -18px var(--lens-shadow-a), 0 6px 16px -6px var(--lens-shadow-b);
   transition: scale var(--dur-short) var(--ease-spring);
 }
 .lens::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 1px var(--glass-edge), inset 1.5px 1.5px 0 -.5px var(--glass-rim-light),
-    inset -1.5px -1.5px 0 -.5px var(--glass-rim-catch), inset 0 -10px 24px -14px var(--glass-depth);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .20), inset 1.5px 1.5px 0 -0.5px rgb(255 255 255 / .42), inset -1.5px -1.5px 0 -0.5px rgb(255 255 255 / .16);
 }
-.lens.is-held { cursor: grabbing; scale: 1.06; }
-.lens.l-orb { width: 108px; height: 108px; border-radius: 50%; }
-.lens.l-pill { width: 152px; height: 48px; border-radius: var(--radius-pill); }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (max-width: 720px) { .lens { display: none; } }
+.lens.is-held { cursor: grabbing; scale: 1.05; }
+.lens.l-round { width: clamp(78px, 9.5vw, 124px); aspect-ratio: 1; border-radius: 50%; }
+.lens.l-pill { width: clamp(114px, 13vw, 172px); height: clamp(40px, 4.4vw, 56px); border-radius: var(--radius-pill); }
+@media (prefers-reduced-transparency: reduce), (max-width: 780px) { .lens { display: none; } }
 
-.dither-hud {
-  padding: 16px 18px 18px;
-  border-top: 1px solid var(--stage-border);
-  background: var(--stage-surface);
-  display: grid; gap: 14px;
+.edge-sub-dock {
+  position: absolute; left: 50%; bottom: 0; translate: -50% 0; z-index: 5;
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 4px; border-radius: var(--radius-pill);
 }
-.dock-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.node-pill {
-  min-height: 34px; padding: 0 13px; border-radius: var(--radius-pill);
-  font: 500 0.8125rem / 1 var(--font); color: var(--stage-label-2);
-  background: var(--stage-fill);
-  transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease, transform var(--dur-medium) var(--ease-spring);
+.edge-sub-dock button {
+  padding: 7px 14px; border-radius: var(--radius-pill);
+  font: 500 0.8125rem / 1 var(--font); color: var(--ink-2);
+  transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease;
 }
-.node-pill:active { transform: scale(var(--press-scale)); }
-.node-pill[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-@media (hover: hover) and (pointer: fine) {
-  .node-pill:not([aria-pressed="true"]):hover { background: var(--stage-fill-strong); color: var(--stage-label); }
-}
-.hud-readout {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-}
-.hud-text { display: grid; gap: 3px; min-width: 0; }
-.hud-text-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.hud-text-top b { font: 500 0.9375rem / 1.3 var(--font); color: var(--stage-label); }
-.hud-text p { font: 400 0.875rem / 1.45 var(--font); color: var(--stage-label-2); }
-.hud-ev {
-  padding: 6px 10px; border-radius: var(--radius-xs);
-  background: var(--stage-fill); color: var(--stage-label-2);
-  font: 400 0.75rem / 1.3 var(--mono); white-space: nowrap;
-}
+.edge-sub-dock button[aria-pressed="true"] { background: rgb(255 255 255 / .15); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .edge-sub-dock button:hover { color: var(--ink); } }
 
-/* ---------- Bands with Fading Hairline Dividers ---------- */
-.band { position: relative; }
-.band::before {
-  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-  width: min(1200px, 92vw); height: 1px; pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent);
+/* Hairline specification strip under the open stage */
+.sys-spec {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) auto;
+  gap: 24px clamp(24px, 4vw, 56px); align-items: start;
+  padding-top: 26px; margin-top: 12px;
+  border-top: 1px solid var(--hairline);
 }
-.band > .wrap { padding-block: clamp(80px, 11vw, 136px); }
-.band-head {
-  display: flex; align-items: flex-end; justify-content: space-between;
-  gap: 24px; flex-wrap: wrap;
-  margin-bottom: clamp(34px, 5vw, 54px);
+.sys-spec-id { display: grid; gap: 8px; justify-items: start; }
+.sys-spec-id h3 { font: 500 1.45rem / 1.15 var(--font); letter-spacing: -0.025em; }
+.sys-spec-desc { display: grid; gap: 14px; }
+.sys-spec-desc p { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.62; max-width: 52ch; }
+.sys-points { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.sys-points li {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.84rem; color: var(--ink);
 }
-.band-head-copy { display: grid; gap: 14px; justify-items: start; max-width: 680px; }
-.band-head h2 { font: var(--t-h2); letter-spacing: -0.034em; }
-.band-head p { font: var(--t-lede); color: var(--label-2); max-width: 54ch; }
+.sys-points li::before {
+  content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3);
+}
+.sys-spec-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-self: end; }
 
-/* Scroll-Scrubbed Two-Tone Manifesto */
-.statement { font: var(--t-statement); letter-spacing: -0.028em; max-width: 26em; color: var(--label-2); }
-.statement b { color: var(--label); font-weight: 500; }
-.statement .w { transition: opacity 260ms var(--ease-out); }
-.statement.scrub .w { opacity: 0.24; }
-.statement.scrub .w.on { opacity: 1; }
+/* ---------- ACT IV: Sovereign Ledger vs Reactive Network (Dark Dualism Curtain) ---------- */
+.curtain-head-acts {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 4px; border-radius: var(--radius-pill);
+}
+.curtain-head-acts button {
+  padding: 7px 14px; border-radius: var(--radius-pill);
+  font: 500 0.8125rem / 1 var(--font); color: var(--ink-2);
+  transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease;
+}
+.curtain-head-acts button[aria-pressed="true"] { background: rgb(255 255 255 / .14); color: var(--ink); }
 
-/* ---------- Act II: Three Deeply Interactable Liquid Glass x Dithered Figures ---------- */
-.fig-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: clamp(44px, 6vw, 72px);
-}
-.fig-card {
-  border-radius: var(--radius-xl);
-  padding: 22px;
-  display: grid; grid-template-rows: auto 230px auto; gap: 18px;
-  transition: transform var(--dur-short) var(--ease-out);
-}
-.fig-card-top {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-}
-.fig-idx { font: 500 0.8125rem / 1 var(--font); color: var(--label-2); }
-.fig-hint { font: 400 0.75rem / 1 var(--font); color: var(--label-2); }
-.fig-stage {
-  position: relative; border-radius: var(--radius-lg);
-  background: var(--stage-bg); border: 1px solid var(--stage-border);
-  overflow: hidden;
-  display: grid; place-items: center;
-}
-.fig-body { display: grid; gap: 6px; }
-.fig-body h3 { font: var(--t-h3); letter-spacing: -0.012em; }
-.fig-body p { font: 400 0.875rem / 1.5 var(--font); color: var(--label-2); }
-
-/* Fig 1: Interactive 3D Exploded Glass Ledger Stack */
-.stack-3d {
-  position: relative; width: 170px; height: 150px;
-  perspective: 900px; display: grid; place-items: center;
-  cursor: ns-resize;
-}
-.stack-layer {
-  position: absolute; width: 126px; height: 84px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--stage-surface) 78%, transparent);
-  border: 1px solid var(--stage-border);
-  box-shadow: inset 0 1px 0 var(--stack-shine), 0 10px 24px -10px var(--btn-drop);
-  display: flex; align-items: flex-end; justify-content: space-between; padding: 8px 10px;
-  font: 500 0.6875rem / 1 var(--mono); color: var(--stage-label-2);
-  transform: rotateX(56deg) rotateZ(-36deg) translateZ(calc(var(--z, 0) * var(--spread, 14px)));
-  transition: transform 420ms var(--ease-spring), border-color var(--dur-short) ease;
-}
-.stack-layer.top {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 22%, var(--stage-surface));
-  color: var(--stage-label);
-}
-.stack-ctrl {
-  position: absolute; bottom: 10px; left: 12px; right: 12px;
-  display: flex; align-items: center; gap: 10px;
-  font: 500 0.75rem / 1 var(--font); color: var(--stage-label-2);
-}
-.stack-ctrl input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
-
-/* Fig 2: Interactive Dithered Synaptic Router Canvas */
-.synapse-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; image-rendering: pixelated; }
-
-/* Fig 3: Interactive Offline Isolation Breaker */
-.breaker-stage {
-  width: 100%; height: 100%; padding: 16px;
-  display: grid; grid-template-rows: auto 1fr auto; gap: 10px;
-}
-.breaker-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.breaker-status { display: inline-flex; align-items: center; gap: 7px; font: 500 0.8125rem / 1 var(--font); color: var(--stage-label); }
-.b-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
-.breaker-stage[data-offline="true"] .b-dot { background: var(--warning); }
-.ios-switch {
-  position: relative; width: 46px; height: 28px; border-radius: 99px;
-  background: var(--switch-on); padding: 2px;
-  transition: background-color var(--dur-short) ease;
-}
-.ios-switch::after {
-  content: ""; display: block; width: 24px; height: 24px; border-radius: 50%;
-  background: var(--knob-fill); box-shadow: 0 2px 5px var(--knob-shadow);
-  transform: translateX(18px);
-  transition: transform var(--dur-medium) var(--ease-spring);
-}
-.ios-switch[aria-checked="false"] { background: var(--fill-strong); }
-.ios-switch[aria-checked="false"]::after { transform: translateX(0); }
-
-.breaker-viz {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
-}
-.b-box {
-  padding: 12px 10px; border-radius: var(--radius-md);
-  background: var(--stage-fill); border: 1px solid var(--stage-border);
-  text-align: center; display: grid; gap: 3px;
-}
-.b-box.edge { border-color: color-mix(in srgb, var(--accent) 55%, var(--stage-border)); }
-.b-box b { font: 500 0.8125rem / 1.2 var(--font); color: var(--stage-label); }
-.b-box span { font: 400 0.6875rem / 1.2 var(--mono); color: var(--stage-label-2); }
-.breaker-stage[data-offline="true"] .b-box.cloud {
-  opacity: 0.45; border-style: dashed;
-}
-.b-link { font-size: 16px; color: var(--success); }
-.breaker-stage[data-offline="true"] .b-link { color: var(--warning); }
-.breaker-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.breaker-queue { font: 400 0.75rem / 1.2 var(--mono); color: var(--stage-label-2); }
-.mini-act {
-  min-height: 30px; padding: 0 11px; border-radius: var(--radius-pill);
-  background: var(--accent); color: var(--on-accent);
-  font: 500 0.75rem / 1 var(--font);
-  transition: transform var(--dur-medium) var(--ease-spring);
-}
-.mini-act:active { transform: scale(var(--press-scale)); }
-
-/* ---------- Act III: Master-Detail Dithered Sculpture Product Studio (#systems) ---------- */
-.studio {
-  display: grid;
-  grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
-  gap: 20px;
-  align-items: stretch;
-}
-.studio-rail {
-  display: grid; gap: 8px; align-content: start;
-}
-.sys-tab {
-  text-align: left; width: 100%;
-  padding: 16px 18px; border-radius: var(--radius-lg);
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center;
-  background: color-mix(in srgb, var(--bg-elevated) 72%, transparent);
-  border: 1px solid var(--line);
-  transition: background-color var(--dur-micro) ease, border-color var(--dur-micro) ease, transform var(--dur-medium) var(--ease-spring), box-shadow var(--dur-short) ease;
-}
-.sys-tab:active { transform: scale(0.985); }
-.sys-tab[aria-selected="true"] {
-  border-color: var(--accent);
-  box-shadow: var(--shadow-2);
-}
-.sys-ic {
-  display: inline-grid; place-items: center; width: 32px; height: 32px;
-  border-radius: var(--radius-xs); background: var(--fill); color: var(--label-2); font-size: 18px;
-}
-.sys-tab[aria-selected="true"] .sys-ic { background: var(--accent-fill); color: var(--accent-text); }
-.sys-meta { display: grid; gap: 2px; min-width: 0; }
-.sys-meta b { font: 500 1.0625rem / 1.25 var(--font); color: var(--label); }
-.sys-meta span { font: 400 0.8125rem / 1.3 var(--font); color: var(--label-2); }
-
-.studio-stage {
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  display: grid; grid-template-rows: clamp(350px, 48vh, 450px) auto;
-  border: 1px solid var(--stage-border);
-  background: var(--stage-bg);
-  box-shadow: var(--shadow-3);
-}
-.studio-visual {
-  position: relative; width: 100%; height: 100%;
-  padding: 20px 20px 66px;
-  overflow: hidden; display: grid; place-items: center;
-}
-.studio-visual canvas {
-  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-  image-rendering: pixelated;
-}
-.edge-preview-wrap {
-  position: relative; z-index: 2; width: 92%; max-width: 560px;
-  border-radius: var(--radius-lg); padding: 8px;
-  transition: opacity var(--dur-short) ease, transform var(--dur-medium) var(--ease-out);
-}
-.edge-preview-wrap[hidden] { display: none; }
-.edge-preview-wrap img {
-  width: 100%; border-radius: calc(var(--radius-lg) - 8px);
-  aspect-ratio: 16 / 10; object-fit: cover; object-position: top center;
-}
-.edge-sub-tabs {
-  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 4;
-  display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--radius-pill);
-}
-.edge-sub-tabs[hidden] { display: none; }
-.edge-sub-tabs button {
-  min-height: 32px; padding: 0 12px; border-radius: var(--radius-pill);
-  font: 500 0.75rem / 1 var(--font); color: var(--stage-label-2);
-}
-.edge-sub-tabs button[aria-pressed="true"] {
-  background: var(--accent); color: var(--on-accent);
-}
-.studio-spec {
-  padding: 24px 26px;
-  border-top: 1px solid var(--stage-border);
-  background: var(--stage-surface);
-  display: grid; gap: 14px;
-}
-.studio-spec-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.studio-spec-top h3 { font: 500 1.45rem / 1.2 var(--font); letter-spacing: -0.02em; color: var(--stage-label); }
-.studio-spec > p { font: 400 0.9375rem / 1.55 var(--font); color: var(--stage-label-2); max-width: 58ch; }
-.studio-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.studio-tags span {
-  padding: 6px 11px; border-radius: var(--radius-pill);
-  background: var(--stage-fill); color: var(--stage-label);
-  font: 400 0.8125rem / 1.2 var(--font);
-}
-.studio-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 4px; }
-
-/* ---------- Act IV: MindCorpus Sovereign Dualism Draggable Glass Split Curtain ---------- */
-.curtain-shell { display: grid; gap: 16px; }
-.curtain-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.seg {
-  display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap;
-  padding: 4px; border-radius: var(--radius-pill); background: var(--fill);
-}
-.seg button {
-  min-height: 36px; padding: 0 14px; border-radius: var(--radius-pill);
-  font: 500 0.875rem / 1 var(--font); color: var(--label-2);
-  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-micro) ease;
-}
-.seg button[aria-pressed="true"] { background: var(--bg-elevated); color: var(--label); box-shadow: var(--shadow-1); }
-
-.curtain-stage {
+.curtain {
   position: relative;
+  margin-top: clamp(32px, 4.5vw, 48px);
   border-radius: var(--radius-xl);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-3);
+  border: 1px solid var(--hairline);
+  min-height: 360px;
   overflow: hidden;
-  min-height: 390px;
   --split: 50%;
-  user-select: none;
 }
-.curtain-layer {
-  position: absolute; inset: 0;
-  padding: clamp(24px, 3.5vw, 40px);
-  display: grid; align-content: center; gap: 16px;
-}
+.curtain-layer { position: absolute; inset: 0; display: grid; align-items: center; }
 .curtain-ledger {
-  background: var(--bg-elevated);
-  color: var(--label);
+  background: linear-gradient(135deg, #111115 0%, #09090c 100%);
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
 }
-.curtain-reactive {
-  background: var(--reactive-bg);
-  color: var(--reactive-ink);
+.curtain-network {
+  background: radial-gradient(circle at 75% 42%, rgb(212 0 0 / .10), transparent 54%), var(--void);
+  background-image:
+    radial-gradient(rgb(255 255 255 / .12) 1px, transparent 1px),
+    radial-gradient(circle at 75% 42%, rgb(212 0 0 / .10), transparent 54%);
+  background-size: 20px 20px, 100% 100%;
   clip-path: inset(0 0 0 var(--split));
-  background-image: radial-gradient(var(--reactive-dot) 1px, transparent 1px);
-  background-size: 8px 8px;
 }
 .curtain-cols {
+  width: 100%;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(28px, 5vw, 72px);
-  align-items: center;
+  gap: 56px; padding: clamp(26px, 4vw, 44px);
 }
-.curtain-card { display: grid; gap: 12px; max-width: 470px; padding-inline: 8px; }
-.curtain-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.curtain-card h3 { font: 500 1.375rem / 1.2 var(--font); letter-spacing: -0.02em; }
-.curtain-card p { font-size: 0.9375rem; opacity: 0.82; }
-.curtain-pre {
-  padding: 16px 18px; border-radius: var(--radius-md);
-  background: var(--fill);
-  font: 400 0.8125rem / 1.55 var(--mono); overflow-x: auto;
+.curtain-pane { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.curtain-pane-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.curtain-pane h3 { font: 500 1.2rem / 1.25 var(--font); letter-spacing: -0.02em; }
+.curtain-pane p { color: var(--ink-2); font-size: 0.9rem; line-height: 1.58; }
+.curtain-code {
+  padding: 14px 16px; border-radius: var(--radius-md);
+  background: rgb(255 255 255 / .04); border: 1px solid var(--hairline);
+  font: 500 0.75rem / 1.65 var(--mono); color: var(--ink);
+  overflow-x: auto; font-variant-numeric: tabular-nums;
 }
-.curtain-reactive .curtain-pre {
-  background: var(--reactive-pre-bg); color: var(--reactive-ink);
-  border: 1px solid var(--reactive-pre-border);
-}
-
-/* Draggable Refractive Liquid Glass Divider Handle */
-.curtain-divider {
-  position: absolute; top: 0; bottom: 0; left: var(--split); z-index: 6;
-  width: 2px; background: var(--accent);
-  transform: translateX(-1px); pointer-events: none;
+.curtain-network .curtain-code { border-color: rgb(255 91 82 / .24); }
+.curtain-line {
+  position: absolute; top: 0; bottom: 0; left: var(--split); width: 1px;
+  background: var(--hairline-strong); pointer-events: none; z-index: 4;
 }
 .curtain-knob {
-  position: absolute; top: 50%; left: var(--split); z-index: 7;
-  transform: translate(-50%, -50%);
-  width: 48px; height: 48px; border-radius: 50%;
-  display: grid; place-items: center;
+  position: absolute; top: 50%; left: var(--split); translate: -50% -50%; z-index: 5;
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--ink);
   cursor: ew-resize; touch-action: none;
-  color: var(--glass-label); font-size: 18px;
 }
-.curtain-knob:active { transform: translate(-50%, -50%) scale(0.95); }
+.curtain-knob i { font-size: 17px; }
 
-/* ---------- Act V: Cleo Spark Concept Workbench (Liquid Glass over Dither) ---------- */
-.spark-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; }
-.spark-prompts { display: grid; gap: 10px; }
-.spark-btn {
-  text-align: left; padding: 18px 20px; border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--bg-elevated) 80%, transparent);
-  border: 1px solid var(--line);
-  display: grid; gap: 6px;
-  transition: border-color var(--dur-micro) ease, transform var(--dur-medium) var(--ease-spring);
+/* ---------- ACT V: Cleo Spark Quiet Concept Preview ---------- */
+.spark-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 5vw, 64px); margin-top: clamp(36px, 5vw, 56px);
+  align-items: start;
 }
-.spark-btn:active { transform: scale(var(--press-scale)); }
-.spark-btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: var(--shadow-2); }
-.spark-btn b { font: 500 0.9375rem / 1.4 var(--font); color: var(--label); }
-.spark-btn span { font: 400 0.8125rem / 1.35 var(--font); color: var(--label-2); }
-.spark-panel {
-  padding: clamp(24px, 3vw, 34px); border-radius: var(--radius-xl);
+.spark-list { border-top: 1px solid var(--hairline); }
+.spark-q {
+  width: 100%; text-align: left;
+  display: grid; gap: 6px; padding: 20px 16px 20px 18px;
+  border-bottom: 1px solid var(--hairline);
+  border-left: 2px solid transparent;
+  transition: border-color var(--dur-short) ease, background-color var(--dur-short) ease;
+}
+.spark-q b { font: 500 0.96rem / 1.38 var(--font); color: var(--ink-2); transition: color var(--dur-micro) ease; }
+.spark-q span { font-size: 0.8125rem; color: var(--ink-3); }
+.spark-q[aria-pressed="true"] {
+  border-left-color: var(--accent-text);
+  background: var(--fill-quiet);
+}
+.spark-q[aria-pressed="true"] b { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .spark-q:hover b { color: var(--ink); }
+}
+
+.spark-out {
+  border-radius: var(--radius-xl);
+  padding: clamp(22px, 3.2vw, 32px);
   display: grid; gap: 18px;
 }
-.spark-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.spark-out-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .spark-id { display: inline-flex; align-items: center; gap: 8px; font: 500 0.9375rem / 1 var(--font); }
-.spark-id i { color: var(--accent-text); font-size: 18px; }
-.spark-facts { display: grid; gap: 8px; padding: 14px 16px; border-radius: var(--radius-md); background: var(--fill); }
-.spark-facts li { display: flex; justify-content: space-between; gap: 14px; font-size: 0.875rem; }
-.spark-facts span { color: var(--label-2); font-variant-numeric: tabular-nums; text-align: right; }
-.spark-guard { padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.8125rem; color: var(--label-2); }
+.spark-id i { color: var(--accent-text); font-size: 16px; }
+.spark-answer { font-size: 0.96rem; line-height: 1.64; color: var(--ink); }
+.spark-facts { display: grid; border-top: 1px solid var(--hairline); }
+.spark-facts li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  padding: 12px 0; border-bottom: 1px solid var(--hairline);
+  font-size: 0.875rem; color: var(--ink-2);
+}
+.spark-facts li span { font: 500 0.8125rem / 1.35 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.spark-guard { font-size: 0.8rem; color: var(--ink-3); line-height: 1.5; }
 
-/* ---------- Act VI: Interactive Dithered Cleo Emblem Closing + Unified Footer ---------- */
-.closing-zone {
-  position: relative; overflow: hidden;
-  border-top: 1px solid var(--line);
+/* ---------- ACT VI: Stippled Cleo Emblem Closing + 5-Column Footer ---------- */
+.closing {
+  position: relative;
+  background: var(--void);
+  padding-top: clamp(96px, 13vh, 160px);
+}
+.closing::before {
+  content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0;
+  width: min(1240px, 94vw); height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--hairline) 16%, var(--hairline) 84%, transparent);
 }
 .closing-inner {
-  padding-block: clamp(80px, 12vh, 140px);
   display: grid; justify-items: center; text-align: center; gap: 22px;
+  padding-bottom: clamp(88px, 11vh, 136px);
 }
-.emblem-dither-wrap {
+.emblem-wrap {
   width: clamp(190px, 24vw, 270px);
-  aspect-ratio: 980 / 1331;
-  position: relative; cursor: pointer;
+  aspect-ratio: 980 / 1330;
+  cursor: pointer;
 }
-.emblem-dither-wrap canvas {
-  width: 100%; height: 100%; display: block; image-rendering: pixelated;
+.emblem-wrap canvas { width: 100%; height: 100%; display: block; }
+.closing h2 {
+  font: 500 clamp(2.25rem, 4.8vw, 4.1rem) / 1.04 var(--font);
+  letter-spacing: -0.042em;
+  max-width: 15ch;
 }
-.closing-inner h2 { font: 500 clamp(2.25rem, 4.8vw, 3.85rem) / 1.04 var(--font); letter-spacing: -0.036em; max-width: 15ch; }
-.closing-inner p { font: var(--t-lede); color: var(--label-2); max-width: 46ch; }
-.closing-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-top: 4px; }
+.closing h2 .spec-word {
+  background: var(--spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.closing p { font: var(--t-lede); color: var(--ink-2); max-width: 44ch; }
+.closing-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-top: 8px; }
 
-.footer {
-  border-top: 1px solid var(--line);
-  padding-block: 48px 40px;
-  font-size: 0.875rem; color: var(--label-2);
-}
-.foot-cols {
-  display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr));
-  gap: 32px clamp(20px, 3vw, 48px); padding-bottom: 36px;
-}
-.foot-logo { display: inline-flex; align-items: center; align-self: start; min-height: 44px; }
-.foot-cols h2 { font: 500 0.875rem / 1.3 var(--font); color: var(--label); margin-bottom: 12px; }
-.foot-cols ul { display: grid; gap: 8px; }
-.foot-cols a { display: inline-block; padding-block: 2px; transition: color var(--dur-micro) ease; }
-@media (hover: hover) and (pointer: fine) { .foot-cols a:hover { color: var(--label); } }
+.footer { border-top: 1px solid var(--hairline); padding-block: 56px 40px; }
+.foot-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 28px; align-items: start; }
+.foot-logo { display: inline-flex; width: max-content; }
+.foot-logo img { width: 18px; height: 24px; }
+.foot-cols h2 { font: 500 0.875rem / 1.4 var(--font); color: var(--ink); margin-bottom: 18px; }
+.foot-cols ul { display: grid; gap: 12px; }
+.foot-cols ul a { font-size: 0.84rem; color: var(--ink-2); transition: color var(--dur-micro) ease; }
+@media (hover: hover) and (pointer: fine) { .foot-cols ul a:hover { color: var(--ink); } }
 .foot-legal {
-  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
-  padding-top: 24px; border-top: 1px solid var(--line); font-size: 0.8125rem;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  margin-top: 68px; padding-top: 24px; border-top: 1px solid var(--hairline);
+  font-size: 0.8125rem; color: var(--ink-3);
 }
+.foot-legal a { transition: color var(--dur-micro) ease; }
+@media (hover: hover) and (pointer: fine) { .foot-legal a:hover { color: var(--ink); } }
 .foot-legal .aeso {
   margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
-  font: 500 0.9375rem / 1 var(--font); color: var(--label);
+  font-size: 0.875rem; font-weight: 500; color: var(--ink-2);
 }
 .foot-legal .aeso .mark {
   width: 20px; height: 16px; background: currentColor;
@@ -714,52 +715,54 @@ p { text-wrap: pretty; }
   mask: url("assets/brand/aeso-mark.png") center / contain no-repeat;
 }
 
-/* Native Enlarge Dialog */
+/* ---------- Fullscreen Cleo Edge Preview Dialog ---------- */
+dialog { border: 0; padding: 0; color: var(--ink); }
+dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .screen-dialog {
-  width: min(1160px, calc(100% - 32px)); max-width: none; padding: 0; border: 0;
-  border-radius: var(--radius-xl); background: var(--bg-raised); color: var(--label);
-  box-shadow: 0 0 0 1px var(--line), var(--shadow-3); overflow: hidden;
+  width: min(1360px, calc(100% - 32px)); max-height: calc(100dvh - 32px);
+  border-radius: var(--radius-xl); background: var(--dialog-bg);
+  border: 1px solid var(--hairline); overflow: hidden;
 }
-.screen-dialog::backdrop { background: var(--scrim); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
-.screen-dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
-.screen-dialog-bar h3 { font: 500 1rem / 1.2 var(--font); }
-.screen-dialog-bar p { font-size: 0.8125rem; color: var(--label-2); }
-.screen-dialog-body { padding: 14px; background: var(--bg); }
-.screen-dialog-body img { width: 100%; height: auto; border-radius: var(--radius-md); }
+.screen-dialog-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px 14px 22px; }
+.screen-dialog-bar h3 { font: var(--t-h3); }
+.screen-dialog-bar p { color: var(--ink-2); font-size: 0.8125rem; }
+.screen-dialog-body { padding: 0 14px 14px; overflow: auto; max-height: calc(100dvh - 120px); }
+.screen-dialog-body img { width: 100%; height: auto; border-radius: var(--radius-lg); }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1040px) {
-  .hero { min-height: auto; }
-  .hero-grid, .studio, .spark-grid { grid-template-columns: minmax(0, 1fr); }
-  .fig-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1020px) {
+  .band-head, .spark-grid { grid-template-columns: minmax(0, 1fr); }
+  .figs { grid-template-columns: minmax(0, 1fr); }
+  .fig { padding-inline: 0; }
+  .fig + .fig { border-left: 0; border-top: 1px solid var(--hairline); }
+  .arch-note-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .sys-spec { grid-template-columns: minmax(0, 1fr); }
+  .sys-spec-acts { justify-self: start; }
 }
 @media (max-width: 780px) {
-  .curtain-stage { min-height: 0; }
+  .hero-inner { flex-direction: column; align-items: flex-start; }
+  .hero-whisper { display: none; }
+  .curtain { min-height: 0; }
   .curtain-layer { position: static; clip-path: none !important; }
-  .curtain-cols { grid-template-columns: 1fr; }
-  .curtain-divider, .curtain-knob, .curtain-bar .seg { display: none; }
-  .hero-ledger { grid-template-columns: 1fr; }
+  .curtain-cols { grid-template-columns: 1fr; gap: 24px; }
+  .curtain-line, .curtain-knob, .curtain-head-acts { display: none; }
   .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot-logo { grid-column: 1 / -1; }
   .foot-legal .aeso { margin-left: 0; }
   .hero-actions .btn, .closing-acts .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-copy h1 .hw { animation: none; }
   .statement.scrub .w { opacity: 1; }
-  .btn, .sys-tab, .spark-btn, .node-pill, .stack-layer { transition: none; }
+  .btn, .sys-tab, .spark-q, .ios-switch::after { transition: none; }
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Real-time Bayer 8x8 Ordered Dithered Atmospheric Backdrop -->
-<canvas class="dither-bg" id="dither-bg" aria-hidden="true"></canvas>
-
-<!-- Floating Refractive Liquid Glass Capsule Navigation (Exact Style of cleo-edge.html) -->
+<!-- Floating Refractive Liquid Glass Capsule Navigation -->
 <header class="nav-wrap">
-  <div class="nav-bar glass" id="nav-bar">
+  <div class="nav-bar lg" id="nav-bar" data-refract="0.45">
     <nav class="nav" aria-label="Main navigation">
       <a href="#main" class="brand" aria-label="Cleo home">
         <img src="assets/brand/cleo-emblem.svg" alt="" width="16" height="22">
@@ -767,9 +770,9 @@ p { text-wrap: pretty; }
       </a>
       <div class="nav-links">
         <a href="edge">Cleo Edge</a>
-        <a href="#figures">Architecture</a>
+        <a href="#architecture">Architecture</a>
         <a href="#systems">Systems</a>
-        <a href="#dualism">Ledger</a>
+        <a href="#ledger">Ledger</a>
         <a href="#spark">Cleo Spark</a>
       </div>
       <div class="nav-actions">
@@ -781,274 +784,205 @@ p { text-wrap: pretty; }
       </div>
     </nav>
   </div>
-  <nav class="mobile-nav glass-thick" id="mobile-menu" aria-label="Mobile navigation" hidden>
+  <nav class="mobile-nav lg-thick" id="mobile-menu" aria-label="Mobile navigation" hidden>
     <a href="edge">Cleo Edge (Beta)</a>
-    <a href="#figures">Architecture</a>
+    <a href="#architecture">Architecture</a>
     <a href="#systems">Systems</a>
-    <a href="#dualism">Sovereign Ledger</a>
+    <a href="#ledger">Sovereign Ledger</a>
     <a href="#spark">Cleo Spark</a>
     <a href="login">Sign in</a>
   </nav>
 </header>
 
 <main id="main">
-  <!-- ACT I: Monumental Asymmetric Hero — Zero Top Pill, Real-Time 3D Dithered Sculpture + Refractive Liquid Glass Lenses -->
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-grid">
+  <!-- ACT I: Pure-Void Mindcorpus Stippled Point-Cloud Hero (No Top Bar, No Bounding Box) -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-canvas-layer" id="hero-stage">
+      <canvas id="hero-cloud" role="img" aria-label="Interactive 3D stippled point-cloud network representing Cleo Edge live and five connected systems taking shape"></canvas>
+      <canvas id="hero-overlay" aria-hidden="true"></canvas>
+    </div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="wrap hero-inner">
       <div class="hero-copy">
-        <h1 id="hero-title">One business network <span class="mute">built to grow with you</span></h1>
-        <p class="hero-lede">Sell offline today with Cleo Edge, while Reach, Flow, Core, Mesh, and Spark take shape on one ledger.</p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="hl">One</span>
+          <span class="hl">Connected</span>
+          <span class="hl">Business.</span>
+        </h1>
+        <p class="hero-lede">Sell offline today with Cleo Edge. Reach, Flow, Core, Mesh, and Spark are taking shape on the same ledger.</p>
         <div class="hero-actions">
-          <a class="btn red" href="signup">Start with Cleo Edge</a>
-          <a class="btn glass glass-btn" href="edge" data-refract="0.45">Explore Cleo Edge</a>
+          <a class="btn red" href="signup">Get started</a>
+          <a class="btn lg glass-btn" href="edge" data-refract="0.45">Explore Cleo Edge</a>
         </div>
-        <dl class="hero-ledger">
-          <div>
-            <dt>Available today</dt>
-            <dd>Cleo Edge (Beta 1.4.2-beta.1)</dd>
-          </div>
-          <div>
-            <dt>In development</dt>
-            <dd class="sub">Reach, Flow, Core, Mesh, and Spark</dd>
-          </div>
-        </dl>
       </div>
 
-      <div class="dither-stage" aria-label="Interactive 3D Bayer-dithered sculpture of the Cleo business network">
-        <div class="dither-viewport" id="hero-viewport" data-lens-stage>
-          <canvas id="hero-dither-canvas" role="img" aria-label="Interactive 3D Bayer-dithered sphere with Cleo Edge live and five upcoming systems in orbit"></canvas>
-          <div class="stage-top">
-            <span class="stage-tag glass" data-refract="0.4"><i class="ph ph-cube-transparent" aria-hidden="true"></i>Drag to orbit</span>
-            <div class="stage-ctrls">
-              <button class="stage-btn glass" id="pulse-sale-btn" type="button" data-refract="0.4">
-                <i class="ph-fill ph-lightning acc" aria-hidden="true"></i><span>Pulse sale</span>
-              </button>
-              <button class="stage-btn glass" id="hero-pause-btn" type="button" aria-pressed="false" aria-label="Pause 3D motion" data-refract="0.4">
-                <i class="ph ph-pause" aria-hidden="true"></i><span>Pause</span>
-              </button>
-            </div>
-          </div>
-          <span class="lens l-orb" aria-hidden="true"></span>
-          <span class="lens l-pill" aria-hidden="true"></span>
-        </div>
-
-        <div class="dither-hud">
-          <div class="dock-row" role="group" aria-label="Focus a Cleo system">
-            <button class="node-pill" type="button" data-node="edge" aria-pressed="true">Edge</button>
-            <button class="node-pill" type="button" data-node="reach" aria-pressed="false">Reach</button>
-            <button class="node-pill" type="button" data-node="flow" aria-pressed="false">Flow</button>
-            <button class="node-pill" type="button" data-node="core" aria-pressed="false">Core</button>
-            <button class="node-pill" type="button" data-node="mesh" aria-pressed="false">Mesh</button>
-            <button class="node-pill" type="button" data-node="spark" aria-pressed="false">Spark</button>
-          </div>
-          <div class="hud-readout" aria-live="polite">
-            <div class="hud-text">
-              <div class="hud-text-top">
-                <b id="hud-title">Cleo Edge (Point of Sale)</b>
-                <span class="chip live" id="hud-badge">Beta 1.4.2-beta.1</span>
-              </div>
-              <p id="hud-desc">Offline-first counter terminal, BIR invoicing, Owner Dashboard, and Back Office.</p>
-            </div>
-            <code class="hud-ev" id="hud-event">edge.sale.committed</code>
-          </div>
-        </div>
+      <div class="hero-corner">
+        <span class="hero-whisper">Drag to orbit</span>
+        <button class="trace-dot lg" id="trace-toggle" type="button" aria-pressed="false" data-refract="0.4">
+          <i class="dot" aria-hidden="true"></i>
+          <span>Network traces</span>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- ACT II: Scroll-Scrubbed Manifesto + Three Tactile Interactable Figures -->
-  <section class="band" id="figures" aria-labelledby="figures-title">
+  <!-- ACT II: Scroll-Scrubbed Statement & Three Borderless Stipple Figures -->
+  <section class="band" id="architecture" aria-labelledby="arch-title">
     <div class="wrap">
-      <h2 id="figures-title" class="sr-only">Interactive architectural principles</h2>
-      <p class="statement" id="manifesto"><b>Disconnected software fractures your business as you grow.</b> Cleo builds counter selling, customers, automation, inventory, integrations, and AI around one immutable ledger you own.</p>
+      <h2 id="arch-title" class="sr-only">Architectural foundation</h2>
+      <p class="statement" id="manifesto"><b>Disconnected software fractures a growing business.</b> Cleo keeps counter selling, customers, automation, inventory, integrations, and AI on one ledger you own.</p>
 
-      <div class="fig-grid">
-        <!-- Fig 01: Interactive 3D Exploded Liquid Glass Ledger Stack -->
-        <article class="fig-card glass-thick" data-refract="0.3">
-          <div class="fig-card-top">
-            <span class="fig-idx">Sovereign Ledger</span>
-            <span class="fig-hint">Drag slider to explode</span>
+      <div class="figs">
+        <!-- 01: Stippled 3D Ledger Strata -->
+        <article class="fig">
+          <div class="fig-top">
+            <span class="mono">01 / Ledger</span>
+            <span class="mono">Hover to tilt</span>
           </div>
           <div class="fig-stage">
-            <div class="stack-3d" id="stack-3d" style="--spread: 14px;">
-              <div class="stack-layer" style="--z:-2"><span>RLS</span><span>tenant_id</span></div>
-              <div class="stack-layer" style="--z:-1"><span>AUDIT</span><span>immutable</span></div>
-              <div class="stack-layer" style="--z:0"><span>STOCK</span><span>wac_cost</span></div>
-              <div class="stack-layer" style="--z:1"><span>JOURNAL</span><span>bir_seq</span></div>
-              <div class="stack-layer top" style="--z:2"><span>EDGE</span><span>71500¢</span></div>
-            </div>
-            <label class="stack-ctrl">
-              <span>Depth</span>
-              <input id="stack-range" type="range" min="4" max="28" value="14" aria-label="Adjust ledger layer separation">
-            </label>
+            <canvas id="fig-strata" role="img" aria-label="Interactive 3D stippled dot planes illustrating append-only ledger isolation"></canvas>
           </div>
-          <div class="fig-body">
-            <h3>Append-only business memory</h3>
-            <p>Every sale, void, refund, and stock movement lives in integer centavos under strict row-level security, never overwritten across apps.</p>
-          </div>
+          <h3>Append-only business memory</h3>
+          <p>Every sale, void, refund, and stock movement records once in integer centavos under strict row-level security.</p>
         </article>
 
-        <!-- Fig 02: Interactive Dithered Synaptic Event Router -->
-        <article class="fig-card glass-thick" data-refract="0.3">
-          <div class="fig-card-top">
-            <span class="fig-idx">Event Bus</span>
-            <span class="fig-hint">Move and click to fire pulse</span>
+        <!-- 02: Stippled Synaptic Event Bus -->
+        <article class="fig">
+          <div class="fig-top">
+            <span class="mono">02 / Events</span>
+            <span class="mono">Click to pulse</span>
           </div>
           <div class="fig-stage">
-            <canvas class="synapse-canvas" id="synapse-canvas" role="img" aria-label="Interactive dithered event queue canvas; click to dispatch event waves across Cleo systems"></canvas>
+            <canvas id="fig-bus" role="img" aria-label="Interactive stippled event network; click to dispatch signal particles across Cleo branches"></canvas>
           </div>
-          <div class="fig-body">
-            <h3>Queued synapses, zero coupling</h3>
-            <p>Future modules subscribe to committed domain events through message queues rather than mutating another module’s tables.</p>
-          </div>
+          <h3>Queued signals, zero coupling</h3>
+          <p>Upcoming systems subscribe to committed domain events through queues rather than mutating counter tables.</p>
         </article>
 
-        <!-- Fig 03: Interactive Offline Isolation Breaker -->
-        <article class="fig-card glass-thick" data-refract="0.3">
-          <div class="fig-card-top">
-            <span class="fig-idx">Counter Isolation</span>
-            <span class="fig-hint">Flip connection live</span>
+        <!-- 03: Interactive Offline Isolation -->
+        <article class="fig" id="fig-offline-card" data-offline="false">
+          <div class="fig-top">
+            <span class="mono">03 / Isolation</span>
+            <span class="mono" id="off-mode-note">Online</span>
           </div>
           <div class="fig-stage">
-            <div class="breaker-stage" id="breaker-stage" data-offline="false">
-              <div class="breaker-top">
-                <span class="breaker-status"><i class="b-dot" aria-hidden="true"></i><span id="breaker-lbl">Cloud connected</span></span>
-                <button class="ios-switch" id="breaker-switch" type="button" role="switch" aria-checked="true" aria-label="Toggle cloud connection"></button>
-              </div>
-              <div class="breaker-viz">
-                <div class="b-box edge">
-                  <b>Cleo Edge</b>
-                  <span id="breaker-inv">INV 00001249</span>
-                </div>
-                <i class="ph ph-arrows-left-right b-link" id="breaker-icon" aria-hidden="true"></i>
-                <div class="b-box cloud">
-                  <b>Cloud &amp; Network</b>
-                  <span id="breaker-cloud">Synced</span>
-                </div>
-              </div>
-              <div class="breaker-foot">
-                <span class="breaker-queue" id="breaker-queue">0 queued locally</span>
-                <button class="mini-act" id="breaker-ring" type="button">+ Ring sale</button>
-              </div>
-            </div>
+            <canvas id="fig-offline" role="img" aria-label="Interactive stippled counter and cloud cluster showing offline checkout resilience"></canvas>
           </div>
-          <div class="fig-body">
-            <h3>Checkout never waits on the cloud</h3>
-            <p>Cut the internet and keep ringing sales. Cleo Edge holds invoices locally and uploads idempotently the moment connectivity returns.</p>
+          <h3>Checkout never waits on the cloud</h3>
+          <p>Cut connectivity and keep ringing sales. Cleo Edge holds invoices locally and syncs idempotently on reconnect.</p>
+          <div class="offline-bar">
+            <span class="offline-state"><i class="sdot" aria-hidden="true"></i><span id="off-readout">INV 00001249 · 0 queued</span></span>
+            <div class="offline-ctrls">
+              <button class="mini-pill" id="off-ring" type="button">+ Ring</button>
+              <button class="ios-switch" id="off-switch" type="button" role="switch" aria-checked="true" aria-label="Toggle cloud connection"></button>
+            </div>
           </div>
         </article>
       </div>
+
+      <details class="arch-note">
+        <summary>
+          <span>Read how the shared ledger stays compliant across branches</span>
+          <i class="ph ph-plus" aria-hidden="true"></i>
+        </summary>
+        <div class="arch-note-body">
+          <p>Every amount is stored in integer centavos alongside UTC timestamps and Asia/Manila business dates, keeping BIR sequential invoices and non-resettable grand totals exact.</p>
+          <p>Cleo Edge runs offline on Windows, Android tablets, and the browser with zero dependency on downstream CRM, automation, or AI services.</p>
+          <p>As Reach, Flow, Core, Mesh, and Spark launch, each reads the same tenant-scoped ledger through signed queues with human approval on financial writes.</p>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- ACT III: Interactive Master-Detail Dithered Sculpture Studio (#systems) -->
+  <!-- ACT III: The Six Systems — Morphing 3D Point-Cloud & Real Cleo Edge Showcase -->
   <section class="band" id="systems" aria-labelledby="systems-title">
     <div class="wrap">
       <div class="band-head">
-        <div class="band-head-copy">
-          <h2 id="systems-title">The Cleo suite <span class="mute">from counter to core</span></h2>
-          <p>Select any branch to inspect its live sculpture, planned role, and release status. Only Cleo Edge is currently available.</p>
+        <h2 id="systems-title">Six systems, <span class="mute">one connected architecture</span></h2>
+        <div class="band-head-r">
+          <p>Cleo Edge is live in Beta today. Select any upcoming branch to inspect its live point-cloud model and planned role.</p>
         </div>
       </div>
 
-      <div class="studio">
-        <div class="studio-rail" role="tablist" aria-label="Cleo product systems">
-          <button class="sys-tab" type="button" role="tab" data-sys="edge" aria-selected="true">
-            <span class="sys-ic" aria-hidden="true"><i class="ph ph-storefront"></i></span>
-            <span class="sys-meta"><b>Cleo Edge</b><span>Point of Sale</span></span>
-            <span class="chip live">Beta</span>
-          </button>
-          <button class="sys-tab" type="button" role="tab" data-sys="reach" aria-selected="false">
-            <span class="sys-ic" aria-hidden="true"><i class="ph ph-users-three"></i></span>
-            <span class="sys-meta"><b>Cleo Reach</b><span>CRM</span></span>
-            <span class="chip dev">In dev</span>
-          </button>
-          <button class="sys-tab" type="button" role="tab" data-sys="flow" aria-selected="false">
-            <span class="sys-ic" aria-hidden="true"><i class="ph ph-flow-arrow"></i></span>
-            <span class="sys-meta"><b>Cleo Flow</b><span>BAS Automation</span></span>
-            <span class="chip dev">In dev</span>
-          </button>
-          <button class="sys-tab" type="button" role="tab" data-sys="core" aria-selected="false">
-            <span class="sys-ic" aria-hidden="true"><i class="ph ph-cube"></i></span>
-            <span class="sys-meta"><b>Cleo Core</b><span>ERP</span></span>
-            <span class="chip dev">In dev</span>
-          </button>
-          <button class="sys-tab" type="button" role="tab" data-sys="mesh" aria-selected="false">
-            <span class="sys-ic" aria-hidden="true"><i class="ph ph-plugs-connected"></i></span>
-            <span class="sys-meta"><b>Cleo Mesh</b><span>System Integration</span></span>
-            <span class="chip dev">In dev</span>
-          </button>
-          <button class="sys-tab" type="button" role="tab" data-sys="spark" aria-selected="false">
-            <span class="sys-ic" aria-hidden="true"><i class="ph ph-sparkle"></i></span>
-            <span class="sys-meta"><b>Cleo Spark</b><span>Built-in AI Layer</span></span>
-            <span class="chip spark">In dev</span>
-          </button>
+      <div class="sys-dock-wrap">
+        <div class="sys-dock lg" role="tablist" aria-label="Cleo product systems" data-refract="0.4">
+          <button class="sys-tab" type="button" role="tab" data-sys="edge" aria-selected="true"><i class="s-dot" aria-hidden="true"></i>Cleo Edge</button>
+          <button class="sys-tab" type="button" role="tab" data-sys="reach" aria-selected="false"><i class="s-dot" aria-hidden="true"></i>Reach</button>
+          <button class="sys-tab" type="button" role="tab" data-sys="flow" aria-selected="false"><i class="s-dot" aria-hidden="true"></i>Flow</button>
+          <button class="sys-tab" type="button" role="tab" data-sys="core" aria-selected="false"><i class="s-dot" aria-hidden="true"></i>Core</button>
+          <button class="sys-tab" type="button" role="tab" data-sys="mesh" aria-selected="false"><i class="s-dot" aria-hidden="true"></i>Mesh</button>
+          <button class="sys-tab" type="button" role="tab" data-sys="spark" aria-selected="false"><i class="s-dot" aria-hidden="true"></i>Spark</button>
         </div>
+        <span class="mono" id="studio-hint">Live product · Drag glass lenses</span>
+      </div>
 
-        <div class="studio-stage">
-          <div class="studio-visual">
-            <canvas id="studio-canvas" aria-hidden="true"></canvas>
-            <div class="edge-preview-wrap glass" id="edge-preview-wrap" data-refract="0.35">
-              <picture>
-                <source id="edge-src-dark" media="(prefers-color-scheme: dark)" srcset="assets/landing/terminal-dark.jpg">
-                <img id="edge-src-img" src="assets/landing/terminal-light.jpg" alt="Cleo Edge Terminal live product interface" width="1312" height="820" loading="lazy">
-              </picture>
-            </div>
-            <div class="edge-sub-tabs glass" id="edge-sub-tabs" role="group" aria-label="Switch Cleo Edge view">
-              <button type="button" data-ev="terminal" aria-pressed="true">Terminal</button>
-              <button type="button" data-ev="owner" aria-pressed="false">Owner</button>
-              <button type="button" data-ev="backoffice" aria-pressed="false">Back Office</button>
-              <button type="button" id="edge-expand-btn" aria-label="Inspect full screen"><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
-            </div>
-          </div>
+      <div class="sys-stage" id="sys-stage">
+        <canvas id="studio-canvas" aria-hidden="true"></canvas>
 
-          <div class="studio-spec" aria-live="polite">
-            <div class="studio-spec-top">
-              <h3 id="spec-title">Cleo Edge</h3>
-              <span class="chip live" id="spec-badge">Beta 1.4.2-beta.1</span>
-            </div>
-            <p id="spec-desc">The live offline-first POS combining Terminal, Owner Dashboard, and Back Office in one fast app across web, Windows 10/11, and Android tablets.</p>
-            <div class="studio-tags" id="spec-tags">
-              <span>Offline selling</span>
-              <span>BIR invoicing</span>
-              <span>Multi-branch ready</span>
-              <span>Windows &amp; Android</span>
-            </div>
-            <div class="studio-acts" id="spec-acts">
-              <a class="btn red small" href="edge">Visit Cleo Edge</a>
-              <a class="text-link" href="app?demo#/">Try interactive demo<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-            </div>
+        <!-- Real Cleo Edge Product Showcase (Visible when Cleo Edge is active) -->
+        <div class="edge-showcase" id="edge-showcase" data-lens-stage>
+          <div class="edge-frame">
+            <img id="edge-shot" src="assets/landing/terminal-dark.jpg" alt="Cleo Edge Terminal live product interface" width="1312" height="820" loading="lazy">
           </div>
+          <span class="lens l-round" aria-hidden="true"></span>
+          <span class="lens l-pill" aria-hidden="true"></span>
+          <div class="edge-sub-dock lg" role="group" aria-label="Switch Cleo Edge screen" data-refract="0.4">
+            <button type="button" data-ev="terminal" aria-pressed="true">Terminal</button>
+            <button type="button" data-ev="owner" aria-pressed="false">Owner</button>
+            <button type="button" data-ev="backoffice" aria-pressed="false">Back Office</button>
+            <button type="button" id="edge-zoom" aria-label="Inspect full screen"><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sys-spec" aria-live="polite">
+        <div class="sys-spec-id">
+          <span class="tag live" id="spec-badge">Beta 1.4.2-beta.1</span>
+          <h3 id="spec-title">Cleo Edge</h3>
+          <span class="mono" id="spec-kind">Point of Sale · Live now</span>
+        </div>
+        <div class="sys-spec-desc">
+          <p id="spec-desc">Offline-first counter selling, BIR-ready invoicing, Owner Dashboard, and Back Office in one fast app across web, Windows 10/11, and Android tablets.</p>
+          <ul class="sys-points" id="spec-points">
+            <li>Offline selling</li>
+            <li>Sequential BIR invoices</li>
+            <li>Multi-branch ready</li>
+          </ul>
+        </div>
+        <div class="sys-spec-acts" id="spec-acts">
+          <a class="btn red small" href="edge">Visit Cleo Edge</a>
+          <a class="arrow-link" href="app?demo#/">Try live demo<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ACT IV: MindCorpus Sovereign Dualism — Draggable Refractive Liquid Glass Split Curtain -->
-  <section class="band" id="dualism" aria-labelledby="dual-title">
+  <!-- ACT IV: Sovereign Ledger vs Reactive Network -->
+  <section class="band" id="ledger" aria-labelledby="ledger-title">
     <div class="wrap">
       <div class="band-head">
-        <div class="band-head-copy">
-          <h2 id="dual-title">Sovereign ledger, <span class="mute">accountable intelligence</span></h2>
-          <p>Drag the glass divider to compare what Cleo writes permanently into your business ledger against what downstream automation and AI will read asynchronously.</p>
-        </div>
-        <div class="seg" role="group" aria-label="Dualism split presets">
-          <button type="button" data-split="85" aria-pressed="false">Ledger</button>
-          <button type="button" data-split="50" aria-pressed="true">50 / 50</button>
-          <button type="button" data-split="15" aria-pressed="false">Reactive</button>
+        <h2 id="ledger-title">Sovereign ledger, <span class="mute">reactive network</span></h2>
+        <div class="band-head-r">
+          <p>Drag the refractive glass divider to compare permanent centavo records against the asynchronous events downstream modules consume.</p>
+          <div class="curtain-head-acts lg" role="group" aria-label="Split view presets" data-refract="0.35">
+            <button type="button" data-split="84" aria-pressed="false">Ledger</button>
+            <button type="button" data-split="50" aria-pressed="true">50 / 50</button>
+            <button type="button" data-split="16" aria-pressed="false">Network</button>
+          </div>
         </div>
       </div>
 
-      <div class="curtain-stage" id="curtain-stage">
+      <div class="curtain" id="curtain">
         <div class="curtain-layer curtain-ledger">
           <div class="curtain-cols">
-            <div class="curtain-card">
-              <div class="curtain-card-head">
-                <h3>Immutable operational records</h3>
-                <span class="chip live">Active foundation</span>
+            <div class="curtain-pane">
+              <div class="curtain-pane-head">
+                <h3>Immutable operational record</h3>
+                <span class="tag live">Active foundation</span>
               </div>
-              <p>Written once in integer centavos and scoped strictly to your business. Voids and refunds append compensating records so history stays intact.</p>
-              <pre class="curtain-pre"><code>{
+              <p>Written once in integer centavos and isolated to your tenant. Voids and refunds append compensating records so financial history stays untouched.</p>
+              <pre class="curtain-code"><code>{
   "invoice": "00001249",
   "terminal": "BGC-T1",
   "total_centavos": 71500,
@@ -1061,88 +995,88 @@ p { text-wrap: pretty; }
           </div>
         </div>
 
-        <div class="curtain-layer curtain-reactive">
+        <div class="curtain-layer curtain-network">
           <div class="curtain-cols">
             <div aria-hidden="true"></div>
-            <div class="curtain-card">
-              <div class="curtain-card-head">
-                <h3>Event-driven systems &amp; Spark</h3>
-                <span class="chip spark">In development</span>
+            <div class="curtain-pane">
+              <div class="curtain-pane-head">
+                <h3>Event-driven modules &amp; Spark</h3>
+                <span class="tag dev">In development</span>
               </div>
-              <p>Reach, Flow, Core, Mesh, and Spark subscribe to committed sales asynchronously, keeping counter checkout fast and requiring human approval before writes.</p>
-              <pre class="curtain-pre"><code>event: edge.sale.committed
-  ├─▶ core.stock      (deduct recipe BOM)
-  ├─▶ reach.loyalty   (credit customer pts)
-  ├─▶ flow.rules      (check reorder rule)
-  ├─▶ mesh.webhooks   (sync accounting)
-  └─▶ spark.readonly  (update forecast)</code></pre>
+              <p>Reach, Flow, Core, Mesh, and Spark read committed sales asynchronously so counter speed never degrades and writes always wait on human sign-off.</p>
+              <pre class="curtain-code"><code>event: edge.sale.committed
+  |- core.stock     (deduct recipe BOM)
+  |- reach.loyalty  (credit member pts)
+  |- flow.rules     (check reorder rule)
+  |- mesh.webhooks  (sync accounting)
+  `- spark.readonly (refresh forecast)</code></pre>
             </div>
           </div>
         </div>
 
-        <div class="curtain-divider" aria-hidden="true"></div>
-        <button class="curtain-knob glass" id="curtain-knob" type="button" data-refract="0.85" aria-label="Drag to adjust Ledger versus Reactive split" aria-valuenow="50" aria-valuemin="10" aria-valuemax="90" role="slider">
+        <div class="curtain-line" aria-hidden="true"></div>
+        <button class="curtain-knob lg" id="curtain-knob" type="button" role="slider" aria-label="Drag to adjust Ledger versus Network split" aria-valuenow="50" aria-valuemin="12" aria-valuemax="88" data-refract="0.8">
           <i class="ph ph-arrows-horizontal" aria-hidden="true"></i>
         </button>
       </div>
     </div>
   </section>
 
-  <!-- ACT V: Cleo Spark Concept Console (Explicitly Unreleased / In Development) -->
+  <!-- ACT V: Cleo Spark Quiet Concept Preview -->
   <section class="band" id="spark" aria-labelledby="spark-title">
     <div class="wrap">
       <div class="band-head">
-        <div class="band-head-copy">
-          <h2 id="spark-title">Cleo Spark <span class="mute">across every branch</span></h2>
-          <p>Cleo Spark is in active design to live inside every Cleo product, citing exact branch figures and holding every draft for human approval.</p>
+        <h2 id="spark-title">Cleo Spark <span class="mute">across every system</span></h2>
+        <div class="band-head-r">
+          <p>In development to surface cited answers across branches while holding every purchase order or change for owner approval.</p>
+          <span class="tag spark"><i class="ph-fill ph-sparkle" aria-hidden="true"></i>Concept preview (In development)</span>
         </div>
-        <span class="chip spark"><i class="ph-fill ph-sparkle" aria-hidden="true"></i>Concept preview (In development)</span>
       </div>
 
       <div class="spark-grid">
-        <div class="spark-prompts" role="group" aria-label="Sample Cleo Spark questions">
-          <button class="spark-btn" type="button" data-spark="0" aria-pressed="true">
+        <div class="spark-list" role="group" aria-label="Sample Cleo Spark questions">
+          <button class="spark-q" type="button" data-spark="0" aria-pressed="true">
             <b>Which branches will run short on key ingredients before Saturday?</b>
             <span>Cleo Edge velocity and planned Cleo Core stock balances</span>
           </button>
-          <button class="spark-btn" type="button" data-spark="1" aria-pressed="false">
+          <button class="spark-q" type="button" data-spark="1" aria-pressed="false">
             <b>Flag unusual void or discount spikes across shifts this week.</b>
             <span>Cleo Edge shift audit log and approval thresholds</span>
           </button>
-          <button class="spark-btn" type="button" data-spark="2" aria-pressed="false">
-            <b>Draft a supplier restock order and route it for manager approval.</b>
+          <button class="spark-q" type="button" data-spark="2" aria-pressed="false">
+            <b>Draft a supplier restock order and route it for manager sign-off.</b>
             <span>Planned Cleo Core supplier costs and Cleo Flow rules</span>
           </button>
         </div>
 
-        <div class="spark-panel glass-thick" data-refract="0.3" aria-live="polite">
-          <div class="spark-top">
+        <div class="spark-out lg-thick" data-refract="0.3" aria-live="polite">
+          <div class="spark-out-top">
             <span class="spark-id"><i class="ph-fill ph-sparkle" aria-hidden="true"></i>Cleo Spark</span>
-            <span class="chip dev" id="spark-scope">Concept: Edge + Core</span>
+            <span class="tag dev" id="spark-scope">Concept: Edge + Core</span>
           </div>
-          <p id="spark-answer">Based on the last four weekends of branch sales and current on-hand balances, two items at Salcedo and BGC are projected to cross reorder points by Friday afternoon.</p>
+          <p class="spark-answer" id="spark-answer">Based on the last four weekends of branch velocity and current balances, two items at BGC and Salcedo are projected to cross reorder points by Friday afternoon.</p>
           <ul class="spark-facts" id="spark-facts">
-            <li>Oat Milk 1L (BGC)<span>14 units left, ~18 needed Fri–Sun</span></li>
-            <li>House Espresso Beans 1kg (Salcedo)<span>3 bags left, ~5 needed Fri–Sun</span></li>
-            <li>Proposed action<span>Draft purchase order for owner review</span></li>
+            <li>Oat Milk 1L (BGC)<span>14 left · ~18 needed Fri-Sun</span></li>
+            <li>House Espresso Beans 1kg (Salcedo)<span>3 left · ~5 needed Fri-Sun</span></li>
+            <li>Proposed step<span>Draft PO queued for owner review</span></li>
           </ul>
-          <p class="spark-guard">Concept preview only: Cleo Spark is unreleased and still under development. Every operational write will require explicit human sign-off.</p>
+          <p class="spark-guard">Concept preview only. Cleo Spark is unreleased and still in development; operational writes will always require explicit human approval.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ACT VI: Interactive Dithered Cleo Emblem Closing + Unified Footer -->
-  <section class="closing-zone" aria-labelledby="closing-title">
+  <!-- ACT VI: Interactive Stippled Cleo Emblem Closing + 5-Column Footer -->
+  <section class="closing" aria-labelledby="closing-title">
     <div class="wrap closing-inner">
-      <div class="emblem-dither-wrap" id="emblem-wrap" title="Click to ripple">
-        <canvas id="emblem-canvas" role="img" aria-label="Interactive Bayer-dithered Cleo emblem"></canvas>
+      <div class="emblem-wrap" id="emblem-wrap" title="Hover or click">
+        <canvas id="emblem-cloud" role="img" aria-label="Interactive stippled point-cloud rendering of the Cleo emblem"></canvas>
       </div>
-      <h2 id="closing-title">Begin at the counter with Cleo Edge</h2>
+      <h2 id="closing-title">The network that <span class="spec-word">starts</span> at your counter.</h2>
       <p>Run Cleo Edge Beta today on Windows, Android, or the web. Your ledger is already shaped for the systems taking form around it.</p>
       <div class="closing-acts">
         <a class="btn red" href="signup">Start with Cleo Edge</a>
-        <a class="btn glass glass-btn" href="edge" data-refract="0.45">Visit Cleo Edge</a>
+        <a class="btn lg glass-btn" href="edge" data-refract="0.45">Visit Cleo Edge</a>
       </div>
     </div>
 
@@ -1175,8 +1109,8 @@ p { text-wrap: pretty; }
           <div>
             <h2>Architecture</h2>
             <ul>
-              <li><a href="#figures">Interactive figures</a></li>
-              <li><a href="#dualism">Sovereign ledger</a></li>
+              <li><a href="#architecture">Foundation</a></li>
+              <li><a href="#ledger">Sovereign ledger</a></li>
               <li><a href="#spark">Cleo Spark concept</a></li>
             </ul>
           </div>
@@ -1205,17 +1139,14 @@ p { text-wrap: pretty; }
   <div class="screen-dialog-bar">
     <div>
       <h3 id="screen-dialog-title">Cleo Edge Terminal</h3>
-      <p>Live product interface · sample data</p>
+      <p>Live product interface, sample data</p>
     </div>
     <button class="icon-btn" id="screen-close" type="button" aria-label="Close enlarged preview">
       <i class="ph ph-x" aria-hidden="true"></i>
     </button>
   </div>
   <div class="screen-dialog-body">
-    <picture>
-      <source id="dlg-dark" media="(prefers-color-scheme: dark)" srcset="assets/landing/terminal-dark.jpg">
-      <img id="dlg-img" src="assets/landing/terminal-light.jpg" alt="Cleo Edge enlarged interface" width="1312" height="820">
-    </picture>
+    <img id="dlg-img" src="assets/landing/terminal-dark.jpg" alt="Cleo Edge enlarged interface" width="1312" height="820">
   </div>
 </dialog>
 
@@ -1225,21 +1156,42 @@ p { text-wrap: pretty; }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const lightScheme = matchMedia('(prefers-color-scheme: light)');
-  const isLightMode = () => lightScheme.matches && document.documentElement.dataset.theme !== 'dark';
+  const TAU = Math.PI * 2;
 
-  /* ---------- True 8x8 Bayer Ordered Dithering Matrix (0..63 normalized) ---------- */
-  const BAYER8 = [
-     0,32, 8,40, 2,34,10,42,
-    48,16,56,24,50,18,58,26,
-    12,44, 4,36,14,46, 6,38,
-    60,28,52,20,62,30,54,22,
-     3,35,11,43, 1,33, 9,41,
-    51,19,59,27,49,17,57,25,
-    15,47, 7,39,13,45, 5,37,
-    63,31,55,23,61,29,53,21
-  ].map((v) => (v + 0.5) / 64);
+  /* Deterministic fast PRNG so every sculpture looks balanced on first paint */
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* Cleo spectral palette (vibrant luminous stops calibrated for pure #000000 void) */
+  const SPECTRUM_STOPS = [
+    [255, 76, 66],   // 0.00 Edge Crimson
+    [255, 148, 54],  // 0.18 Warm Coral
+    [252, 224, 92],  // 0.36 Reach Solar Amber
+    [84, 236, 146],  // 0.54 Flow Luminous Mint
+    [76, 212, 255],  // 0.72 Core Electric Cyan
+    [142, 132, 255], // 0.86 Mesh Indigo
+    [216, 134, 255]  // 1.00 Spark Violet
+  ];
+  function sampleSpectrum(t) {
+    const u = clamp(t, 0, 1) * (SPECTRUM_STOPS.length - 1);
+    const i = Math.min(SPECTRUM_STOPS.length - 2, Math.floor(u));
+    const f = u - i;
+    const a = SPECTRUM_STOPS[i], b = SPECTRUM_STOPS[i + 1];
+    return [
+      Math.round(a[0] + (b[0] - a[0]) * f),
+      Math.round(a[1] + (b[1] - a[1]) * f),
+      Math.round(a[2] + (b[2] - a[2]) * f)
+    ];
+  }
 
   /* ---------- 1. True SVG Liquid Glass Rim Refraction (Chromium, graceful fallback elsewhere) ---------- */
   const refract = (() => {
@@ -1248,743 +1200,1262 @@ p { text-wrap: pretty; }
     if (!chromium || matchMedia('(prefers-reduced-transparency: reduce)').matches) return { attach() {} };
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg'), defs = document.createElementNS(NS, 'defs');
-    svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
-    svg.style.position = 'absolute'; svg.appendChild(defs); document.body.appendChild(svg);
-    let uid = 0;
-    function buildMap(w, h, radius, bezel) {
-      const S = Math.min(1, Math.max(6 / bezel, 340 / Math.max(w, h)));
-      const cw = Math.max(8, Math.round(w * S)), ch = Math.max(8, Math.round(h * S));
-      const c = document.createElement('canvas'); c.width = cw; c.height = ch;
-      const x = c.getContext('2d'), img = x.createImageData(cw, ch), d = img.data;
-      const r = radius * (cw / w), bz = Math.max(2, bezel * (cw / w)), hx = cw / 2, hy = ch / 2;
-      for (let y = 0, i = 0; y < ch; y++) {
-        const py = y + 0.5 - hy, qy = Math.abs(py) - (hy - r);
-        for (let k = 0; k < cw; k++, i += 4) {
-          let R = 128, G = 128;
-          const px = k + 0.5 - hx, qx = Math.abs(px) - (hx - r);
-          const inside = -(Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r);
-          if (inside >= 0 && inside < bz) {
-            const m = (1 - inside / bz) ** 2.2 * 127;
-            let nx, ny;
-            if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; nx = (qx / l) * Math.sign(px); ny = (qy / l) * Math.sign(py); }
-            else if (qx > qy) { nx = Math.sign(px); ny = 0; } else { nx = 0; ny = Math.sign(py); }
-            R = 128 + nx * m; G = 128 + ny * m;
+    svg.setAttribute('aria-hidden', 'true');
+    svg.style.cssText = 'position:fixed;width:0;height:0;pointer-events:none';
+    svg.appendChild(defs);
+    document.body.appendChild(svg);
+    const canvas = document.createElement('canvas');
+    const c = canvas.getContext('2d');
+    const S = 180;
+    let id = 0;
+
+    function buildMap(w, h, r, strength) {
+      const a = h / w, W = S, H = Math.max(24, Math.round(S * a));
+      const rx = Math.min(r / w, 0.5), ry = Math.min(r / h, 0.5);
+      const rim = Math.min(0.46, Math.max(0.24, Math.min(w, h) * 0.24 / Math.min(w, h)));
+      canvas.width = W; canvas.height = H;
+      const img = c.createImageData(W, H), d = img.data;
+      const sx = 0.5 - rx, sy = 0.5 - ry;
+      for (let y = 0; y < H; y++) {
+        const ny = (y + 0.5) / H - 0.5;
+        for (let x = 0; x < W; x++) {
+          const nx = (x + 0.5) / W - 0.5;
+          const qx = Math.abs(nx) - sx, qy = Math.abs(ny) - sy;
+          const ox = Math.max(qx, 0), oy = Math.max(qy, 0);
+          let gx = 0, gy = 0, sd = 0;
+          if (ox > 0 || oy > 0) {
+            const len = Math.hypot(ox, oy);
+            sd = len - rx;
+            gx = ox / len * Math.sign(nx);
+            gy = oy / len * Math.sign(ny);
+          } else if (qx > qy) {
+            sd = qx - rx; gx = Math.sign(nx);
+          } else {
+            sd = qy - ry; gy = Math.sign(ny);
           }
-          d[i] = R; d[i + 1] = G; d[i + 2] = 128; d[i + 3] = 255;
+          const t = Math.max(0, Math.min(1, -sd / rim));
+          const mag = (1 - t) * (1 - t) * strength;
+          const k = (y * W + x) * 4;
+          d[k] = Math.round(128 - gx * mag * 127);
+          d[k + 1] = Math.round(128 - gy * mag * 127);
+          d[k + 2] = 128; d[k + 3] = 255;
         }
       }
-      x.putImageData(img, 0, 0);
-      return c.toDataURL();
+      c.putImageData(img, 0, 0);
+      return canvas.toDataURL();
     }
-    function attach(el, strength = 0.55) {
-      const make = () => {
-        const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return;
-        const rr = getComputedStyle(el).borderTopLeftRadius;
-        const r = Math.min(rr.endsWith('%') ? Math.min(w, h) * parseFloat(rr) / 100 : parseFloat(rr) || 0, Math.min(w, h) / 2);
-        const bezel = Math.max(8, Math.round(Math.min(w, h) / 2 * strength)), scale = Math.round(bezel * 1.55);
-        const id = 'clg' + ++uid, filter = document.createElementNS(NS, 'filter');
-        for (const [k, v] of Object.entries({ id, x: 0, y: 0, width: w, height: h, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' })) filter.setAttribute(k, v);
-        const image = document.createElementNS(NS, 'feImage');
-        for (const [k, v] of Object.entries({ x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'rim', href: buildMap(w, h, r, bezel) })) image.setAttribute(k, v);
-        const shift = document.createElementNS(NS, 'feDisplacementMap');
-        for (const [k, v] of Object.entries({ in: 'SourceGraphic', in2: 'rim', scale, xChannelSelector: 'R', yChannelSelector: 'G' })) shift.setAttribute(k, v);
-        filter.append(image, shift);
-        el._lgf?.remove(); el._lgf = filter; defs.appendChild(filter);
-        el.style.setProperty('--refract', `url(#${id})`);
+
+    function attach(el, strength = 0.45) {
+      if (!el) return;
+      const fid = 'cleo-lg-' + (++id);
+      const f = document.createElementNS(NS, 'filter');
+      f.id = fid; f.setAttribute('x', '0%'); f.setAttribute('y', '0%');
+      f.setAttribute('width', '100%'); f.setAttribute('height', '100%');
+      f.setAttribute('color-interpolation-filters', 'sRGB');
+      const feImg = document.createElementNS(NS, 'feImage');
+      feImg.setAttribute('preserveAspectRatio', 'none');
+      feImg.setAttribute('result', 'm');
+      const disp = document.createElementNS(NS, 'feDisplacementMap');
+      disp.setAttribute('in', 'SourceGraphic'); disp.setAttribute('in2', 'm');
+      disp.setAttribute('xChannelSelector', 'R'); disp.setAttribute('yChannelSelector', 'G');
+      f.append(feImg, disp); defs.appendChild(f);
+      let lw = 0, lh = 0;
+      const update = () => {
+        const b = el.getBoundingClientRect();
+        const w = Math.round(b.width), h = Math.round(b.height);
+        if (w < 8 || h < 8 || (w === lw && h === lh)) return;
+        lw = w; lh = h;
+        const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, Math.min(w, h) / 2);
+        feImg.setAttribute('href', buildMap(w, h, r, strength));
+        disp.setAttribute('scale', Math.round(Math.min(28, Math.max(8, Math.min(w, h) * 0.24))));
+        el.style.setProperty('--refract', `url(#${fid})`);
       };
-      requestAnimationFrame(make);
-      let t = 0; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(make, 140); }).observe(el);
+      new ResizeObserver(update).observe(el);
+      update();
     }
     return { attach };
   })();
 
-  const navBar = $('#nav-bar');
-  if (navBar) refract.attach(navBar, 0.45);
   $$('[data-refract]').forEach((el) => refract.attach(el, parseFloat(el.dataset.refract) || 0.45));
 
-  /* ---------- 2. Sticky Nav, Mobile Menu, Word-by-Word Hero & Scroll-Scrub Manifesto ---------- */
-  function wrapWords(el, cls) {
-    let idx = 0;
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), list = [];
-    while (walker.nextNode()) list.push(walker.currentNode);
-    list.forEach((n) => {
-      const frag = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.append(part); return; }
-        const span = document.createElement('span');
-        span.className = cls; span.style.setProperty('--i', idx++); span.textContent = part;
-        frag.append(span);
-      });
-      n.replaceWith(frag);
-    });
-    return $$(`.${cls}`, el);
-  }
-  if (!reducedMotion.matches) {
-    const h1 = $('#hero-title'); if (h1) wrapWords(h1, 'hw');
-  }
-  const manifesto = $('#manifesto');
-  const mWords = manifesto && !reducedMotion.matches ? wrapWords(manifesto, 'w') : [];
-  if (mWords.length) manifesto.classList.add('scrub');
+  /* ---------- 2. Sticky Floating Nav Scroll Shadow + Mobile Menu ---------- */
+  const navBar = $('#nav-bar');
+  const syncNav = () => navBar.toggleAttribute('data-scrolled', scrollY > 24);
+  addEventListener('scroll', syncNav, { passive: true });
+  syncNav();
 
-  const syncScroll = () => {
-    navBar?.toggleAttribute('data-scrolled', scrollY > 10);
-    if (mWords.length) {
-      const r = manifesto.getBoundingClientRect(), H = innerHeight;
-      const p = clamp((H * 0.84 - r.top) / (r.height + H * 0.34), 0, 1);
-      const count = Math.round(p * mWords.length);
-      mWords.forEach((w, i) => w.classList.toggle('on', i < count));
-    }
-  };
-  addEventListener('scroll', syncScroll, { passive: true });
-  addEventListener('resize', syncScroll, { passive: true });
-  syncScroll();
-
-  const menuBtn = $('#menu-toggle'), mobileMenu = $('#mobile-menu');
+  const menuBtn = $('#menu-toggle');
+  const mobileMenu = $('#mobile-menu');
   if (menuBtn && mobileMenu) {
     const closeMenu = () => { mobileMenu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); };
     menuBtn.addEventListener('click', () => {
-      const open = mobileMenu.hidden; mobileMenu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
+      const open = mobileMenu.hidden;
+      mobileMenu.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', String(open));
     });
-    $$('a', mobileMenu).forEach((a) => a.addEventListener('click', closeMenu));
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mobileMenu.hidden) { closeMenu(); menuBtn.focus(); } });
+    mobileMenu.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mobileMenu.hidden) closeMenu(); });
   }
 
-  /* ---------- 3. Full-Viewport Animated Bayer-8x8 Ordered Dithered Backdrop ---------- */
+  /* ---------- 3. ACT I: Mindcorpus-Grade Organic 3D Stippled Point-Cloud Hero ---------- */
   (() => {
-    const c = $('#dither-bg'), ctx = c?.getContext('2d');
-    if (!ctx || matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
-    const SCALE = 4; // crisp 4px dither pixel pitch
-    let W = 0, H = 0, img = null, raf = 0, last = 0;
-    const ptr = { x: 0.5, y: 0.3, tx: 0.5, ty: 0.3, active: 0 };
-    const ripples = [];
+    const stage = $('#hero-stage');
+    const canvas = $('#hero-cloud');
+    const overlay = $('#hero-overlay');
+    const traceBtn = $('#trace-toggle');
+    if (!stage || !canvas || !overlay) return;
+    const ctx = canvas.getContext('2d');
+    const octx = overlay.getContext('2d');
 
+    const rand = mulberry32(42071);
+
+    /* Sculpt 6 organically fused folded volumetric shells forming one sweeping Mindcorpus-like
+       archipelago / neural point-cloud across the center-right void */
+    const LOBES = [
+      { id: 'edge',  name: 'Cleo Edge',  note: 'INV 00001249 · ₱715.00 · Beta', cx: -0.88, cy:  0.14, cz:  0.18, rx: 0.50, ry: 0.34, rz: 0.38, count: 2950, hue: 0.04 },
+      { id: 'reach', name: 'Cleo Reach', note: 'CRM · Loyalty sync (In dev)',    cx: -0.48, cy: -0.54, cz: -0.06, rx: 0.42, ry: 0.36, rz: 0.34, count: 2200, hue: 0.22 },
+      { id: 'flow',  name: 'Cleo Flow',  note: 'BAS · Reorder rule (In dev)',    cx: -0.02, cy: -0.04, cz:  0.22, rx: 0.54, ry: 0.48, rz: 0.40, count: 3400, hue: 0.47 },
+      { id: 'core',  name: 'Cleo Core',  note: 'ERP · Stock BOM (In dev)',       cx:  0.42, cy:  0.26, cz: -0.14, rx: 0.48, ry: 0.45, rz: 0.38, count: 2850, hue: 0.68 },
+      { id: 'mesh',  name: 'Cleo Mesh',  note: 'SI · Ledger webhook (In dev)',   cx:  0.78, cy: -0.22, cz:  0.10, rx: 0.42, ry: 0.42, rz: 0.35, count: 2200, hue: 0.84 },
+      { id: 'spark', name: 'Cleo Spark', note: 'AI · Cited forecast (In dev)',   cx:  1.04, cy:  0.22, cz:  0.14, rx: 0.38, ry: 0.42, rz: 0.32, count: 1900, hue: 0.96 }
+    ];
+
+    /* Multi-octave 3D curl-like organic folding for dramatic bright ridges & dark pockets */
+    function organicWarp(x, y, z) {
+      const wx = Math.sin(y * 2.9 + z * 2.1) * 0.18 + Math.cos(z * 4.2 - x * 2.3) * 0.08;
+      const wy = Math.cos(x * 2.6 - z * 2.4) * 0.19 + Math.sin(x * 4.5 + y * 2.7) * 0.08;
+      const wz = Math.sin(x * 3.1 + y * 2.5) * 0.18 + Math.cos(y * 3.6 - z * 3.0) * 0.08;
+      return [x + wx, y + wy, z + wz];
+    }
+
+    const pts = [];
+    for (const lobe of LOBES) {
+      for (let i = 0; i < lobe.count; i++) {
+        const u = rand(), v = rand();
+        const theta = u * TAU;
+        const phi = Math.acos(2 * v - 1);
+        // Shell-biased distribution: crisp glowing ridges (72%) + deep core (16%) + wispy outer dust (12%)
+        const mode = rand();
+        let rPow;
+        if (mode < 0.72) rPow = 0.70 + Math.pow(rand(), 0.7) * 0.32;
+        else if (mode < 0.88) rPow = Math.pow(rand(), 0.75) * 0.70;
+        else rPow = 1.02 + Math.pow(rand(), 2.1) * 0.38;
+
+        let px = lobe.cx + Math.sin(phi) * Math.cos(theta) * lobe.rx * rPow;
+        let py = lobe.cy + Math.cos(phi) * lobe.ry * rPow;
+        let pz = lobe.cz + Math.sin(phi) * Math.sin(theta) * lobe.rz * rPow;
+        [px, py, pz] = organicWarp(px, py, pz);
+
+        // Spectral color smoothly sweeps left-to-right across the entire cloud like Mindcorpus
+        const specT = clamp((px + 1.38) / 2.66 + (py * 0.08) + (rand() - 0.5) * 0.05, 0, 1);
+        let [cr, cg, cb] = sampleSpectrum(specT);
+        // Luminous star highlight on ridge crests
+        const isCrest = mode < 0.32;
+        if (isCrest) {
+          cr = Math.round(lerp(cr, 255, 0.38));
+          cg = Math.round(lerp(cg, 255, 0.38));
+          cb = Math.round(lerp(cb, 255, 0.38));
+        }
+        const edgeAtten = mode >= 0.88 ? 0.62 : 1;
+        pts.push({
+          bx: px, by: py, bz: pz,
+          ox: 0, oy: 0,
+          r: cr, g: cg, b: cb,
+          size: isCrest ? (rand() < 0.55 ? 2.4 : 2.0) : (mode < 0.72 && rand() < 0.55 ? 1.9 : 1.35),
+          alpha: (0.62 + rand() * 0.38) * edgeAtten,
+          phase: rand() * TAU
+        });
+      }
+    }
+
+    /* Sparse internal anchor nodes for Mindcorpus gossamer hairline filaments inside dark cavities */
+    const anchors = [];
+    for (let i = 0; i < 165; i++) {
+      const p = pts[Math.floor(rand() * pts.length)];
+      anchors.push({ x: p.bx, y: p.by, z: p.bz, r: p.r, g: p.g, b: p.b });
+    }
+    const edges = [];
+    for (let i = 0; i < anchors.length; i++) {
+      let linked = 0;
+      for (let j = i + 1; j < anchors.length && linked < 3; j++) {
+        const dx = anchors[i].x - anchors[j].x;
+        const dy = anchors[i].y - anchors[j].y;
+        const dz = anchors[i].z - anchors[j].z;
+        const dist = Math.hypot(dx, dy, dz);
+        if (dist > 0.16 && dist < 0.54) {
+          edges.push([i, j, dist]);
+          linked++;
+        }
+      }
+    }
+
+    /* 6 focal trace nodes (one per Cleo system) */
+    const traceNodes = LOBES.map((l) => {
+      const [x, y, z] = organicWarp(l.cx, l.cy, l.cz);
+      const [r, g, b] = sampleSpectrum(l.hue);
+      return { ...l, x, y, z, r, g, b, sx: 0, sy: 0, sz: 0 };
+    });
+
+    let W = 0, H = 0, dpr = 1, imgData = null;
     function resize() {
-      W = Math.max(80, Math.ceil(innerWidth / SCALE));
-      H = Math.max(60, Math.ceil(innerHeight / SCALE));
-      c.width = W; c.height = H;
-      img = ctx.createImageData(W, H);
-      draw(performance.now());
+      const rect = stage.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(320, Math.round(rect.width));
+      H = Math.max(420, Math.round(rect.height));
+      canvas.width = W;
+      canvas.height = H;
+      imgData = ctx.createImageData(W, H);
+      overlay.width = Math.round(W * dpr);
+      overlay.height = Math.round(H * dpr);
+      octx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    function draw(now) {
-      if (!img) return;
-      const t = reducedMotion.matches ? 4.2 : now * 0.00038;
-      const light = isLightMode();
-      const d = img.data;
-      const l1x = 0.24 + Math.sin(t * 0.9) * 0.14, l1y = 0.22 + Math.cos(t * 0.7) * 0.12;
-      const l2x = 0.78 + Math.cos(t * 0.75) * 0.14, l2y = 0.32 + Math.sin(t * 0.85) * 0.14;
-      const l3x = 0.52 + Math.sin(t * 0.6 + 2) * 0.18, l3y = 0.78 + Math.cos(t * 0.65) * 0.12;
-      const scrollShift = (scrollY || 0) * 0.00018;
-
-      for (let y = 0, o = 0; y < H; y++) {
-        const ny = y / H;
-        const by = (y & 7) << 3;
-        for (let x = 0; x < W; x++, o += 4) {
-          const nx = x / W;
-          const d1 = Math.hypot((nx - l1x) * 1.4, ny - l1y);
-          const d2 = Math.hypot((nx - l2x) * 1.4, ny - l2y);
-          const d3 = Math.hypot((nx - l3x) * 1.4, ny - l3y);
-          const wave = Math.sin(nx * 6.5 + t * 1.6) * Math.cos((ny + scrollShift) * 5.2 - t * 1.2) * 0.07;
-          let redField = Math.exp(-d1 * d1 * 6.2) * 0.52 + Math.exp(-d2 * d2 * 5.2) * 0.34;
-          let coolField = Math.exp(-d3 * d3 * 4.5) * 0.32 + Math.max(0, wave);
-
-          if (ptr.active > 0.02) {
-            const dp = Math.hypot((nx - ptr.x) * 1.4, ny - ptr.y);
-            redField += Math.exp(-dp * dp * 22) * 0.38 * ptr.active;
-          }
-          for (let k = 0; k < ripples.length; k++) {
-            const rp = ripples[k], age = (now - rp.t0) * 0.001;
-            const dr = Math.abs(Math.hypot((nx - rp.x) * 1.4, ny - rp.y) - age * 0.48);
-            if (dr < 0.06) redField += Math.exp(-dr * dr * 900) * (1 - age / 2.2) * 0.5;
-          }
-
-          const bayer = BAYER8[by | (x & 7)];
-          const total = clamp(redField + coolField, 0, 0.95);
-          if (total > bayer + 0.12) {
-            const isRed = redField > coolField * 0.9;
-            if (light) {
-              d[o] = isRed ? 212 : 48; d[o + 1] = isRed ? 0 : 48; d[o + 2] = isRed ? 0 : 56;
-              d[o + 3] = isRed ? 34 : 20;
-            } else {
-              d[o] = isRed ? 226 : 195; d[o + 1] = isRed ? 48 : 202; d[o + 2] = isRed ? 42 : 216;
-              d[o + 3] = isRed ? 68 : 34;
-            }
-          } else {
-            d[o + 3] = 0;
-          }
-        }
-      }
-      ctx.putImageData(img, 0, 0);
-    }
-    function loop(now) {
-      raf = 0;
-      if (document.hidden || reducedMotion.matches) return;
-      if (now - last > 42) {
-        last = now;
-        ptr.x += (ptr.tx - ptr.x) * 0.1; ptr.y += (ptr.ty - ptr.y) * 0.1;
-        ptr.active = Math.max(0, ptr.active - 0.012);
-        for (let i = ripples.length - 1; i >= 0; i--) if (now - ripples[i].t0 > 2200) ripples.splice(i, 1);
-        draw(now);
-      }
-      raf = requestAnimationFrame(loop);
-    }
-    const kick = () => { if (!raf && !document.hidden && !reducedMotion.matches) raf = requestAnimationFrame(loop); };
-    addEventListener('pointermove', (e) => { ptr.tx = e.clientX / innerWidth; ptr.ty = e.clientY / innerHeight; ptr.active = 1; kick(); }, { passive: true });
-    addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button,a,input')) return;
-      ripples.push({ x: e.clientX / innerWidth, y: e.clientY / innerHeight, t0: performance.now() });
-      if (ripples.length > 4) ripples.shift();
-      kick();
-    });
-    addEventListener('resize', resize);
-    lightScheme.addEventListener?.('change', () => draw(performance.now()));
-    document.addEventListener('visibilitychange', kick);
-    resize(); kick();
-  })();
-
-  /* ---------- 4. Hero Interactive 3D Volumetric Bayer-Dithered Globe + Refractive Lenses ---------- */
-  const NODES = {
-    edge:  { label: 'Edge',  title: 'Cleo Edge (Point of Sale)',       badge: 'Beta 1.4.2-beta.1',        badgeClass: 'chip live',  desc: 'Offline-first counter terminal, BIR invoicing, Owner Dashboard, and Back Office.', event: 'edge.sale.committed',   pos: [0.0, -0.58, 0.72], live: true },
-    reach: { label: 'Reach', title: 'Cleo Reach (CRM)',                badge: 'In development',           badgeClass: 'chip dev',   desc: 'Customer profiles, loyalty points, membership tiers, and charge accounts.',        event: 'reach.loyalty.credited', pos: [-0.84, -0.14, 0.34] },
-    flow:  { label: 'Flow',  title: 'Cleo Flow (Business Automation)', badge: 'In development',           badgeClass: 'chip dev',   desc: 'Event-driven triggers, approval routing, and scheduled branch workflows.',         event: 'flow.rule.evaluated',    pos: [0.84, -0.14, 0.34] },
-    core:  { label: 'Core',  title: 'Cleo Core (ERP)',                 badge: 'In development',           badgeClass: 'chip dev',   desc: 'Multi-branch stock control, purchase orders, commissary recipes, and FEFO.',       event: 'core.stock.deducted',    pos: [-0.58, 0.62, -0.34] },
-    mesh:  { label: 'Mesh',  title: 'Cleo Mesh (System Integration)',  badge: 'In development',           badgeClass: 'chip dev',   desc: 'Public REST API, signed webhooks, QR Ph, delivery marketplaces, and BIR EIS.',     event: 'mesh.webhook.queued',    pos: [0.58, 0.62, -0.34] },
-    spark: { label: 'Spark', title: 'Cleo Spark (Built-in AI)',        badge: 'In development',           badgeClass: 'chip spark', desc: 'Cross-cutting intelligence reading verified ledgers with human sign-off.',         event: 'spark.insight.ready',    pos: [0.0, 0.04, -0.10], core: true }
-  };
-  const NODE_KEYS = Object.keys(NODES);
-  let activeNode = 'edge', heroPaused = reducedMotion.matches;
-
-  const hudTitle = $('#hud-title'), hudBadge = $('#hud-badge'), hudDesc = $('#hud-desc'), hudEvent = $('#hud-event');
-  const nodePills = $$('[data-node]');
-  const pauseBtn = $('#hero-pause-btn');
-
-  function selectHeroNode(id) {
-    if (!NODES[id]) return;
-    activeNode = id;
-    const n = NODES[id];
-    hudTitle.textContent = n.title;
-    hudBadge.textContent = n.badge;
-    hudBadge.className = n.badgeClass;
-    hudDesc.textContent = n.desc;
-    hudEvent.textContent = n.event;
-    nodePills.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.node === id)));
-    drawHeroSphere(performance.now());
-  }
-  nodePills.forEach((b) => b.addEventListener('click', () => selectHeroNode(b.dataset.node)));
-
-  let pulseStart = -1, pulseTimers = [];
-  $('#pulse-sale-btn')?.addEventListener('click', () => {
-    pulseTimers.forEach(clearTimeout); pulseTimers = [];
-    if (heroPaused) { heroPaused = false; syncHeroPause(); }
-    pulseStart = performance.now();
-    selectHeroNode('edge');
-    [[420, 'core'], [820, 'reach'], [1220, 'flow'], [1620, 'mesh'], [2020, 'spark']].forEach(([ms, id]) => {
-      pulseTimers.push(setTimeout(() => selectHeroNode(id), ms));
-    });
-    kickHero();
-  });
-
-  function syncHeroPause() {
-    if (!pauseBtn) return;
-    pauseBtn.setAttribute('aria-pressed', String(heroPaused));
-    pauseBtn.innerHTML = heroPaused ? '<i class="ph ph-play" aria-hidden="true"></i><span>Play</span>' : '<i class="ph ph-pause" aria-hidden="true"></i><span>Pause</span>';
-  }
-  pauseBtn?.addEventListener('click', () => { heroPaused = !heroPaused; syncHeroPause(); if (!heroPaused) kickHero(); else drawHeroSphere(performance.now()); });
-  syncHeroPause();
-
-  const heroCanvas = $('#hero-dither-canvas'), heroVp = $('#hero-viewport'), hctx = heroCanvas?.getContext('2d');
-  const ditherBuf = document.createElement('canvas'), dbCtx = ditherBuf.getContext('2d');
-  let rotY = 0.28, rotX = 0.22, tRotY = 0.28, tRotX = 0.22, heroDrag = false, hLx = 0, hLy = 0, hRaf = 0, heroProj = [];
-
-  function projectHero(p, w, h, rad) {
-    const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
-    const x1 = p[0] * cy - p[2] * sy, z1 = p[0] * sy + p[2] * cy;
-    const y2 = p[1] * cx - z1 * sx, z2 = p[1] * sx + z1 * cx;
-    const s = 2.65 / (2.65 - z2 * 0.65);
-    return { x: w * 0.5 + x1 * rad * s, y: h * 0.5 + y2 * rad * s, z: z2, s };
-  }
-
-  function resizeHero() {
-    if (!heroCanvas || !heroVp) return;
-    const r = heroVp.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-    heroCanvas.width = Math.max(1, Math.round(r.width * dpr));
-    heroCanvas.height = Math.max(1, Math.round(r.height * dpr));
-    hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawHeroSphere(performance.now());
-  }
-
-  function drawHeroSphere(now) {
-    if (!hctx || !heroVp) return;
-    const w = heroVp.clientWidth || 620, h = heroVp.clientHeight || 420;
-    const rad = Math.min(w, h) * 0.35;
-    const light = isLightMode();
-
-    // 1. Real-time ray-shaded volumetric Bayer-8x8 dithered 3D core globe + pulsing shockwave
-    const cell = 3;
-    const bw = Math.max(40, Math.ceil(w / cell)), bh = Math.max(40, Math.ceil(h / cell));
-    if (ditherBuf.width !== bw || ditherBuf.height !== bh) { ditherBuf.width = bw; ditherBuf.height = bh; }
-    const img = dbCtx.createImageData(bw, bh), d = img.data;
-    const cx = bw * 0.5, cy = bh * 0.5, br = (rad * 0.72) / cell;
-    const t = (now || 0) * 0.001;
-    const lx = Math.cos(rotY + 0.8) * 0.7, ly = -0.55, lz = Math.sin(rotY + 0.8) * 0.7 + 0.45;
-    const ll = Math.hypot(lx, ly, lz) || 1;
-    const elap = pulseStart > 0 ? (now - pulseStart) * 0.001 : -1;
-
-    for (let y = 0, o = 0; y < bh; y++) {
-      const dy = (y - cy) / br, by = (y & 7) << 3;
-      for (let x = 0; x < bw; x++, o += 4) {
-        const dx = (x - cx) / br, r2 = dx * dx + dy * dy;
-        const bayer = BAYER8[by | (x & 7)];
-        let inten = 0, hot = 0;
-        if (r2 <= 1) {
-          const dz = Math.sqrt(1 - r2);
-          // 3D rotated longitude/latitude tectonic bands for MindCorpus cognitive sphere texture
-          const rx = dx * Math.cos(rotY) - dz * Math.sin(rotY);
-          const rz = dx * Math.sin(rotY) + dz * Math.cos(rotY);
-          const diff = Math.max(0, (dx * lx + dy * ly + dz * lz) / ll);
-          const rim = Math.pow(1 - dz, 2.3) * 0.85;
-          const bands = Math.sin(Math.atan2(rx, rz) * 9 + dy * 4 + t * 0.9) * 0.14;
-          inten = clamp(diff * 0.55 + rim + bands + 0.08, 0, 1);
-          hot = rim * 0.85 + (diff > 0.72 ? 0.35 : 0);
-        } else {
-          // Subtle outer dithered orbital aura + pulse shockwave ring
-          const dist = Math.sqrt(r2);
-          if (dist < 1.95) {
-            const halo = Math.exp(-((dist - 1.28) ** 2) * 9) * 0.24;
-            inten = halo;
-            hot = halo * 1.4;
-          }
-          if (elap >= 0 && elap < 2.2) {
-            const waveDist = Math.abs(dist - (0.6 + elap * 1.15));
-            if (waveDist < 0.18) {
-              const sw = Math.exp(-waveDist * waveDist * 95) * (1 - elap / 2.2);
-              inten = Math.max(inten, sw * 0.95);
-              hot = Math.max(hot, sw * 1.2);
-            }
-          }
-        }
-        if (inten > bayer + 0.05) {
-          const redMix = hot > 0.32;
-          if (light) {
-            d[o] = redMix ? 212 : 32; d[o + 1] = redMix ? 0 : 34; d[o + 2] = redMix ? 0 : 40;
-            d[o + 3] = redMix ? 195 : 135;
-          } else {
-            d[o] = redMix ? 236 : 228; d[o + 1] = redMix ? 46 : 230; d[o + 2] = redMix ? 38 : 238;
-            d[o + 3] = redMix ? 225 : 155;
-          }
-        }
-      }
-    }
-    dbCtx.putImageData(img, 0, 0);
-
-    hctx.clearRect(0, 0, w, h);
-    hctx.imageSmoothingEnabled = false;
-    hctx.drawImage(ditherBuf, 0, 0, bw, bh, 0, 0, w, h);
-    hctx.imageSmoothingEnabled = true;
-
-    // 2. Project 6 orbiting Cleo system nodes & crisp Bezier arcs
-    const pMap = {};
-    NODE_KEYS.forEach((k) => { pMap[k] = projectHero(NODES[k].pos, w, h, rad * 1.08); });
-    heroProj = NODE_KEYS.map((k) => ({ id: k, ...pMap[k] })).sort((a, b) => a.z - b.z);
-
-    NODE_KEYS.forEach((k, idx) => {
-      if (k === 'spark') return;
-      const a = pMap[k], b = pMap.spark;
-      const active = k === activeNode || activeNode === 'spark';
-      hctx.strokeStyle = active
-        ? (light ? 'rgba(212,0,0,0.68)' : 'rgba(255,112,102,0.75)')
-        : (light ? 'rgba(29,29,31,0.2)' : 'rgba(245,245,247,0.22)');
-      hctx.lineWidth = active ? 1.8 : 1;
-      hctx.setLineDash(NODES[k].live ? [] : [4, 4]);
-      hctx.beginPath(); hctx.moveTo(a.x, a.y); hctx.lineTo(b.x, b.y); hctx.stroke();
-      hctx.setLineDash([]);
-
-      if (!heroPaused && active) {
-        const u = ((now * 0.00055) + idx * 0.17) % 1;
-        hctx.fillStyle = light ? '#d40000' : '#ff786f';
-        hctx.beginPath(); hctx.arc(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, 2.8, 0, Math.PI * 2); hctx.fill();
-      }
-    });
-
-    for (const item of heroProj) {
-      const n = NODES[item.id], sel = item.id === activeNode;
-      const r = (n.live ? 12 : n.core ? 11 : 9.5) * item.s;
-      hctx.save();
-      hctx.beginPath();
-      if (!n.live && !sel) hctx.setLineDash([3, 3]);
-      hctx.strokeStyle = sel || n.live ? (light ? 'rgba(212,0,0,0.6)' : 'rgba(255,112,102,0.75)') : (light ? 'rgba(29,29,31,0.32)' : 'rgba(245,245,247,0.34)');
-      hctx.lineWidth = sel ? 2 : 1.2;
-      hctx.arc(item.x, item.y, r + 6, 0, Math.PI * 2); hctx.stroke();
-      hctx.restore();
-
-      hctx.fillStyle = n.live || sel ? '#d40000' : (light ? '#1d1d1f' : '#f5f5f7');
-      hctx.beginPath(); hctx.arc(item.x, item.y, r, 0, Math.PI * 2); hctx.fill();
-      hctx.strokeStyle = light ? '#ffffff' : '#0e0e11'; hctx.lineWidth = 2; hctx.stroke();
-
-      const lbl = n.live ? `${n.label} · Beta` : n.label;
-      hctx.font = `${sel ? '500' : '400'} 12.5px "Cleo Sans", "Helvetica Neue", sans-serif`;
-      const tw = hctx.measureText(lbl).width, ly = item.y + r + 13;
-      hctx.fillStyle = light ? 'rgba(255,255,255,0.9)' : 'rgba(14,14,17,0.88)';
-      hctx.beginPath(); hctx.roundRect(item.x - (tw + 14) / 2, ly - 3, tw + 14, 19, 9.5); hctx.fill();
-      hctx.textAlign = 'center'; hctx.textBaseline = 'top';
-      hctx.fillStyle = sel ? (light ? '#1d1d1f' : '#ffffff') : (light ? '#3a3a3c' : '#d1d1d6');
-      hctx.fillText(lbl, item.x, ly);
-    }
-  }
-
-  function heroTick(now) {
-    hRaf = 0;
-    if (heroPaused || document.hidden) return;
-    if (!heroDrag) tRotY += 0.005;
-    rotY += (tRotY - rotY) * 0.08; rotX += (tRotX - rotX) * 0.08;
-    drawHeroSphere(now);
-    hRaf = requestAnimationFrame(heroTick);
-  }
-  function kickHero() { if (!hRaf && !heroPaused && !document.hidden) hRaf = requestAnimationFrame(heroTick); }
-
-  if (heroVp && heroCanvas) {
-    heroVp.addEventListener('pointerdown', (e) => { if (e.target.closest('button,.lens')) return; heroDrag = true; hLx = e.clientX; hLy = e.clientY; });
-    addEventListener('pointermove', (e) => {
-      if (!heroDrag) return;
-      const dx = e.clientX - hLx, dy = e.clientY - hLy; hLx = e.clientX; hLy = e.clientY;
-      tRotY += dx * 0.008; tRotX = clamp(tRotX + dy * 0.006, -0.7, 0.7);
-      if (heroPaused) { rotY = tRotY; rotX = tRotX; drawHeroSphere(performance.now()); }
-    });
-    addEventListener('pointerup', () => { heroDrag = false; });
-    heroCanvas.addEventListener('click', (e) => {
-      const rect = heroCanvas.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
-      for (let i = heroProj.length - 1; i >= 0; i--) {
-        if (Math.hypot(heroProj[i].x - x, heroProj[i].y - y) <= 28) { selectHeroNode(heroProj[i].id); break; }
-      }
-    });
-    new ResizeObserver(resizeHero).observe(heroVp);
-    lightScheme.addEventListener?.('change', () => drawHeroSphere(performance.now()));
-    document.addEventListener('visibilitychange', kickHero);
-    resizeHero(); kickHero();
-  }
-
-  /* Draggable Refractive Liquid Glass Lenses over Hero Dithered Sphere */
-  const lensHost = $('[data-lens-stage]');
-  const lenses = lensHost ? $$('.lens', lensHost) : [];
-  if (lensHost && lenses.length) {
-    lenses.forEach((l, i) => refract.attach(l, i === 0 ? 0.85 : 0.65));
-    const ls = lenses.map((el, i) => ({ el, x: i === 0 ? 34 : 420, y: i === 0 ? 86 : 290, vx: i === 0 ? 0.28 : -0.24, vy: i === 0 ? 0.18 : -0.16, held: false, ox: 0, oy: 0 }));
-    ls.forEach((s) => {
-      s.el.addEventListener('pointerdown', (e) => {
-        s.held = true; s.el.classList.add('is-held'); s.el.setPointerCapture(e.pointerId);
-        const r = lensHost.getBoundingClientRect(); s.ox = e.clientX - r.left - s.x; s.oy = e.clientY - r.top - s.y;
-      });
-      s.el.addEventListener('pointermove', (e) => {
-        if (!s.held) return;
-        const r = lensHost.getBoundingClientRect();
-        const nx = clamp(e.clientX - r.left - s.ox, 8, r.width - s.el.offsetWidth - 8);
-        const ny = clamp(e.clientY - r.top - s.oy, 56, r.height - s.el.offsetHeight - 8);
-        s.vx = (nx - s.x) * 0.32; s.vy = (ny - s.y) * 0.32; s.x = nx; s.y = ny;
-      });
-      const done = () => { s.held = false; s.el.classList.remove('is-held'); };
-      s.el.addEventListener('pointerup', done); s.el.addEventListener('pointercancel', done);
-    });
-    const moveLenses = () => {
-      if (!document.hidden && !reducedMotion.matches) {
-        const w = lensHost.clientWidth, h = lensHost.clientHeight;
-        for (const s of ls) {
-          if (!s.held && w > 120 && h > 120) {
-            s.x += s.vx; s.y += s.vy; s.vx *= 0.996; s.vy *= 0.996;
-            if (Math.hypot(s.vx, s.vy) < 0.24) { s.vx *= 1.02; s.vy *= 1.02; }
-            const mx = Math.max(8, w - s.el.offsetWidth - 8), my = Math.max(56, h - s.el.offsetHeight - 8);
-            if (s.x < 8) { s.x = 8; s.vx = Math.abs(s.vx); }
-            if (s.x > mx) { s.x = mx; s.vx = -Math.abs(s.vx); }
-            if (s.y < 56) { s.y = 56; s.vy = Math.abs(s.vy); }
-            if (s.y > my) { s.y = my; s.vy = -Math.abs(s.vy); }
-          }
-          s.el.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0)`;
-        }
-      }
-      requestAnimationFrame(moveLenses);
-    };
-    requestAnimationFrame(moveLenses);
-  }
-
-  /* ---------- 5. Three Tactile Interactive Figures ---------- */
-  // Fig 01: Exploded 3D Glass Stack
-  const stackEl = $('#stack-3d'), stackRange = $('#stack-range');
-  stackRange?.addEventListener('input', () => { stackEl?.style.setProperty('--spread', `${stackRange.value}px`); });
-  stackEl?.addEventListener('pointerenter', () => { if (stackRange) { stackRange.value = '24'; stackEl.style.setProperty('--spread', '24px'); } });
-  stackEl?.addEventListener('pointerleave', () => { if (stackRange) { stackRange.value = '14'; stackEl.style.setProperty('--spread', '14px'); } });
-
-  // Fig 02: Interactive Dithered Synaptic Event Router
-  (() => {
-    const c = $('#synapse-canvas'), ctx = c?.getContext('2d'); if (!ctx) return;
-    const hubs = [[0.5, 0.5], [0.18, 0.24], [0.82, 0.24], [0.16, 0.76], [0.5, 0.84], [0.84, 0.76]];
-    const packets = [];
-    let w = 260, h = 220, ptr = { x: 0.5, y: 0.5 }, vis = false;
-    function size() {
-      const r = c.parentElement.getBoundingClientRect(); w = Math.max(120, Math.round(r.width)); h = Math.max(120, Math.round(r.height));
-      c.width = w; c.height = h; draw(performance.now());
-    }
-    function fire() {
-      for (let i = 1; i < hubs.length; i++) packets.push({ to: i, t0: performance.now() + i * 70 });
-      if (packets.length > 25) packets.splice(0, 5);
-    }
-    function draw(now) {
-      const light = isLightMode();
-      ctx.clearRect(0, 0, w, h);
-      // Subtle ordered dot grid
-      ctx.fillStyle = light ? 'rgba(29,29,31,0.1)' : 'rgba(245,245,247,0.1)';
-      for (let y = 10; y < h; y += 10) for (let x = 10; x < w; x += 10) {
-        if (BAYER8[((y / 10) & 7) * 8 + ((x / 10) & 7)] > 0.35) ctx.fillRect(x, y, 1.5, 1.5);
-      }
-      const cx = (hubs[0][0] + (ptr.x - 0.5) * 0.08) * w, cy = (hubs[0][1] + (ptr.y - 0.5) * 0.08) * h;
-      for (let i = 1; i < hubs.length; i++) {
-        const tx = hubs[i][0] * w, ty = hubs[i][1] * h;
-        ctx.strokeStyle = light ? 'rgba(29,29,31,0.22)' : 'rgba(245,245,247,0.24)';
-        ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(tx, ty); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = light ? '#1d1d1f' : '#f5f5f7';
-        ctx.beginPath(); ctx.arc(tx, ty, 5.5, 0, Math.PI * 2); ctx.fill();
-      }
-      for (let i = packets.length - 1; i >= 0; i--) {
-        const p = packets[i], u = (now - p.t0) / 750;
-        if (u > 1) { packets.splice(i, 1); continue; }
-        if (u < 0) continue;
-        const tx = hubs[p.to][0] * w, ty = hubs[p.to][1] * h;
-        ctx.fillStyle = '#d40000';
-        ctx.beginPath(); ctx.arc(cx + (tx - cx) * u, cy + (ty - cy) * u, 4, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.fillStyle = '#d40000';
-      ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fill();
-    }
-    const loop = (now) => { if (!vis || document.hidden || reducedMotion.matches) return; draw(now); requestAnimationFrame(loop); };
-    c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); ptr = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; });
-    c.addEventListener('click', () => { fire(); draw(performance.now()); });
-    new ResizeObserver(size).observe(c.parentElement);
-    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) { fire(); requestAnimationFrame(loop); } }).observe(c);
-    size();
-  })();
-
-  // Fig 03: Interactive Offline Isolation Breaker
-  (() => {
-    const stage = $('#breaker-stage'), sw = $('#breaker-switch'), lbl = $('#breaker-lbl');
-    const invEl = $('#breaker-inv'), cloudEl = $('#breaker-cloud'), qEl = $('#breaker-queue'), icon = $('#breaker-icon');
-    let online = true, inv = 1249, queued = 0;
-    const paint = () => {
-      stage.dataset.offline = String(!online);
-      sw.setAttribute('aria-checked', String(online));
-      lbl.textContent = online ? 'Cloud connected' : 'Internet cut (offline)';
-      cloudEl.textContent = online ? 'Synced' : 'Unreachable';
-      icon.className = online ? 'ph ph-arrows-left-right b-link' : 'ph ph-wifi-slash b-link';
-      invEl.textContent = `INV ${String(inv).padStart(8, '0')}`;
-      qEl.textContent = queued ? `${queued} queued locally` : '0 queued locally';
-    };
-    sw?.addEventListener('click', () => { online = !online; if (online) queued = 0; paint(); });
-    $('#breaker-ring')?.addEventListener('click', () => { inv++; if (!online) queued++; paint(); });
-    paint();
-  })();
-
-  /* ---------- 6. Master-Detail Morphing 3D Dithered Sculpture Studio (#systems) ---------- */
-  const SYSTEMS = {
-    edge:  { title: 'Cleo Edge',  badge: 'Beta 1.4.2-beta.1',          badgeClass: 'chip live',  desc: 'The live offline-first POS combining Terminal, Owner Dashboard, and Back Office in one fast app across web, Windows 10/11, and Android tablets.', tags: ['Offline selling', 'BIR invoicing', 'Multi-branch ready', 'Windows & Android'], live: true },
-    reach: { title: 'Cleo Reach', badge: 'In development (Unreleased)', badgeClass: 'chip dev',  desc: 'Customer profiles, loyalty points, membership tiers, charge accounts, and retention campaigns fed directly by verified counter sales.', tags: ['Customer graph', 'Loyalty & tiers', 'Charge accounts', 'Retention'], shape: 'rings' },
-    flow:  { title: 'Cleo Flow',  badge: 'In development (Unreleased)', badgeClass: 'chip dev',  desc: 'Event-driven triggers, approval routing, low-stock alerts, and scheduled routines with full manager accountability.', tags: ['Event triggers', 'Approval routing', 'Reorder alerts', 'Audit trail'], shape: 'wave' },
-    core:  { title: 'Cleo Core',  badge: 'In development (Unreleased)', badgeClass: 'chip dev',  desc: 'Multi-branch stock control, supplier purchase orders, central commissary recipes (BOM), FEFO batching, and workforce scheduling.', tags: ['Purchase orders', 'Recipes & BOM', 'FEFO expiry', 'Multi-branch stock'], shape: 'cube' },
-    mesh:  { title: 'Cleo Mesh',  badge: 'In development (Unreleased)', badgeClass: 'chip dev',  desc: 'Public REST API, signed outbound webhooks, QR Ph and card gateways, delivery marketplaces, BIR EIS bridges, and accounting sync.', tags: ['REST API', 'Signed webhooks', 'QR Ph & delivery', 'Xero / QBO'], shape: 'bridge' },
-    spark: { title: 'Cleo Spark', badge: 'In development (All systems)', badgeClass: 'chip spark', desc: 'Cross-cutting AI woven into Edge, Reach, Flow, Core, and Mesh to surface demand forecasts, anomaly alerts, and human-approved drafts.', tags: ['Demand forecasts', 'Anomaly alerts', 'Draft POs', 'Human sign-off'], shape: 'torus' }
-  };
-  let activeSys = 'edge';
-  const sysTabs = $$('[data-sys]');
-  const previewWrap = $('#edge-preview-wrap'), subTabs = $('#edge-sub-tabs');
-  const specTitle = $('#spec-title'), specBadge = $('#spec-badge'), specDesc = $('#spec-desc'), specTags = $('#spec-tags'), specActs = $('#spec-acts');
-
-  function selectSystem(id) {
-    const s = SYSTEMS[id]; if (!s) return;
-    activeSys = id;
-    sysTabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sys === id)));
-    previewWrap.hidden = !s.live;
-    subTabs.hidden = !s.live;
-    specTitle.textContent = s.title;
-    specBadge.textContent = s.badge;
-    specBadge.className = s.badgeClass;
-    specDesc.textContent = s.desc;
-    specTags.innerHTML = s.tags.map((t) => `<span>${t}</span>`).join('');
-    specActs.innerHTML = s.live
-      ? '<a class="btn red small" href="edge">Visit Cleo Edge</a><a class="text-link" href="app?demo#/">Try interactive demo<i class="ph ph-arrow-right" aria-hidden="true"></i></a>'
-      : '<span class="mute" style="font-size:0.875rem">Currently under development · Built on the Cleo Edge ledger</span>';
-  }
-  sysTabs.forEach((b) => b.addEventListener('click', () => selectSystem(b.dataset.sys)));
-
-  // Edge sub-view switcher + dialog zoom
-  const EV = {
-    terminal:   ['Cleo Edge Terminal',        'assets/landing/terminal-dark.jpg',   'assets/landing/terminal-light.jpg'],
-    owner:      ['Cleo Edge Owner Dashboard', 'assets/landing/owner-dark.jpg',      'assets/landing/owner-light.jpg'],
-    backoffice: ['Cleo Edge Back Office',     'assets/landing/backoffice-dark.jpg', 'assets/landing/backoffice-light.jpg']
-  };
-  let curEv = 'terminal';
-  $$('[data-ev]').forEach((b) => b.addEventListener('click', () => {
-    curEv = b.dataset.ev;
-    $$('[data-ev]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    $('#edge-src-dark').srcset = EV[curEv][1];
-    $('#edge-src-img').src = EV[curEv][2];
-    $('#edge-src-img').alt = EV[curEv][0];
-  }));
-  const dlg = $('#screen-dialog');
-  $('#edge-expand-btn')?.addEventListener('click', () => {
-    $('#screen-dialog-title').textContent = EV[curEv][0];
-    $('#dlg-dark').srcset = EV[curEv][1]; $('#dlg-img').src = EV[curEv][2];
-    dlg?.showModal();
-  });
-  $('#screen-close')?.addEventListener('click', () => dlg?.close());
-  dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-
-  // Procedural Morphing Bayer-8x8 Dithered Sculpture Canvas for each System in #systems
-  (() => {
-    const c = $('#studio-canvas'), ctx = c?.getContext('2d'); if (!ctx) return;
-    const cell = 3;
-    let bw = 120, bh = 80, img = null, vis = false;
-    function resize() {
-      const r = c.parentElement.getBoundingClientRect();
-      bw = Math.max(60, Math.ceil(r.width / cell)); bh = Math.max(40, Math.ceil(r.height / cell));
-      c.width = bw; c.height = bh; img = ctx.createImageData(bw, bh); draw(performance.now());
-    }
-    function draw(now) {
-      if (!img) return;
-      const t = reducedMotion.matches ? 2.5 : now * 0.0011;
-      const light = isLightMode(), d = img.data, shape = SYSTEMS[activeSys].shape || 'edge';
-      const aspect = bw / bh;
-      for (let y = 0, o = 0; y < bh; y++) {
-        const ny = (y / bh - 0.5) * 2, by = (y & 7) << 3;
-        for (let x = 0; x < bw; x++, o += 4) {
-          const nx = (x / bw - 0.5) * 2 * aspect;
-          const r = Math.hypot(nx, ny), ang = Math.atan2(ny, nx);
-          let v = 0, red = false;
-          if (shape === 'edge') {
-            v = Math.exp(-r * r * 1.1) * 0.34 + Math.sin(nx * 4 + t) * 0.06;
-            red = r < 0.9;
-          } else if (shape === 'rings') {
-            v = (0.5 + 0.5 * Math.sin(r * 13 - t * 2.2)) * Math.exp(-r * r * 0.65);
-            red = Math.abs(r - 0.52) < 0.14;
-          } else if (shape === 'wave') {
-            const wv = Math.sin(nx * 4.2 + t * 2.0) * 0.42;
-            v = Math.exp(-Math.abs(ny - wv) * 4.5) * 0.9 + Math.exp(-Math.abs(ny + wv * 0.6) * 5) * 0.45;
-            red = Math.abs(ny - wv) < 0.16;
-          } else if (shape === 'cube') {
-            const rx = nx * Math.cos(t * 0.6) - ny * Math.sin(t * 0.6);
-            const ry = nx * Math.sin(t * 0.6) + ny * Math.cos(t * 0.6);
-            const box = Math.max(Math.abs(rx), Math.abs(ry));
-            v = box < 0.72 ? (0.35 + 0.45 * Math.cos(rx * 11) * Math.cos(ry * 11)) : Math.exp(-((box - 0.72) ** 2) * 24) * 0.5;
-            red = Math.abs(box - 0.68) < 0.09;
-          } else if (shape === 'bridge') {
-            const arc = Math.sin(nx * 3.2 - t * 1.8) * Math.cos(ny * 4.5 + t);
-            v = clamp((0.5 + arc * 0.5) * Math.exp(-r * r * 0.45), 0, 1);
-            red = arc > 0.45;
-          } else if (shape === 'torus') {
-            const ring = Math.abs(r - (0.52 + Math.sin(ang * 3 + t * 1.6) * 0.12));
-            v = Math.exp(-ring * ring * 38) * 0.95;
-            red = ring < 0.1;
-          }
-          if (v > BAYER8[by | (x & 7)] + 0.08) {
-            if (light) { d[o] = red ? 212 : 34; d[o + 1] = red ? 0 : 34; d[o + 2] = red ? 0 : 40; d[o + 3] = red ? 190 : 120; }
-            else { d[o] = red ? 236 : 228; d[o + 1] = red ? 52 : 230; d[o + 2] = red ? 44 : 238; d[o + 3] = red ? 220 : 140; }
-          } else d[o + 3] = 0;
-        }
-      }
-      ctx.putImageData(img, 0, 0);
-    }
-    const tick = (now) => { if (!vis || document.hidden || reducedMotion.matches) return; draw(now); requestAnimationFrame(tick); };
-    new ResizeObserver(resize).observe(c.parentElement);
-    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) requestAnimationFrame(tick); }).observe(c);
-    sysTabs.forEach((b) => b.addEventListener('click', () => draw(performance.now())));
-    lightScheme.addEventListener?.('change', () => draw(performance.now()));
     resize();
+    new ResizeObserver(resize).observe(stage);
+
+    let rotY = -0.18, rotX = 0.14, velY = 0.00055, velX = 0;
+    let dragging = false, lx = 0, ly = 0;
+    let pointerX = -9999, pointerY = -9999;
+    let showTraces = false;
+    let inView = true;
+
+    if (traceBtn) {
+      traceBtn.addEventListener('click', () => {
+        showTraces = !showTraces;
+        traceBtn.setAttribute('aria-pressed', String(showTraces));
+        if (reducedMotion.matches) draw(performance.now());
+      });
+    }
+
+    stage.addEventListener('pointerdown', (e) => {
+      dragging = true; lx = e.clientX; ly = e.clientY;
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      pointerX = e.clientX - r.left;
+      pointerY = e.clientY - r.top;
+      if (dragging) {
+        const dx = e.clientX - lx, dy = e.clientY - ly;
+        lx = e.clientX; ly = e.clientY;
+        rotY += dx * 0.0052;
+        rotX = clamp(rotX + dy * 0.0044, -0.75, 0.75);
+        velY = dx * 0.00035;
+        velX = dy * 0.00025;
+      }
+    });
+    const endDrag = () => { dragging = false; };
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+    stage.addEventListener('pointerleave', () => { pointerX = -9999; pointerY = -9999; dragging = false; });
+
+    new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; }).observe(stage);
+
+    const pz2 = (z) => (z + 1.55) / 2.25;
+    function project(x, y, z, cy, sy, cx, sx, cxPos, cyPos, scale) {
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y2 = y * cx - z1 * sx;
+      const z2 = y * sx + z1 * cx;
+      const persp = 3.4 / (3.4 - z2);
+      return [cxPos + x1 * scale * persp, cyPos + y2 * scale * persp, z2, persp];
+    }
+
+    function draw(now) {
+      const t = now * 0.001;
+      if (!dragging && !reducedMotion.matches) {
+        rotY += velY;
+        rotX = clamp(rotX + velX, -0.75, 0.75);
+        velY = lerp(velY, 0.00055, 0.03);
+        velX *= 0.94;
+      }
+
+      // Scroll-coupled gentle parallax pan (Mindcorpus subtle hero drift)
+      const scrollRatio = clamp(scrollY / Math.max(H, 600), 0, 1);
+      const isNarrow = W < 820;
+      const cxPos = isNarrow ? W * 0.52 : W * (0.57 + scrollRatio * 0.08);
+      const cyPos = isNarrow ? H * 0.36 : H * (0.50 - scrollRatio * 0.06);
+      const scale = Math.min(W * (isNarrow ? 0.34 : 0.285), H * 0.39);
+
+      const cy = Math.cos(rotY), sy = Math.sin(rotY);
+      const cx = Math.cos(rotX), sx = Math.sin(rotX);
+
+      /* 1. Stamp 11,700 luminous stippled particles directly into additive pixel buffer */
+      const data = imgData.data;
+      data.fill(0);
+      const repulseR = 120;
+      const repulseR2 = repulseR * repulseR;
+      const rm = reducedMotion.matches;
+
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        const breathe = rm ? 0 : Math.sin(t * 0.95 + p.phase) * 0.018;
+        const bx = p.bx + breathe, by = p.by + breathe * 0.6, bz = p.bz;
+        const x1 = bx * cy - bz * sy;
+        const z1 = bx * sy + bz * cy;
+        const y2 = by * cx - z1 * sx;
+        const z2 = by * sx + z1 * cx;
+        const persp = 3.4 / (3.4 - z2);
+        const px = cxPos + x1 * scale * persp;
+        const py = cyPos + y2 * scale * persp;
+
+        const dx = px - pointerX, dy = py - pointerY;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < repulseR2 && d2 > 0.1) {
+          const d = Math.sqrt(d2);
+          const f = (1 - d / repulseR) * 18;
+          p.ox += ((dx / d) * f - p.ox) * 0.22;
+          p.oy += ((dy / d) * f - p.oy) * 0.22;
+        } else if (p.ox !== 0 || p.oy !== 0) {
+          p.ox *= 0.88;
+          p.oy *= 0.88;
+          if (Math.abs(p.ox) < 0.02) p.ox = 0;
+          if (Math.abs(p.oy) < 0.02) p.oy = 0;
+        }
+
+        const ix = (px + p.ox) | 0;
+        const iy = (py + p.oy) | 0;
+        if (ix < 1 || ix >= W - 2 || iy < 1 || iy >= H - 2) continue;
+
+        const depthFade = clamp((pz2(z2)), 0.48, 1.0);
+        const lum = clamp(p.alpha * depthFade * 1.18 * (rm ? 1 : (0.90 + 0.10 * Math.sin(t * 1.9 + p.phase))), 0.34, 1);
+        const rr = (p.r * lum) | 0;
+        const gg = (p.g * lum) | 0;
+        const bb = (p.b * lum) | 0;
+
+        const k = (iy * W + ix) * 4;
+        data[k] = data[k] + rr > 255 ? 255 : data[k] + rr;
+        data[k + 1] = data[k + 1] + gg > 255 ? 255 : data[k + 1] + gg;
+        data[k + 2] = data[k + 2] + bb > 255 ? 255 : data[k + 2] + bb;
+        data[k + 3] = 255;
+
+        if (p.size >= 1.8) {
+          const k1 = k + 4, k2 = k + W * 4, k3 = k2 + 4;
+          const hr = (rr * 0.84) | 0, hg = (gg * 0.84) | 0, hb = (bb * 0.84) | 0;
+          data[k1] = data[k1] + rr > 255 ? 255 : data[k1] + rr;
+          data[k1 + 1] = data[k1 + 1] + gg > 255 ? 255 : data[k1 + 1] + gg;
+          data[k1 + 2] = data[k1 + 2] + bb > 255 ? 255 : data[k1 + 2] + bb;
+          data[k1 + 3] = 255;
+          data[k2] = data[k2] + hr > 255 ? 255 : data[k2] + hr;
+          data[k2 + 1] = data[k2 + 1] + hg > 255 ? 255 : data[k2 + 1] + hg;
+          data[k2 + 2] = data[k2 + 2] + hb > 255 ? 255 : data[k2 + 2] + hb;
+          data[k2 + 3] = 255;
+          if (p.size >= 2.2) {
+            data[k3] = data[k3] + hr > 255 ? 255 : data[k3] + hr;
+            data[k3 + 1] = data[k3 + 1] + hg > 255 ? 255 : data[k3 + 1] + hg;
+            data[k3 + 2] = data[k3 + 2] + hb > 255 ? 255 : data[k3 + 2] + hb;
+            data[k3 + 3] = 255;
+          }
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+
+      /* 2. Gossamer internal network filaments drawn cleanly behind the stippled particles */
+      const projAnchors = anchors.map((a) => project(a.x, a.y, a.z, cy, sy, cx, sx, cxPos, cyPos, scale));
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-over';
+      ctx.lineWidth = 0.7;
+      ctx.strokeStyle = 'rgba(210,218,240,0.085)';
+      ctx.beginPath();
+      for (const [i, j] of edges) {
+        const a = projAnchors[i], b = projAnchors[j];
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      octx.clearRect(0, 0, W, H);
+
+      /* 3. Optional Mindcorpus-style crisp synaptic traces & node labels (toggled by dot) */
+      for (const n of traceNodes) {
+        const [nx, ny, nz] = project(n.x, n.y, n.z, cy, sy, cx, sx, cxPos, cyPos, scale);
+        n.sx = nx; n.sy = ny; n.sz = nz;
+      }
+
+      if (showTraces) {
+        // Connect Cleo Edge to all 5 sibling systems with animated glowing pulses
+        const root = traceNodes[0];
+        for (let i = 1; i < traceNodes.length; i++) {
+          const dst = traceNodes[i];
+          octx.strokeStyle = `rgba(${dst.r},${dst.g},${dst.b},0.34)`;
+          octx.lineWidth = 1;
+          octx.beginPath();
+          octx.moveTo(root.sx, root.sy);
+          octx.lineTo(dst.sx, dst.sy);
+          octx.stroke();
+
+          if (!reducedMotion.matches) {
+            const u = (t * 0.32 + i * 0.19) % 1;
+            const qx = lerp(root.sx, dst.sx, u);
+            const qy = lerp(root.sy, dst.sy, u);
+            octx.fillStyle = `rgb(${dst.r},${dst.g},${dst.b})`;
+            octx.beginPath();
+            octx.arc(qx, qy, 2.6, 0, TAU);
+            octx.fill();
+          }
+        }
+
+        // Draw crisp tracking reticles and minimal mono labels
+        octx.font = '500 11px SFMono-Regular, Consolas, Menlo, monospace';
+        for (const n of traceNodes) {
+          octx.strokeStyle = `rgba(${n.r},${n.g},${n.b},0.85)`;
+          octx.lineWidth = 1.25;
+          octx.beginPath();
+          octx.arc(n.sx, n.sy, n.id === 'edge' ? 8 : 5.5, 0, TAU);
+          octx.stroke();
+
+          octx.fillStyle = `rgb(${n.r},${n.g},${n.b})`;
+          octx.beginPath();
+          octx.arc(n.sx, n.sy, 2.2, 0, TAU);
+          octx.fill();
+
+          const label = `${n.name} · ${n.note}`;
+          const tw = octx.measureText(label).width;
+          const lxPos = clamp(n.sx + 13, 16, W - tw - 24);
+          const lyPos = clamp(n.sy - 6, 86, H - 140);
+          octx.fillStyle = 'rgba(0,0,0,0.72)';
+          octx.fillRect(lxPos - 6, lyPos - 11, tw + 12, 18);
+          octx.fillStyle = 'rgba(245,245,247,0.92)';
+          octx.fillText(label, lxPos, lyPos + 2);
+        }
+      }
+    }
+
+    function loop(now) {
+      if (inView) draw(now);
+      if (!reducedMotion.matches) requestAnimationFrame(loop);
+    }
+    draw(performance.now());
+    if (!reducedMotion.matches) requestAnimationFrame(loop);
   })();
 
-  /* ---------- 7. Draggable MindCorpus Sovereign Dualism Glass Split Curtain ---------- */
+  /* ---------- 4. Scroll-Scrubbed Manifesto Statement ---------- */
   (() => {
-    const stage = $('#curtain-stage'), knob = $('#curtain-knob');
-    if (!stage || !knob) return;
-    let pct = 50, drag = false;
-    const setSplit = (p) => {
-      pct = clamp(Math.round(p), 10, 90);
-      stage.style.setProperty('--split', `${pct}%`);
-      knob.setAttribute('aria-valuenow', String(pct));
+    const el = $('#manifesto');
+    if (!el || reducedMotion.matches) return;
+    const walk = (node) => {
+      if (node.nodeType === 3) {
+        const parts = node.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        for (const p of parts) {
+          if (!p) continue;
+          if (/^\s+$/.test(p)) frag.appendChild(document.createTextNode(p));
+          else {
+            const s = document.createElement('span');
+            s.className = 'w';
+            s.textContent = p;
+            frag.appendChild(s);
+          }
+        }
+        node.replaceWith(frag);
+      } else if (node.nodeType === 1) Array.from(node.childNodes).forEach(walk);
     };
-    const fromX = (clientX) => { const r = stage.getBoundingClientRect(); setSplit(((clientX - r.left) / r.width) * 100); };
-    knob.addEventListener('pointerdown', (e) => { drag = true; knob.setPointerCapture(e.pointerId); });
-    knob.addEventListener('pointermove', (e) => { if (drag) fromX(e.clientX); });
-    knob.addEventListener('pointerup', () => { drag = false; });
-    knob.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); setSplit(pct - 5); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); setSplit(pct + 5); }
+    walk(el);
+    el.classList.add('scrub');
+    const words = $$('.w', el);
+    const update = () => {
+      const r = el.getBoundingClientRect();
+      const prog = clamp((innerHeight * 0.86 - r.top) / (innerHeight * 0.56 + r.height * 0.35), 0, 1);
+      const lit = Math.round(prog * words.length);
+      for (let i = 0; i < words.length; i++) words[i].classList.toggle('on', i < lit);
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update, { passive: true });
+    update();
+  })();
+
+  /* ---------- 5. ACT II: Three Borderless Interactive Stippled Figures ---------- */
+  /* Fig 01: 3D Stippled Ledger Strata (hover tilts & separates planes) */
+  (() => {
+    const c = $('#fig-strata');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const rand = mulberry32(9103);
+    const layers = [
+      { z: -2, label: 'RLS',     col: [120, 125, 145] },
+      { z: -1, label: 'AUDIT',   col: [148, 154, 174] },
+      { z:  0, label: 'STOCK',   col: [56, 189, 248]  },
+      { z:  1, label: 'JOURNAL', col: [255, 149, 0]   },
+      { z:  2, label: 'EDGE',    col: [255, 59, 48]   }
+    ];
+    const dots = [];
+    for (const L of layers) {
+      for (let gx = -7; gx <= 7; gx++) {
+        for (let gy = -4; gy <= 4; gy++) {
+          const edge = Math.abs(gx) === 7 || Math.abs(gy) === 4;
+          if (!edge && rand() > 0.45) continue;
+          dots.push({
+            x: gx * 0.14 + (rand() - 0.5) * 0.02,
+            y: gy * 0.16 + (rand() - 0.5) * 0.02,
+            lz: L.z, col: L.col, edge
+          });
+        }
+      }
+    }
+    let W = 0, H = 0, tx = 0, ty = 0, hover = 0, inView = true;
+    const resize = () => {
+      const r = c.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      W = Math.max(200, Math.round(r.width)); H = Math.max(180, Math.round(r.height));
+      c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize(); new ResizeObserver(resize).observe(c);
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 0.7;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 0.5;
+      hover = 1;
     });
-    $$('[data-split]').forEach((b) => b.addEventListener('click', () => {
-      $$('[data-split]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      setSplit(Number(b.dataset.split));
+    c.addEventListener('pointerleave', () => { tx = 0; ty = 0; hover = 0; });
+    new IntersectionObserver((es) => { inView = es[0].isIntersecting; }).observe(c);
+
+    let rx = 0.85, ry = -0.35, spread = 0.21;
+    function draw(now) {
+      const t = now * 0.001;
+      const targetSpread = hover ? 0.30 : 0.21;
+      spread = lerp(spread, targetSpread, 0.08);
+      ry = lerp(ry, -0.38 + tx + (reducedMotion.matches ? 0 : Math.sin(t * 0.55) * 0.1), 0.08);
+      rx = lerp(rx, 0.86 + ty, 0.08);
+
+      ctx.clearRect(0, 0, W, H);
+      const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+      const scale = Math.min(W * 0.34, H * 0.44);
+      const cx0 = W * 0.44, cy0 = H * 0.52;
+
+      for (const d of dots) {
+        const z = d.lz * spread;
+        const x1 = d.x * cy - d.y * sy;
+        const y1 = d.x * sy + d.y * cy;
+        const y2 = y1 * cx - z * sx;
+        const z2 = y1 * sx + z * cx;
+        const p = 2.8 / (2.8 - z2 * 0.4);
+        const px = cx0 + x1 * scale * p;
+        const py = cy0 + y2 * scale * p;
+        const a = d.edge ? 0.92 : 0.48;
+        ctx.fillStyle = `rgba(${d.col[0]},${d.col[1]},${d.col[2]},${a})`;
+        ctx.fillRect(px, py, d.edge ? 1.9 : 1.35, d.edge ? 1.9 : 1.35);
+      }
+
+      // Quiet right-side layer tags with clean vertical breathing room
+      ctx.font = '500 10px SFMono-Regular, Consolas, Menlo, monospace';
+      for (const L of layers) {
+        const py = cy0 - L.z * (hover ? 26 : 20);
+        ctx.fillStyle = `rgba(${L.col[0]},${L.col[1]},${L.col[2]},0.84)`;
+        ctx.fillText(L.label, W - 56, clamp(py + 3, 18, H - 10));
+      }
+    }
+    const loop = (now) => { if (inView) draw(now); if (!reducedMotion.matches) requestAnimationFrame(loop); };
+    draw(0); if (!reducedMotion.matches) requestAnimationFrame(loop);
+  })();
+
+  /* Fig 02: Interactive Stippled Synaptic Event Bus (click fires signal wave) */
+  (() => {
+    const c = $('#fig-bus');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const rand = mulberry32(4419);
+    const nodes = [
+      { id: 'EDGE',  x: 0.17, y: 0.50, col: [255, 59, 48]   },
+      { id: 'REACH', x: 0.48, y: 0.22, col: [248, 212, 72]  },
+      { id: 'FLOW',  x: 0.56, y: 0.54, col: [74, 222, 128]  },
+      { id: 'CORE',  x: 0.50, y: 0.82, col: [56, 189, 248]  },
+      { id: 'MESH',  x: 0.82, y: 0.34, col: [129, 114, 255] },
+      { id: 'SPARK', x: 0.84, y: 0.70, col: [204, 120, 255] }
+    ];
+    const links = [[0,1],[0,2],[0,3],[1,4],[2,4],[2,5],[3,5],[4,5]];
+    const cloud = [];
+    for (const n of nodes) {
+      for (let i = 0; i < 65; i++) {
+        const ang = rand() * TAU, rad = Math.pow(rand(), 0.7) * 0.08;
+        cloud.push({ nx: n.x, ny: n.y, dx: Math.cos(ang) * rad, dy: Math.sin(ang) * rad * 1.4, col: n.col, a: 0.25 + rand() * 0.65, ph: rand() * TAU });
+      }
+    }
+    const packets = [];
+    const fire = () => {
+      for (let i = 0; i < links.length; i++) {
+        const [a, b] = links[i];
+        packets.push({ a, b, t: a === 0 ? 0 : -0.35 - rand() * 0.2, speed: 0.018 + rand() * 0.01 });
+      }
+    };
+    fire();
+
+    let W = 0, H = 0, inView = true;
+    const resize = () => {
+      const r = c.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      W = Math.max(200, Math.round(r.width)); H = Math.max(180, Math.round(r.height));
+      c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize(); new ResizeObserver(resize).observe(c);
+    c.addEventListener('pointerdown', fire);
+    new IntersectionObserver((es) => { inView = es[0].isIntersecting; }).observe(c);
+
+    let autoT = 0;
+    function draw(now) {
+      const t = now * 0.001;
+      if (!reducedMotion.matches && now - autoT > 2800) { autoT = now; fire(); }
+      ctx.clearRect(0, 0, W, H);
+
+      ctx.lineWidth = 0.8;
+      for (const [a, b] of links) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.beginPath();
+        ctx.moveTo(nodes[a].x * W, nodes[a].y * H);
+        ctx.lineTo(nodes[b].x * W, nodes[b].y * H);
+        ctx.stroke();
+      }
+
+      for (const p of cloud) {
+        const drift = reducedMotion.matches ? 0 : Math.sin(t * 1.4 + p.ph) * 2;
+        ctx.fillStyle = `rgba(${p.col[0]},${p.col[1]},${p.col[2]},${p.a.toFixed(2)})`;
+        ctx.fillRect((p.nx + p.dx) * W + drift, (p.ny + p.dy) * H, 1.4, 1.4);
+      }
+
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const pk = packets[i];
+        pk.t += reducedMotion.matches ? 0 : pk.speed;
+        if (pk.t > 1) { packets.splice(i, 1); continue; }
+        if (pk.t < 0) continue;
+        const na = nodes[pk.a], nb = nodes[pk.b];
+        const x = lerp(na.x * W, nb.x * W, pk.t);
+        const y = lerp(na.y * H, nb.y * H, pk.t);
+        ctx.fillStyle = `rgb(${nb.col[0]},${nb.col[1]},${nb.col[2]})`;
+        ctx.beginPath(); ctx.arc(x, y, 2.8, 0, TAU); ctx.fill();
+      }
+
+      ctx.font = '500 10px SFMono-Regular, Consolas, Menlo, monospace';
+      for (const n of nodes) {
+        ctx.fillStyle = 'rgba(245,245,247,0.78)';
+        ctx.fillText(n.id, n.x * W - 14, n.y * H + 20);
+      }
+    }
+    const loop = (now) => { if (inView) draw(now); if (!reducedMotion.matches) requestAnimationFrame(loop); };
+    draw(0); if (!reducedMotion.matches) requestAnimationFrame(loop);
+  })();
+
+  /* Fig 03: Interactive Offline Isolation Stipple Cluster + Real Toggle */
+  (() => {
+    const card = $('#fig-offline-card');
+    const c = $('#fig-offline');
+    const sw = $('#off-switch');
+    const ringBtn = $('#off-ring');
+    const readout = $('#off-readout');
+    const modeNote = $('#off-mode-note');
+    if (!card || !c || !sw || !ringBtn) return;
+    const ctx = c.getContext('2d');
+    const rand = mulberry32(7721);
+
+    let offline = false, invoice = 1249, queued = 0, pulseAt = 0;
+    const edgeDots = Array.from({ length: 180 }, () => {
+      const a = rand() * TAU, r = Math.pow(rand(), 0.6) * 0.15;
+      return { dx: Math.cos(a) * r, dy: Math.sin(a) * r * 1.45, ph: rand() * TAU, a: 0.35 + rand() * 0.65 };
+    });
+    const cloudDots = Array.from({ length: 160 }, () => {
+      const a = rand() * TAU, r = Math.pow(rand(), 0.6) * 0.15;
+      return { dx: Math.cos(a) * r, dy: Math.sin(a) * r * 1.45, ph: rand() * TAU, a: 0.3 + rand() * 0.65 };
+    });
+
+    const syncUI = () => {
+      card.dataset.offline = String(offline);
+      sw.setAttribute('aria-checked', String(!offline));
+      modeNote.textContent = offline ? 'Offline' : 'Online';
+      readout.textContent = `INV ${String(invoice).padStart(8, '0')} · ${queued} queued`;
+    };
+    sw.addEventListener('click', () => {
+      offline = !offline;
+      if (!offline) queued = 0;
+      pulseAt = performance.now();
+      syncUI();
+    });
+    ringBtn.addEventListener('click', () => {
+      invoice += 1;
+      if (offline) queued += 1;
+      pulseAt = performance.now();
+      syncUI();
+    });
+
+    let W = 0, H = 0, inView = true;
+    const resize = () => {
+      const r = c.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      W = Math.max(200, Math.round(r.width)); H = Math.max(180, Math.round(r.height));
+      c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize(); new ResizeObserver(resize).observe(c);
+    new IntersectionObserver((es) => { inView = es[0].isIntersecting; }).observe(c);
+
+    function draw(now) {
+      const t = now * 0.001;
+      const ping = clamp(1 - (now - pulseAt) / 700, 0, 1);
+      ctx.clearRect(0, 0, W, H);
+
+      const ex = W * 0.28, ey = H * 0.48;
+      const cx = W * 0.74, cy = H * 0.48;
+
+      // Tether line (solid/animated when online, broken dashed when offline)
+      ctx.save();
+      ctx.setLineDash(offline ? [3, 6] : [1, 0]);
+      ctx.strokeStyle = offline ? 'rgba(245,158,11,0.35)' : 'rgba(52,211,153,0.42)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(ex + 38, ey);
+      if (offline) {
+        ctx.lineTo(W * 0.47, ey);
+        ctx.moveTo(W * 0.55, ey);
+      }
+      ctx.lineTo(cx - 38, cy);
+      ctx.stroke();
+      ctx.restore();
+
+      if (!offline && !reducedMotion.matches) {
+        const u = (t * 0.75) % 1;
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath(); ctx.arc(lerp(ex + 38, cx - 38, u), ey, 2.4, 0, TAU); ctx.fill();
+      }
+
+      // Edge stipple cluster (always vibrant crimson, pulses when ringing sale)
+      for (const d of edgeDots) {
+        const boost = 1 + ping * 0.25;
+        const drift = reducedMotion.matches ? 0 : Math.sin(t * 1.5 + d.ph) * 2;
+        ctx.fillStyle = `rgba(255,59,48,${clamp(d.a + ping * 0.3, 0, 1).toFixed(2)})`;
+        ctx.fillRect(ex + d.dx * W * boost + drift, ey + d.dy * H * boost, 1.5, 1.5);
+      }
+
+      // Cloud stipple cluster (dims peacefully when offline)
+      const cloudAlpha = offline ? 0.24 : 0.85;
+      for (const d of cloudDots) {
+        const drift = reducedMotion.matches ? 0 : Math.cos(t * 1.2 + d.ph) * 2;
+        ctx.fillStyle = offline
+          ? `rgba(140,140,152,${(d.a * cloudAlpha).toFixed(2)})`
+          : `rgba(56,189,248,${(d.a * cloudAlpha).toFixed(2)})`;
+        ctx.fillRect(cx + d.dx * W + drift, cy + d.dy * H, 1.4, 1.4);
+      }
+
+      // Ring pulse around Edge on click
+      if (ping > 0.02) {
+        ctx.strokeStyle = `rgba(255,91,82,${(ping * 0.7).toFixed(2)})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(ex, ey, 28 + (1 - ping) * 34, 0, TAU); ctx.stroke();
+      }
+
+      ctx.font = '500 10px SFMono-Regular, Consolas, Menlo, monospace';
+      ctx.fillStyle = 'rgba(245,245,247,0.82)';
+      ctx.fillText('EDGE', ex - 13, H - 16);
+      ctx.fillStyle = offline ? 'rgba(154,154,162,0.45)' : 'rgba(245,245,247,0.72)';
+      ctx.fillText(offline ? 'PAUSED' : 'CLOUD', cx - 18, H - 16);
+    }
+    const loop = (now) => { if (inView) draw(now); if (!reducedMotion.matches) requestAnimationFrame(loop); };
+    draw(0); if (!reducedMotion.matches) requestAnimationFrame(loop);
+  })();
+
+  /* ---------- 6. ACT III: Six-System Morphing 3D Point-Cloud Studio + Cleo Edge Showcase ---------- */
+  const SYSTEMS = {
+    edge: {
+      title: 'Cleo Edge', kind: 'Point of Sale · Live now', badge: 'Beta 1.4.2-beta.1', badgeClass: 'live',
+      hint: 'Live product · Drag glass lenses',
+      desc: 'Offline-first counter selling, BIR-ready invoicing, Owner Dashboard, and Back Office in one fast app across web, Windows 10/11, and Android tablets.',
+      points: ['Offline selling', 'Sequential BIR invoices', 'Multi-branch ready'],
+      live: true, hueA: 0.0, hueB: 0.14
+    },
+    reach: {
+      title: 'Cleo Reach', kind: 'CRM · Unreleased', badge: 'In development', badgeClass: 'dev',
+      hint: 'Concept point-cloud · Drag to orbit',
+      desc: 'Customer profiles, loyalty points, and receipt-linked follow-ups driven directly by committed Cleo Edge checkouts.',
+      points: ['Receipt-linked profiles', 'Branch loyalty balances', 'Consent-scoped outreach'],
+      live: false, hueA: 0.16, hueB: 0.34
+    },
+    flow: {
+      title: 'Cleo Flow', kind: 'Business Automation · Unreleased', badge: 'In development', badgeClass: 'dev',
+      hint: 'Concept point-cloud · Drag to orbit',
+      desc: 'Event-driven rules that turn low-stock thresholds, shift closings, and approvals into predictable, auditable workflows.',
+      points: ['Event-triggered rules', 'Shift close routines', 'Human approval gates'],
+      live: false, hueA: 0.42, hueB: 0.62
+    },
+    core: {
+      title: 'Cleo Core', kind: 'ERP · Unreleased', badge: 'In development', badgeClass: 'dev',
+      hint: 'Concept point-cloud · Drag to orbit',
+      desc: 'Multi-branch purchasing, recipe BOM cost accounting, and supplier payables built directly on the centavo stock ledger.',
+      points: ['Weighted average cost', 'Supplier purchase orders', 'Recipe BOM deductions'],
+      live: false, hueA: 0.64, hueB: 0.78
+    },
+    mesh: {
+      title: 'Cleo Mesh', kind: 'System Integration · Unreleased', badge: 'In development', badgeClass: 'dev',
+      hint: 'Concept point-cloud · Drag to orbit',
+      desc: 'Signed webhooks, accounting connectors, and e-commerce inventory bridges keeping external tools synced without risking checkout.',
+      points: ['Signed event webhooks', 'Accounting exports', 'Idempotent retry queues'],
+      live: false, hueA: 0.78, hueB: 0.90
+    },
+    spark: {
+      title: 'Cleo Spark', kind: 'Cross-cutting AI · Unreleased', badge: 'In development', badgeClass: 'spark',
+      hint: 'Concept point-cloud · Drag to orbit',
+      desc: 'An intelligence layer embedded inside every Cleo product to forecast demand, spot anomalies, and draft actions with human sign-off.',
+      points: ['Cited ledger queries', 'Anomaly alerts', 'Approval-gated drafts'],
+      live: false, hueA: 0.0, hueB: 1.0
+    }
+  };
+
+  (() => {
+    const stage = $('#sys-stage');
+    const canvas = $('#studio-canvas');
+    const showcase = $('#edge-showcase');
+    const hint = $('#studio-hint');
+    if (!stage || !canvas || !showcase) return;
+    const ctx = canvas.getContext('2d');
+
+    const COUNT = 4400;
+    const rand = mulberry32(314159);
+
+    /* Generate 6 iconic 3D point-cloud targets so particles morph smoothly when switching tabs */
+    function genShape(kind) {
+      const out = new Float32Array(COUNT * 3);
+      for (let i = 0; i < COUNT; i++) {
+        let x = 0, y = 0, z = 0;
+        const u = rand(), v = rand();
+        if (kind === 'edge') {
+          // Wide soft atmospheric dust framing the live Cleo Edge product screen
+          const ang = u * TAU, rad = 0.78 + rand() * 0.95;
+          x = Math.cos(ang) * rad * 1.45;
+          y = Math.sin(ang) * rad * 0.72;
+          z = (v - 0.5) * 0.9;
+        } else if (kind === 'reach') {
+          // Orbiting twin-helix customer constellation
+          const arm = i % 2 === 0 ? 0 : Math.PI;
+          const t = (u - 0.5) * 3.6;
+          const r = 0.55 + Math.sin(t * 1.4) * 0.25 + (rand() - 0.5) * 0.24;
+          const ang = t * 2.1 + arm + (rand() - 0.5) * 0.45;
+          x = Math.cos(ang) * r * 1.25;
+          y = t * 0.34 + (rand() - 0.5) * 0.16;
+          z = Math.sin(ang) * r * 1.25;
+        } else if (kind === 'flow') {
+          // Braided aerodynamic automation ribbons
+          const strand = i % 3;
+          const t = (u - 0.5) * 2.8;
+          const phase = strand * (TAU / 3);
+          const spread = (rand() - 0.5) * 0.14;
+          x = t * 0.85;
+          y = Math.sin(t * 2.1 + phase) * 0.44 + Math.cos(t * 4.2) * 0.08 + spread;
+          z = Math.cos(t * 2.1 + phase) * 0.44 + (v - 0.5) * 0.14;
+        } else if (kind === 'core') {
+          // Crystalline nested 3D ledger cube & inner octahedral lattice
+          if (i < COUNT * 0.68) {
+            const face = i % 6;
+            const a = (u - 0.5) * 1.32, b = (v - 0.5) * 1.32, s = 0.66;
+            if (face === 0) { x = s; y = a; z = b; }
+            else if (face === 1) { x = -s; y = a; z = b; }
+            else if (face === 2) { x = a; y = s; z = b; }
+            else if (face === 3) { x = a; y = -s; z = b; }
+            else if (face === 4) { x = a; y = b; z = s; }
+            else { x = a; y = b; z = -s; }
+          } else {
+            const ang = u * TAU, p = Math.acos(2 * v - 1), r = 0.34;
+            x = Math.sin(p) * Math.cos(ang) * r;
+            y = Math.cos(p) * r;
+            z = Math.sin(p) * Math.sin(ang) * r;
+          }
+        } else if (kind === 'mesh') {
+          // Twin organic hubs bridged by arcing data streams
+          if (i < COUNT * 0.62) {
+            const side = i % 2 === 0 ? -0.82 : 0.82;
+            const ang = u * TAU, p = Math.acos(2 * v - 1);
+            const r = Math.pow(rand(), 0.55) * 0.48;
+            x = side + Math.sin(p) * Math.cos(ang) * r;
+            y = Math.cos(p) * r;
+            z = Math.sin(p) * Math.sin(ang) * r;
+          } else {
+            const t = u;
+            const arc = (i % 5) - 2;
+            x = lerp(-0.82, 0.82, t);
+            y = Math.sin(t * Math.PI) * (0.28 + arc * 0.16) + (rand() - 0.5) * 0.06;
+            z = Math.cos(t * Math.PI) * arc * 0.14 + (v - 0.5) * 0.08;
+          }
+        } else {
+          // Spark: luminous 3D (2,3) torus knot / neural aurora
+          const t = u * TAU;
+          const tube = v * TAU;
+          const R = 0.68 + 0.26 * Math.cos(3 * t);
+          const tr = 0.14 + rand() * 0.12;
+          x = (R + tr * Math.cos(tube)) * Math.cos(2 * t);
+          y = (R + tr * Math.cos(tube)) * Math.sin(2 * t);
+          z = 0.34 * Math.sin(3 * t) + tr * Math.sin(tube);
+        }
+        out[i * 3] = x; out[i * 3 + 1] = y; out[i * 3 + 2] = z;
+      }
+      return out;
+    }
+
+    const shapes = {};
+    for (const key of Object.keys(SYSTEMS)) shapes[key] = genShape(key);
+
+    const cur = new Float32Array(shapes.edge);
+    const seedPhase = Float32Array.from({ length: COUNT }, () => rand() * TAU);
+    const seedTone = Float32Array.from({ length: COUNT }, () => rand());
+
+    let activeSys = 'edge';
+    let target = shapes.edge;
+    let rotY = 0.25, rotX = 0.22, dragging = false, lx = 0, ly = 0;
+    let W = 0, H = 0, inView = true, sImg = null;
+
+    const resize = () => {
+      const r = stage.getBoundingClientRect();
+      W = Math.max(300, Math.round(r.width)); H = Math.max(380, Math.round(r.height));
+      canvas.width = W; canvas.height = H;
+      sImg = ctx.createImageData(W, H);
+    };
+    resize(); new ResizeObserver(resize).observe(stage);
+    new IntersectionObserver((es) => { inView = es[0].isIntersecting; }).observe(stage);
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (activeSys === 'edge') return;
+      dragging = true; lx = e.clientX; ly = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      rotY += (e.clientX - lx) * 0.006;
+      rotX = clamp(rotX + (e.clientY - ly) * 0.005, -0.9, 0.9);
+      lx = e.clientX; ly = e.clientY;
+    });
+    const endD = () => { dragging = false; };
+    canvas.addEventListener('pointerup', endD);
+    canvas.addEventListener('pointercancel', endD);
+
+    function draw(now) {
+      if (!sImg) return;
+      const t = now * 0.001;
+      const rm = reducedMotion.matches;
+      if (!dragging && !rm) rotY += 0.0022;
+      const morphRate = rm ? 1 : 0.08;
+      for (let i = 0; i < cur.length; i++) cur[i] += (target[i] - cur[i]) * morphRate;
+
+      const data = sImg.data;
+      data.fill(0);
+      const sys = SYSTEMS[activeSys];
+      const cy = Math.cos(rotY), sy = Math.sin(rotY);
+      const cx = Math.cos(rotX), sx = Math.sin(rotX);
+      const scale = Math.min(W * 0.29, H * 0.40);
+      const cx0 = W * 0.5, cy0 = H * 0.5;
+      const dim = activeSys === 'edge' ? 0.45 : 0.98;
+
+      for (let i = 0; i < COUNT; i++) {
+        const px0 = cur[i * 3], py0 = cur[i * 3 + 1], pz0 = cur[i * 3 + 2];
+        const x1 = px0 * cy - pz0 * sy;
+        const z1 = px0 * sy + pz0 * cy;
+        const y2 = py0 * cx - z1 * sx;
+        const z2 = py0 * sx + z1 * cx;
+        const persp = 3.2 / (3.2 - z2);
+        const ix = (cx0 + x1 * scale * persp) | 0;
+        const iy = (cy0 + y2 * scale * persp) | 0;
+        if (ix < 1 || ix >= W - 2 || iy < 1 || iy >= H - 2) continue;
+
+        const u = clamp((px0 + 1.1) / 2.2 * 0.7 + seedTone[i] * 0.3, 0, 1);
+        const [r, g, b] = sampleSpectrum(lerp(sys.hueA, sys.hueB, u));
+        const depth = clamp((z2 + 1.3) / 2.2, 0.32, 1);
+        const lum = depth * dim * (rm ? 1 : (0.76 + 0.24 * Math.sin(t * 1.4 + seedPhase[i])));
+        const rr = (r * lum) | 0, gg = (g * lum) | 0, bb = (b * lum) | 0;
+        const k = (iy * W + ix) * 4;
+        data[k] = data[k] + rr > 255 ? 255 : data[k] + rr;
+        data[k + 1] = data[k + 1] + gg > 255 ? 255 : data[k + 1] + gg;
+        data[k + 2] = data[k + 2] + bb > 255 ? 255 : data[k + 2] + bb;
+        data[k + 3] = 255;
+        if (i % 3 === 0) {
+          const k1 = k + 4;
+          data[k1] = data[k1] + rr > 255 ? 255 : data[k1] + rr;
+          data[k1 + 1] = data[k1 + 1] + gg > 255 ? 255 : data[k1 + 1] + gg;
+          data[k1 + 2] = data[k1 + 2] + bb > 255 ? 255 : data[k1 + 2] + bb;
+          data[k1 + 3] = 255;
+        }
+      }
+      ctx.putImageData(sImg, 0, 0);
+    }
+    const loop = (now) => { if (inView) draw(now); if (!reducedMotion.matches) requestAnimationFrame(loop); };
+    draw(0); if (!reducedMotion.matches) requestAnimationFrame(loop);
+
+    /* Tab Switching */
+    const tabs = $$('.sys-tab');
+    const specBadge = $('#spec-badge'), specTitle = $('#spec-title'), specKind = $('#spec-kind');
+    const specDesc = $('#spec-desc'), specPoints = $('#spec-points'), specActs = $('#spec-acts');
+
+    function selectSystem(key) {
+      const s = SYSTEMS[key];
+      if (!s) return;
+      activeSys = key;
+      target = shapes[key];
+      tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sys === key)));
+      showcase.hidden = !s.live;
+      if (hint) hint.textContent = s.hint;
+
+      specBadge.textContent = s.badge;
+      specBadge.className = `tag ${s.badgeClass}`;
+      specTitle.textContent = s.title;
+      specKind.textContent = s.kind;
+      specDesc.textContent = s.desc;
+      specPoints.innerHTML = s.points.map((pt) => `<li>${pt}</li>`).join('');
+      specActs.innerHTML = s.live
+        ? '<a class="btn red small" href="edge">Visit Cleo Edge</a><a class="arrow-link" href="app?demo#/">Try live demo<i class="ph ph-arrow-right" aria-hidden="true"></i></a>'
+        : '<span class="mono">Built on Cleo Edge’s ledger</span>';
+      if (reducedMotion.matches) draw(performance.now());
+    }
+    tabs.forEach((b) => b.addEventListener('click', () => selectSystem(b.dataset.sys)));
+
+    /* Cleo Edge real screen switcher + fullscreen dialog */
+    const EDGE_VIEWS = {
+      terminal:   { src: 'assets/landing/terminal-dark.jpg',   title: 'Cleo Edge Terminal' },
+      owner:      { src: 'assets/landing/owner-dark.jpg',      title: 'Cleo Edge Owner Dashboard' },
+      backoffice: { src: 'assets/landing/backoffice-dark.jpg', title: 'Cleo Edge Back Office' }
+    };
+    let curView = 'terminal';
+    const shotImg = $('#edge-shot');
+    const dlg = $('#screen-dialog'), dlgImg = $('#dlg-img'), dlgTitle = $('#screen-dialog-title');
+
+    $$('.edge-sub-dock button[data-ev]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        curView = btn.dataset.ev;
+        const v = EDGE_VIEWS[curView];
+        shotImg.src = v.src;
+        shotImg.alt = `${v.title} live product interface`;
+        $$('.edge-sub-dock button[data-ev]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+
+    const zoomBtn = $('#edge-zoom'), closeBtn = $('#screen-close');
+    if (zoomBtn && dlg) {
+      zoomBtn.addEventListener('click', () => {
+        const v = EDGE_VIEWS[curView];
+        dlgImg.src = v.src;
+        dlgTitle.textContent = v.title;
+        dlg.showModal();
+      });
+      closeBtn.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    }
+  })();
+
+  /* ---------- 7. Draggable Refractive Liquid Glass Lenses (over Cleo Edge screen) ---------- */
+  (() => {
+    const stage = $('[data-lens-stage]');
+    if (!stage || matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+    const lenses = $$('.lens', stage);
+    const homes = [
+      { rx: 0.78, ry: 0.14 },
+      { rx: 0.08, ry: 0.64 }
+    ];
+    lenses.forEach((el, idx) => {
+      refract.attach(el, 0.72);
+      const state = { x: 0, y: 0, vx: 0, vy: 0, held: false, moved: false };
+      const placeHome = () => {
+        if (state.moved) return;
+        const b = stage.getBoundingClientRect();
+        state.x = Math.max(8, b.width * homes[idx].rx);
+        state.y = Math.max(8, (b.height - 60) * homes[idx].ry);
+        el.style.transform = `translate3d(${state.x}px, ${state.y}px, 0)`;
+      };
+      placeHome();
+      new ResizeObserver(placeHome).observe(stage);
+
+      let ox = 0, oy = 0, lx = 0, ly = 0;
+      el.addEventListener('pointerdown', (e) => {
+        state.held = true; state.moved = true; el.classList.add('is-held');
+        el.setPointerCapture(e.pointerId);
+        ox = e.clientX - state.x; oy = e.clientY - state.y;
+        lx = e.clientX; ly = e.clientY; state.vx = 0; state.vy = 0;
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!state.held) return;
+        const b = stage.getBoundingClientRect();
+        const maxX = Math.max(0, b.width - el.offsetWidth);
+        const maxY = Math.max(0, b.height - 64 - el.offsetHeight);
+        state.vx = e.clientX - lx; state.vy = e.clientY - ly;
+        lx = e.clientX; ly = e.clientY;
+        state.x = clamp(e.clientX - ox, 0, maxX);
+        state.y = clamp(e.clientY - oy, 0, maxY);
+        el.style.transform = `translate3d(${state.x}px, ${state.y}px, 0)`;
+      });
+      const release = () => {
+        if (!state.held) return;
+        state.held = false; el.classList.remove('is-held');
+        if (reducedMotion.matches) return;
+        const glide = () => {
+          if (state.held) return;
+          state.vx *= 0.92; state.vy *= 0.92;
+          if (Math.hypot(state.vx, state.vy) < 0.25) return;
+          const b = stage.getBoundingClientRect();
+          state.x = clamp(state.x + state.vx, 0, Math.max(0, b.width - el.offsetWidth));
+          state.y = clamp(state.y + state.vy, 0, Math.max(0, b.height - 64 - el.offsetHeight));
+          el.style.transform = `translate3d(${state.x}px, ${state.y}px, 0)`;
+          requestAnimationFrame(glide);
+        };
+        requestAnimationFrame(glide);
+      };
+      el.addEventListener('pointerup', release);
+      el.addEventListener('pointercancel', release);
+    });
+  })();
+
+  /* ---------- 8. ACT IV: Draggable Dualism Split Curtain ---------- */
+  (() => {
+    const stage = $('#curtain'), knob = $('#curtain-knob');
+    const presets = $$('.curtain-head-acts button');
+    if (!stage || !knob) return;
+    let pct = 50;
+    const setPct = (v) => {
+      pct = clamp(Math.round(v), 12, 88);
+      stage.style.setProperty('--split', pct + '%');
+      knob.setAttribute('aria-valuenow', String(pct));
+      presets.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.split) === pct)));
+    };
+    presets.forEach((b) => b.addEventListener('click', () => setPct(Number(b.dataset.split))));
+    let dragging = false;
+    const fromEvent = (e) => {
+      const r = stage.getBoundingClientRect();
+      setPct(((e.clientX - r.left) / r.width) * 100);
+    };
+    knob.addEventListener('pointerdown', (e) => { dragging = true; knob.setPointerCapture(e.pointerId); fromEvent(e); });
+    knob.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
+    const stop = () => { dragging = false; };
+    knob.addEventListener('pointerup', stop);
+    knob.addEventListener('pointercancel', stop);
+    knob.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setPct(pct - 6); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); setPct(pct + 6); }
+    });
+  })();
+
+  /* ---------- 9. ACT V: Cleo Spark Concept Switcher ---------- */
+  (() => {
+    const DATA = [
+      {
+        scope: 'Concept: Edge + Core',
+        answer: 'Based on the last four weekends of branch velocity and current balances, two items at BGC and Salcedo are projected to cross reorder points by Friday afternoon.',
+        facts: [
+          ['Oat Milk 1L (BGC)', '14 left · ~18 needed Fri-Sun'],
+          ['House Espresso Beans 1kg (Salcedo)', '3 left · ~5 needed Fri-Sun'],
+          ['Proposed step', 'Draft PO queued for owner review']
+        ]
+      },
+      {
+        scope: 'Concept: Edge Audit',
+        answer: 'Shift #42 at Makati logged 4 post-settlement voids totaling ₱2,840, which sits 2.3x above that terminal’s 30-day baseline. Every entry remains sealed in the audit trail.',
+        facts: [
+          ['Makati Terminal 2 (Shift #42)', '4 voids · ₱2,840.00'],
+          ['30-day terminal baseline', '1.7 voids / shift'],
+          ['Proposed step', 'Flag shift log for supervisor review']
+        ]
+      },
+      {
+        scope: 'Concept: Core + Flow',
+        answer: 'Drafted a restock order for Metro Coffee Supply using last landed weighted-average cost. Nothing is sent or posted until an owner signs off.',
+        facts: [
+          ['Supplier', 'Metro Coffee Supply'],
+          ['Estimated total', '₱19,450.00 (1,945,000¢)'],
+          ['Approval gate', 'Held in pending queue']
+        ]
+      }
+    ];
+    const btns = $$('.spark-q');
+    const scopeEl = $('#spark-scope'), ansEl = $('#spark-answer'), factsEl = $('#spark-facts');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const d = DATA[Number(b.dataset.spark)] || DATA[0];
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      scopeEl.textContent = d.scope;
+      ansEl.textContent = d.answer;
+      factsEl.innerHTML = d.facts.map(([k, v]) => `<li>${k}<span>${v}</span></li>`).join('');
     }));
   })();
 
-  /* ---------- 8. Cleo Spark Concept Switcher ---------- */
-  const SPARK = [
-    { scope: 'Concept: Edge + Core', answer: 'Based on the last four weekends of branch sales and current on-hand balances, two items at Salcedo and BGC are projected to cross reorder points by Friday afternoon.', facts: [['Oat Milk 1L (BGC)', '14 units left, ~18 needed Fri–Sun'], ['House Espresso Beans 1kg (Salcedo)', '3 bags left, ~5 needed Fri–Sun'], ['Proposed action', 'Draft purchase order for owner review']] },
-    { scope: 'Concept: Edge + Audit', answer: 'Void counts stayed within normal ranges at three branches, while Magallanes T2 recorded 6 late-shift voids above your ₱500 manager review threshold on Tuesday.', facts: [['Magallanes T2 (Tuesday 18:00–21:00)', '6 voids, ₱3,420 total'], ['Approval records', 'All 6 logged with manager PIN'], ['Proposed action', 'Review e-journal in Back Office']] },
-    { scope: 'Concept: Core + Flow', answer: 'Prepared a draft purchase order grouped by preferred supplier using last received unit costs. Nothing is dispatched until an owner or inventory manager approves.', facts: [['Draft PO-2026-0418 (Roastery Supply)', '10 kg beans, ₱8,500 est.'], ['Draft PO-2026-0419 (Dairy Direct)', '36 L oat milk, ₱5,760 est.'], ['Approval gate (Cleo Flow)', 'Pending owner confirmation']] }
-  ];
-  $$('[data-spark]').forEach((b) => b.addEventListener('click', () => {
-    const c = SPARK[Number(b.dataset.spark)]; if (!c) return;
-    $$('[data-spark]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    $('#spark-scope').textContent = c.scope;
-    $('#spark-answer').textContent = c.answer;
-    $('#spark-facts').innerHTML = c.facts.map(([k, v]) => `<li>${k}<span>${v}</span></li>`).join('');
-  }));
-
-  /* ---------- 9. Interactive Bayer-Dithered Cleo Emblem Canvas (Closing Monument) ---------- */
+  /* ---------- 10. ACT VI: Interactive Stippled Point-Cloud Cleo Emblem ---------- */
   (() => {
-    const c = $('#emblem-canvas'), ctx = c?.getContext('2d'), wrap = $('#emblem-wrap');
-    if (!ctx || !wrap) return;
-    const W = 72, H = 98; c.width = W; c.height = H;
-    let mask = null, vis = false, ripples = [];
-    const im = new Image(); im.src = 'assets/brand/cleo-emblem.svg';
-    im.onload = () => {
-      const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H;
-      const tx = tmp.getContext('2d'); tx.drawImage(im, 0, 0, W, H);
-      const data = tx.getImageData(0, 0, W, H).data;
-      mask = new Float32Array(W * H);
-      for (let i = 0; i < mask.length; i++) mask[i] = data[i * 4 + 3] / 255;
-      draw(performance.now());
-    };
-    const img = ctx.createImageData(W, H);
-    function draw(now) {
-      if (!mask) return;
-      const t = reducedMotion.matches ? 1 : now * 0.0022, d = img.data;
-      for (let y = 0, i = 0, o = 0; y < H; y++) {
-        const by = (y & 7) << 3;
-        for (let x = 0; x < W; x++, i++, o += 4) {
-          const m = mask[i];
-          if (m < 0.15) { d[o + 3] = 0; continue; }
-          let shimmer = 0.65 + 0.35 * Math.sin(x * 0.18 + y * 0.14 - t);
-          for (let k = 0; k < ripples.length; k++) {
-            const rp = ripples[k], age = (now - rp.t0) * 0.001;
-            const dr = Math.abs(Math.hypot(x - rp.x, y - rp.y) - age * 55);
-            if (dr < 7) shimmer += (1 - dr / 7) * (1 - age / 1.5) * 0.9;
+    const wrap = $('#emblem-wrap'), c = $('#emblem-cloud');
+    if (!wrap || !c) return;
+    const ctx = c.getContext('2d');
+    const rand = mulberry32(202612);
+    let W = 0, H = 0, dpr = 1, inView = false;
+    let dots = [];
+    let pointerX = -999, pointerY = -999, rippleAt = 0;
+
+    const img = new Image();
+    img.src = 'assets/brand/cleo-emblem.svg';
+
+    function sampleEmblem() {
+      const r = wrap.getBoundingClientRect();
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      W = Math.max(160, Math.round(r.width));
+      H = Math.max(210, Math.round(r.height));
+      c.width = W * dpr; c.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!img.complete || !img.naturalWidth) return;
+
+      const off = document.createElement('canvas');
+      off.width = W; off.height = H;
+      const octx = off.getContext('2d');
+      const pad = Math.round(W * 0.12);
+      octx.drawImage(img, pad, pad, W - pad * 2, H - pad * 2);
+      const data = octx.getImageData(0, 0, W, H).data;
+
+      const next = [];
+      const step = Math.max(2, Math.round(W / 86));
+      for (let y = 0; y < H; y += step) {
+        for (let x = 0; x < W; x += step) {
+          const alpha = data[(y * W + x) * 4 + 3];
+          if (alpha > 48) {
+            const jx = (rand() - 0.5) * step * 0.85;
+            const jy = (rand() - 0.5) * step * 0.85;
+            const t = clamp((x / W) * 0.55 + (y / H) * 0.45, 0, 1);
+            const [cr, cg, cb] = sampleSpectrum(lerp(0.0, 0.24, t));
+            next.push({
+              bx: x + jx, by: y + jy, x: x + jx, y: y + jy,
+              r: cr, g: cg, b: cb,
+              sz: rand() < 0.65 ? 1.65 : 2.25,
+              a: clamp((0.62 + rand() * 0.38) * (alpha / 255), 0.35, 1),
+              ph: rand() * TAU
+            });
           }
-          const lit = m * shimmer > BAYER8[by | (x & 7)] * 0.75;
-          if (lit) {
-            const hot = shimmer > 0.92;
-            d[o] = hot ? 255 : 212; d[o + 1] = hot ? 94 : 0; d[o + 2] = hot ? 82 : 0; d[o + 3] = 245;
-          } else d[o + 3] = 0;
         }
       }
-      ctx.putImageData(img, 0, 0);
+      dots = next;
     }
-    const loop = (now) => {
-      if (!vis || document.hidden || reducedMotion.matches) return;
-      for (let i = ripples.length - 1; i >= 0; i--) if (now - ripples[i].t0 > 1500) ripples.splice(i, 1);
-      draw(now); requestAnimationFrame(loop);
-    };
-    wrap.addEventListener('click', (e) => {
+
+    img.addEventListener('load', () => { sampleEmblem(); draw(performance.now()); });
+    new ResizeObserver(() => { sampleEmblem(); if (dots.length) draw(performance.now()); }).observe(wrap);
+    new IntersectionObserver((es) => { inView = es[0].isIntersecting; }).observe(wrap);
+
+    wrap.addEventListener('pointermove', (e) => {
       const r = wrap.getBoundingClientRect();
-      ripples.push({ x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H, t0: performance.now() });
-      draw(performance.now());
+      pointerX = e.clientX - r.left; pointerY = e.clientY - r.top;
     });
-    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) requestAnimationFrame(loop); }).observe(wrap);
+    wrap.addEventListener('pointerleave', () => { pointerX = -999; pointerY = -999; });
+    wrap.addEventListener('pointerdown', () => { rippleAt = performance.now(); });
+
+    function draw(now) {
+      if (!dots.length) return;
+      const t = now * 0.001;
+      const rip = clamp((now - rippleAt) / 900, 0, 1);
+      const ripR = rip * Math.max(W, H) * 0.75;
+      const ripActive = rippleAt > 0 && rip < 1;
+
+      ctx.clearRect(0, 0, W, H);
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        let tx = d.bx, ty = d.by;
+        const dx = d.bx - pointerX, dy = d.by - pointerY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 54 && dist > 0.1) {
+          const push = (1 - dist / 54) * 16;
+          tx += (dx / dist) * push;
+          ty += (dy / dist) * push;
+        }
+        if (ripActive) {
+          const cdx = d.bx - W * 0.5, cdy = d.by - H * 0.5;
+          const cd = Math.hypot(cdx, cdy) || 1;
+          const band = Math.exp(-Math.pow((cd - ripR) / 22, 2));
+          tx += (cdx / cd) * band * 14 * (1 - rip);
+          ty += (cdy / cd) * band * 14 * (1 - rip);
+        }
+        d.x = lerp(d.x, tx, reducedMotion.matches ? 1 : 0.18);
+        d.y = lerp(d.y, ty, reducedMotion.matches ? 1 : 0.18);
+        const shimmer = reducedMotion.matches ? 1 : 0.8 + 0.2 * Math.sin(t * 1.8 + d.ph);
+        ctx.fillStyle = `rgba(${d.r},${d.g},${d.b},${(d.a * shimmer).toFixed(3)})`;
+        ctx.fillRect(d.x, d.y, d.sz, d.sz);
+      }
+    }
+    const loop = (now) => { if (inView) draw(now); if (!reducedMotion.matches) requestAnimationFrame(loop); };
+    if (!reducedMotion.matches) requestAnimationFrame(loop);
   })();
 })();
 </script>

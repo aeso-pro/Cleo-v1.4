@@ -9,7 +9,7 @@
    BACKEND: never cache API responses here; the terminal's offline sales
    queue belongs in IndexedDB, uploaded by the app when the connection returns.
    ===================================================================== */
-const CACHE = 'cleo-479e4f9fac';
+const CACHE = 'cleo-4e5e0578f5';
 const FILES = [
   "cleo-edge.html",
   "cleo-platform.html",
