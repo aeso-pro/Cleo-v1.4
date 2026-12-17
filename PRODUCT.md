@@ -14,7 +14,7 @@ web
 
 ## Product Purpose
 
-Cleo is an offline-first point of sale designed to support Philippine invoicing workflows. BIR functionality and applicable accreditation must be validated separately before sale. It makes bookkeeping and BIR reporting a by-product of selling, shows owners revenue and profit in one place, and connects branches under one catalog, stock pool and customer base. Success: a new owner gets from sign-up to a first sale quickly, and cashiers never wait on the software.
+Cleo Edge (Beta `1.4.2-beta.1`) is the offline-first point of sale branch of the Cleo business network, designed to support Philippine invoicing workflows. BIR functionality and applicable accreditation must be validated separately before sale. It makes bookkeeping and BIR reporting a by-product of selling, shows owners revenue and profit in one place, and connects branches under one catalog, stock pool and customer base. Success: a new owner gets from sign-up to a first sale quickly, and cashiers never wait on the software.
 
 ## Positioning
 

@@ -1,8 +1,8 @@
-# Builds Cleo POS for Windows (.exe) and Android (.apk) and publishes them as a GitHub release.
+# Builds Cleo Edge (Beta) for Windows (.exe) and Android (.apk) and publishes them as a GitHub release.
 #
 # Make a release: push a version tag, for example
-#   git tag v1.4.1 && git push origin v1.4.1
-# The tag is the version (1.4.1). The landing page's download buttons always point at the latest
+#   git tag v1.4.2-beta.1 && git push origin v1.4.2-beta.1
+# The tag is the version (1.4.2-beta.1). The landing page's download buttons always point at the latest
 # release, the Windows app updates itself from it, and the Android app offers the new APK.
 #
 # Android signing: add these repository secrets (Settings › Secrets and variables › Actions) so every
@@ -103,7 +103,7 @@ jobs:
           else
             echo "::warning title=Temporary Android key::No signing secrets are set, so this APK is signed with a key made for this build only. Phones must uninstall the previous version before installing it. See Docs/APP_RELEASES.md."
             keytool -genkeypair -keystore "$RUNNER_TEMP/temporary.jks" -storepass temporary -keypass temporary -alias temporary \
-              -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Cleo POS temporary build"
+              -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Cleo Edge Beta temporary build"
             "$TOOLS/apksigner" sign --ks "$RUNNER_TEMP/temporary.jks" --ks-pass pass:temporary --out Cleo.apk aligned.apk
           fi
           "$TOOLS/apksigner" verify Cleo.apk
@@ -127,10 +127,10 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
-          name: Cleo POS ${{ github.ref_name }}
+          name: Cleo Edge ${{ github.ref_name }}
           make_latest: true
           body: |
-            Cleo POS ${{ github.ref_name }}.
+            Cleo Edge ${{ github.ref_name }} (Beta).
 
             - **Windows 10 or 11 (64-bit):** Cleo-Setup.exe. Installed copies update themselves.
             - **Android 9 or later:** Cleo.apk. The app tells you when a newer version is out.

@@ -1,4 +1,6 @@
-# Cleo POS front end
+# Cleo Edge (Beta) front end
+
+Current channel: **Beta (`1.4.2-beta.1`)** — the offline-first point of sale branch of the Cleo business network by Aeso Technologies Inc.
 
 One web app with three modes: **Terminal**, **Owner Dashboard** and **Back Office**. It is built from the feature specification in `Docs/`, and the spec's "Front end" column says what is built.
 

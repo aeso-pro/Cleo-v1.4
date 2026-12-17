@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Cleo Admin · the platform console: accounts, businesses, security checks and admin history.
+  Cleo Admin · the platform console for Cleo Edge and the Cleo network: accounts, businesses, security checks and admin history.
   Markup only. Styles and scripts are separate files (assets/admin/), so this page's
   Content-Security-Policy can refuse every inline script and inline style.
   Who may use it is decided by the database (supabase/migrations/202611140005_platform_admin.sql),
@@ -17,7 +17,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cleo Admin</title>
+<title>Cleo Admin · Beta</title>
 <meta name="theme-color" content="#161618">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/cleo-icon-32.png">
 <link rel="stylesheet" href="../assets/icons/phosphor/regular/style.css">
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../assets/admin/admin.css">
 <script src="../assets/admin/boot.js"></script>
 <!-- Public settings only: the project address and its publishable key. Never a secret or service-role key. -->
-<script type="application/json" id="cleo-env">{"supabaseUrl":"https://ntbkbvlsgymupjdpuvob.supabase.co","supabasePublishableKey":"sb_publishable_bo3snF8yJO9bsW_Yfwf_Vg_YMGKW8tC"}</script>
+<script type="application/json" id="cleo-env">{"product":"Cleo Admin","version":"1.4.2-beta.1","channel":"beta","supabaseUrl":"https://ntbkbvlsgymupjdpuvob.supabase.co","supabasePublishableKey":"sb_publishable_bo3snF8yJO9bsW_Yfwf_Vg_YMGKW8tC"}</script>
 <!-- Official @supabase/supabase-js 2.118.0, the same pinned local copy the app uses. -->
 <script src="../assets/vendor/supabase-js-2.118.0.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" defer></script>
 <script src="../assets/admin/admin.js" defer></script>

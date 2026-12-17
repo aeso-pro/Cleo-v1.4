@@ -1,6 +1,6 @@
 {
   "appId": "online.cleopos.app",
-  "appName": "Cleo POS",
+  "appName": "Cleo Edge",
   "webDir": "www",
   "server": { "androidScheme": "https" },
   "android": { "allowMixedContent": false, "captureInput": true, "webContentsDebuggingEnabled": false }

@@ -1,7 +1,7 @@
 {
-  "name": "Cleo POS",
-  "short_name": "Cleo",
-  "description": "Terminal, Owner Dashboard and Back Office for Philippine businesses.",
+  "name": "Cleo Edge (Beta)",
+  "short_name": "Cleo Edge",
+  "description": "Cleo Edge (Beta): Terminal, Owner Dashboard and Back Office for Philippine businesses.",
   "start_url": "./app",
   "scope": "./",
   "display": "standalone",

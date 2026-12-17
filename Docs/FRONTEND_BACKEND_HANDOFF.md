@@ -21,6 +21,14 @@ The README describes building from `Frontend/source/` with `node source/build.js
 
 ## Log
 
+### 2026-12-12 · Antigravity (owner brainstorming & release alignment), `cleo-overhaul/cleo-edge-beta`
+
+**POS branch renamed to Cleo Edge and versioned as Beta (`1.4.2-beta.1`).** Per owner decision on the expanded Cleo business network (**Cleo Edge** POS, **Cleo Reach** CRM, **Cleo Flow** BAS automation, **Cleo Core** ERP, **Cleo Mesh** system integration, and cross-cutting **Cleo Spark** AI), the frontend, manifests, Electron/Android wrappers and GitHub release workflow now identify the POS product as **Cleo Edge** on Beta version **`1.4.2-beta.1`**:
+
+- `#cleo-env` in `index.html` and `admin/index.html` now carries public build metadata (`product`, `version`, `channel`), exposed on `Cleo.env` so BIR supplier metadata, Devices, Live Monitor, About and receipt test pages read one version string (`1.4.2-beta.1`).
+- `landing.html`, `index.html` (Android updater), `apps/desktop/main.js` (`autoUpdater.allowPrerelease = true`), and `apps/android/configure-android.js` (monotonic channel-aware `versionCode` `1040230` > legacy `10401`) now handle SemVer pre-release tags (`v1.4.2-beta.1`, `v1.4.2-beta.2` → `v1.4.2`).
+- **No backend / contract changes:** Supabase URL, publishable key, OAuth/deep-link IDs (`online.cleopos.desktop`, `online.cleopos.app`, `cleopos.online`), database RPCs/tables, download filenames (`Cleo-Setup.exe`, `Cleo.apk`), and legal acceptance version (`privacy 1.0, terms 1.0`) are untouched.
+
 ### 2026-11-19 · Claude Code (overhaul Phase 2), `cleo-overhaul/phase-2-frontend`
 
 **Clean URLs: the website's sign-in callbacks move to `/app`.** `.htaccess` now serves `/app`, `/login`, `/signup`, `/plans`, `/privacy` and `/terms`, and 301s the old file names to them (query kept). On the website, `redirectUrl()` in the `backend/supabase.js` section now returns `…/app` (and `…/app?auth=recovery` for password resets) instead of `…/index.html`; the Windows and Android apps and GitHub Pages keep `…/index.html` because they are opened by file name. **Backend action when this branch is deployed:** add `https://<host>/app**` to Supabase › Authentication › URL Configuration and keep the `index.html**` entries until old emails expire. Full list and checks: `Docs/design/CLEAN_URLS.md`. Nothing was changed in the dashboard.

@@ -13,8 +13,19 @@ const path = require('node:path');
 const here = __dirname;
 const app = path.join(here, 'android', 'app');
 const version = require('./package.json').version;
-const [major, minor, patch] = version.split('.').map((n) => parseInt(n, 10) || 0);
-const versionCode = major * 10000 + minor * 100 + patch;
+const [core, ...preParts] = String(version).trim().replace(/^v/i, '').split('-');
+const [major, minor, patch] = core.split('.').map((n) => parseInt(n, 10) || 0);
+const pre = preParts.join('-').toLowerCase();
+// Monotonic versionCode across prerelease channels (alpha 1..29, beta 30..69, rc 70..98, stable 99), strictly > legacy 10401
+let preRank = 99;
+if (pre) {
+  const num = Math.max(1, parseInt((pre.match(/(\d+)$/) || [])[1], 10) || 1);
+  if (pre.startsWith('alpha')) preRank = Math.min(29, num);
+  else if (pre.startsWith('beta')) preRank = 29 + Math.min(40, num);
+  else if (pre.startsWith('rc')) preRank = 69 + Math.min(29, num);
+  else preRank = 1;
+}
+const versionCode = major * 1000000 + minor * 10000 + patch * 100 + preRank;
 const edit = (file, fn) => { const text = fs.readFileSync(file, 'utf8'); const next = fn(text); if (next === text) throw new Error(`Nothing changed in ${file}`); fs.writeFileSync(file, next); };
 
 // 1. version

@@ -1,7 +1,7 @@
 {
-  "name": "cleo-pos-android",
-  "version": "1.4.0",
-  "description": "Cleo POS for Android",
+  "name": "cleo-edge-android",
+  "version": "1.4.2-beta.1",
+  "description": "Cleo Edge (Beta) for Android",
   "author": "Aeso Technologies Inc.",
   "license": "UNLICENSED",
   "private": true,

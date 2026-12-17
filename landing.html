@@ -48,8 +48,8 @@
 <link rel="preload" href="assets/fonts/HelveticaNeueLight.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/fonts/HelveticaNeueRoman.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/fonts/HelveticaNeueMedium.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Meet Cleo POS by Aeso. Explore a point of sale for Philippine businesses, from the first sale to the next branch.">
-<title>Cleo POS · The point of sale that keeps selling offline · Aeso</title>
+<meta name="description" content="Meet Cleo Edge (Beta) by Aeso. The offline-first point of sale in the Cleo business network, built for Philippine businesses.">
+<title>Cleo Edge (Beta) · The point of sale that keeps selling offline · Aeso</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/cleo-icon-32.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 980.27 1330.77' width='980.27' height='1330.77'%3E%3Cpath fill='%23d40000' d='M697.19 488.06A179.45 179.45 0 1 0 697.19 842.72A245.48 245.48 0 1 1 489.31 1085.36A179.45 179.45 0 0 0 282.68 908.03A245.48 245.48 0 1 1 282.68 422.74A179.45 179.45 0 0 0 489.31 245.42A245.48 245.48 0 1 1 697.19 488.06Z'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://cleopos.online/">
@@ -125,6 +125,8 @@ h1, h2, h3 { text-wrap: balance; font-weight: 500; }
 .brand { display: inline-flex; align-items: center; gap: 7px; color: var(--label); }
 .brand img { height: 22px; width: auto; }
 .brand .word { display: block; height: 13px; aspect-ratio: 1890 / 746; background: currentColor; -webkit-mask: url("assets/brand/cleo-wordmark.svg") center / contain no-repeat; mask: url("assets/brand/cleo-wordmark.svg") center / contain no-repeat; }
+.brand .brand-branch { font: 500 .875rem / 1 var(--font); letter-spacing: -.015em; color: var(--label-2); margin-left: 1px; }
+.brand .brand-beta { padding: 3px 7px; border-radius: var(--radius-pill); background: var(--fill); color: var(--label-2); font: 500 .6875rem / 1 var(--font); letter-spacing: .02em; }
 .nav-links { display: flex; gap: 2px; margin-left: 28px; }
 .nav-links a { padding: 7px 12px; border-radius: var(--radius-pill); font-size: .875rem; font-weight: 500; color: var(--label-2); transition: color var(--dur-micro) ease; }
 @media (hover: hover) { .nav-links a:hover { color: var(--label); } }
@@ -701,7 +703,7 @@ main { overflow-x: clip; }
 <header class="nav-wrap">
  <div class="nav-bar glass">
   <nav class="nav wrap" aria-label="Main navigation">
-   <a href="#main" class="brand" aria-label="Cleo POS home"><img src="assets/brand/cleo-emblem.svg" alt="" width="16" height="22"><span class="word" aria-hidden="true"></span></a>
+   <a href="#main" class="brand" aria-label="Cleo Edge Beta home"><img src="assets/brand/cleo-emblem.svg" alt="" width="16" height="22"><span class="word" aria-hidden="true"></span><span class="brand-branch" aria-hidden="true">Edge</span><span class="brand-beta" aria-hidden="true">Beta</span></a>
    <div class="nav-links"><a href="#terminal">Terminal</a><a href="#owner">Owner</a><a href="#backoffice">Back Office</a><a href="#pricing">Pricing</a><a href="#download">Download</a></div>
    <div class="nav-actions">
     <a class="signin" href="login">Sign in</a>
@@ -922,7 +924,7 @@ main { overflow-x: clip; }
  <section class="band" id="download" aria-labelledby="download-title">
   <div class="wrap">
    <div class="dl-head reveal">
-    <h2 id="download-title">Cleo at the counter. <span class="mute">Windows and Android.</span></h2>
+    <h2 id="download-title">Cleo Edge at the counter. <span class="mute">Windows and Android.</span></h2>
     <p>The Terminal as an app, for the counter PC or the Android tablet beside it. Sign in with your Cleo account, and your plan and business come with you.</p>
    </div>
    <div class="download-grid reveal">
@@ -942,7 +944,7 @@ main { overflow-x: clip; }
      <span class="soon-tag" aria-hidden="true">Soon</span>
     </div>
    </div>
-   <p class="dl-version" data-dl-version>Always the latest version. Installed apps keep themselves up to date. <a class="text-link" href="https://github.com/aeso-pro/Cleo-v1.4/releases" rel="noopener">All releases</a></p>
+   <p class="dl-version" data-dl-version>Cleo Edge 1.4.2-beta.1 (Beta). Installed apps keep themselves up to date. <a class="text-link" href="https://github.com/aeso-pro/Cleo-v1.4/releases" rel="noopener">All releases</a></p>
   </div>
  </section>
 
@@ -973,13 +975,13 @@ main { overflow-x: clip; }
 <footer class="footer">
  <div class="wrap">
   <nav class="foot-cols" aria-label="Site">
-   <a href="#main" class="foot-logo" aria-label="Cleo POS, back to top"><img src="assets/brand/cleo-emblem.svg" alt="" width="18" height="24"></a>
+   <a href="#main" class="foot-logo" aria-label="Cleo Edge, back to top"><img src="assets/brand/cleo-emblem.svg" alt="" width="18" height="24"></a>
    <div><h2>Product</h2><ul><li><a href="#terminal">Terminal</a></li><li><a href="#owner">Owner Dashboard</a></li><li><a href="#backoffice">Back Office</a></li><li><a href="#local">Offline selling</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
    <div><h2>Get Cleo</h2><ul><li><a href="signup">Get started</a></li><li><a href="app?demo#/">Try the demo</a></li><li><a href="login">Sign in</a></li><li><a href="app#/plans/enterprise">Enterprise</a></li></ul></div>
    <div><h2>Download</h2><ul><li><a href="https://github.com/aeso-pro/Cleo-v1.4/releases/latest/download/Cleo-Setup.exe">Windows</a></li><li><a href="https://github.com/aeso-pro/Cleo-v1.4/releases/latest/download/Cleo.apk">Android</a></li><li><a href="https://github.com/aeso-pro/Cleo-v1.4/releases">All releases</a></li></ul></div>
    <div><h2>Help</h2><ul><li><a href="#questions">Questions</a></li><li><button type="button" data-open-comparison>Compare plans</button></li></ul></div>
   </nav>
-  <div class="foot-legal"><a href="privacy">Privacy</a><a href="terms">Terms</a><span>© 2026 Aeso Technologies</span><span class="aeso" role="img" aria-label="Aeso"><span class="mark" aria-hidden="true"></span><span aria-hidden="true">Aeso</span></span></div>
+  <div class="foot-legal"><a href="privacy">Privacy</a><a href="terms">Terms</a><span>© 2026 Aeso Technologies · Cleo Edge Beta</span><span class="aeso" role="img" aria-label="Aeso"><span class="mark" aria-hidden="true"></span><span aria-hidden="true">Aeso</span></span></div>
  </div>
 </footer>
 </div>
@@ -1332,9 +1334,10 @@ main { overflow-x: clip; }
   .then((r) => (r.ok ? r.json() : null))
   .then((rel) => {
    const v = String(rel?.tag_name || '').replace(/^v/, '');
-   if (!/^\d+\.\d+\.\d+$/.test(v)) return;
+   if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(v)) return;
    const when = rel.published_at ? new Date(rel.published_at).toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
-   line.firstChild.textContent = `Version ${v}${when ? `, released ${when}` : ''}. Installed apps keep themselves up to date. `;
+   const tag = /-beta\b/i.test(v) ? ' (Beta)' : '';
+   line.firstChild.textContent = `Cleo Edge ${v}${tag}${when ? `, released ${when}` : ''}. Installed apps keep themselves up to date. `;
   })
   .catch(() => {});
 })();
