@@ -5,9 +5,10 @@
   Sibling product page: cleo-edge.html (clean URL: /edge and /)
   Operational app: index.html (clean URL: /app, /login, /signup, /plans)
 
-  Design synthesis: Mindcorpus organic 3D stippled point-cloud minimalism & pure obsidian
-  void paired with Cleo Edge's floating refractive Liquid Glass capsule, Cleo Sans, real
-  product showcase, and live interactive architecture demonstrations.
+  Design synthesis: Mindcorpus pure-void 3D stippled point-cloud minimalism fused with
+  Cleo's authentic monochrome + Cleo Crimson palette, floating refractive Liquid Glass
+  capsule navigation, interactive spatial network controls, real Cleo Edge showcase,
+  and an animated stippled signal field across the closing sanctuary.
 
   Availability honesty:
     - Cleo Edge (POS) is LIVE NOW in Beta (1.4.2-beta.1)
@@ -22,8 +23,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Cleo · Connected business systems · Aeso</title>
-<meta name="description" content="Cleo by Aeso Technologies Inc. Sell offline today with Cleo Edge (Beta 1.4.2-beta.1) while Reach, Flow, Core, Mesh, and Cleo Spark take shape on one sovereign ledger.">
+<title>Cleo · Every sale, every system, one Cleo · Aeso</title>
+<meta name="description" content="Cleo by Aeso Technologies Inc. Start at the counter with Cleo Edge (Beta 1.4.2-beta.1) while Reach, Flow, Core, Mesh, and Cleo Spark take shape on one sovereign ledger.">
 <link rel="canonical" href="https://cleopos.online/cleo">
 <link rel="preload" href="assets/fonts/HelveticaNeueLight.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/fonts/HelveticaNeueRoman.otf" as="font" type="font/otf" crossorigin>
@@ -37,12 +38,11 @@
 <link rel="stylesheet" href="styles/tokens.css">
 <script src="assets/clean-links.js" defer></script>
 <style>
-/* Cleo Platform Landing · Mindcorpus Stipple Minimalism x Apple Liquid Glass */
+/* Cleo Platform Landing · Original Cleo Crimson & Obsidian Palette · Stippled Point-Cloud x Liquid Glass */
 :root[data-page="platform"] {
   color-scheme: dark;
   --void: #000000;
-  --void-soft: #060608;
-  --surface: #0d0d10;
+  --surface: #0c0c0f;
   --surface-raised: #141418;
   --ink: #f5f5f7;
   --ink-2: #9a9aa2;
@@ -53,23 +53,30 @@
   --fill-hover: rgb(255 255 255 / .10);
   --wrap: min(1240px, calc(100% - 2 * var(--gutter)));
   --mono: var(--font-mono);
+  /* Cleo brand palette: Cleo Crimson + Orange + Solar Yellow + Royal Violet on pure obsidian */
   --accent: #d40000;
   --accent-hover: #ea1515;
+  --accent-bright: #ff3b30;
   --accent-text: #ff5b52;
-  --accent-fill: rgb(255 77 69 / .14);
+  --accent-orange: #ff7e24;
+  --accent-yellow: #ffce44;
+  --accent-violet: #a263ff;
+  --accent-fill: rgb(212 0 0 / .16);
+  --accent-wine: rgb(122 6 16 / .26);
+  --accent-violet-glow: rgb(138 66 255 / .14);
+  --accent-glow: rgb(212 0 0 / .11);
   --live: #34d399;
   --live-fill: rgb(52 211 153 / .13);
   --warn: #f59e0b;
-  --spectrum: linear-gradient(96deg, #ff3b30 0%, #ff9500 24%, #4ade80 50%, #38bdf8 74%, #c084fc 100%);
-  --t-hero: 700 clamp(3rem, 6.2vw, 5.4rem) / 0.96 var(--font);
+  --t-hero: 700 clamp(2.9rem, 5.8vw, 5.15rem) / 0.97 var(--font);
   --t-statement: 500 clamp(1.75rem, 3.2vw, 2.75rem) / 1.16 var(--font);
   --t-h2: 500 clamp(1.9rem, 3.4vw, 2.9rem) / 1.06 var(--font);
   --t-h3: 500 1.0625rem / 1.35 var(--font);
   --t-lede: 400 clamp(1rem, 1.2vw, 1.125rem) / 1.58 var(--font);
   --t-body: 400 0.9375rem / 1.62 var(--font);
   --t-mono: 500 0.6875rem / 1.4 var(--mono);
-  --glass-bg: rgb(24 24 28 / .58);
-  --glass-bg-thick: rgb(20 20 24 / .74);
+  --glass-bg: rgb(24 24 28 / .60);
+  --glass-bg-thick: rgb(18 18 22 / .76);
   --glass-rim: rgb(255 255 255 / .19);
   --glass-catch: rgb(255 255 255 / .09);
   --glass-inner-shadow: rgb(0 0 0 / .45);
@@ -107,6 +114,7 @@ p { text-wrap: pretty; }
 
 .wrap { width: var(--wrap); margin-inline: auto; }
 .mute { color: var(--ink-2); }
+.acc { color: var(--accent-bright); }
 .num { font-variant-numeric: tabular-nums; }
 .mono { font: var(--t-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
 .sr-only {
@@ -239,11 +247,11 @@ p { text-wrap: pretty; }
 .mobile-nav a { padding: 14px 16px; border-radius: var(--radius-md); font: 500 1.0625rem / 1.2 var(--font); }
 @media (max-width: 899px) { .nav-links, .signin { display: none; } .menu-btn { display: inline-grid; } }
 
-/* ---------- ACT I: Pure-Void Mindcorpus Stippled Point-Cloud Hero ---------- */
+/* ---------- ACT I: Pure-Void Cleo Crimson & Silver Point-Cloud Hero + First-Idea Network Controls ---------- */
 .hero {
   position: relative;
-  min-height: clamp(640px, 100dvh, 920px);
-  background: var(--void);
+  min-height: clamp(680px, 100dvh, 940px);
+  background: radial-gradient(48% 44% at 44% 48%, rgb(212 0 0 / .08), transparent 72%), var(--void);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -262,63 +270,116 @@ p { text-wrap: pretty; }
 .hero-vignette {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background:
-    radial-gradient(38% 38% at 10% 90%, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .20) 58%, transparent 100%),
+    radial-gradient(40% 42% at 10% 88%, rgb(0 0 0 / .68) 0%, rgb(0 0 0 / .24) 58%, transparent 100%),
     linear-gradient(to top, var(--void) 0%, transparent 10%);
 }
 
 .hero-inner {
   position: relative; z-index: 3; pointer-events: none;
   padding-top: 112px;
-  padding-bottom: clamp(40px, 6.5vh, 76px);
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 32px;
+  padding-bottom: clamp(36px, 5.5vh, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 56px);
 }
 .hero-copy {
   pointer-events: auto;
-  display: grid; gap: 22px; max-width: 520px;
+  display: grid; gap: 20px; max-width: 540px;
 }
 .hero-title {
   font: var(--t-hero);
-  letter-spacing: -0.048em;
+  letter-spacing: -0.046em;
   display: grid; gap: 0.02em;
-  background: var(--spectrum);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--ink);
 }
 .hero-title .hl { display: block; }
+.hero-title .hl-sub { color: var(--ink-2); font-weight: 500; }
+.hero-title .hl-cleo { color: var(--accent-bright); }
 .hero-lede {
-  font: var(--t-lede); color: var(--ink-2); max-width: 39ch;
+  font: var(--t-lede); color: var(--ink-2); max-width: 40ch;
 }
 .hero-actions {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 2px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
 }
 
-/* Mindcorpus-inspired minimal bottom-right mode dot & whisper hint */
-.hero-corner {
+/* Quiet first-idea availability ledger strip under CTAs */
+.hero-ledger {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+  padding-top: 16px; border-top: 1px solid var(--hairline);
+}
+.hero-ledger dt { font: var(--t-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+.hero-ledger dd { font: 500 0.84rem / 1.35 var(--font); color: var(--ink); }
+.hero-ledger dd.sub { color: var(--ink-2); font-weight: 400; }
+
+/* First-idea interactive Spatial Network Controls + Readout fused into bottom-right */
+.hero-dock {
   pointer-events: auto;
-  display: flex; align-items: center; gap: 10px;
+  justify-self: end;
+  display: grid; gap: 10px;
+  width: min(440px, 100%);
 }
-.hero-whisper {
-  font: var(--t-mono); letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--ink-3);
+.hero-dock-actions {
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
 }
-.trace-dot {
-  display: inline-flex; align-items: center; gap: 8px;
-  height: 36px; padding: 0 14px 0 11px; border-radius: var(--radius-pill);
+.hero-ctrl {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 36px; padding: 0 14px; border-radius: var(--radius-pill);
   font: 500 0.78rem / 1 var(--font); color: var(--ink-2);
-  transition: color var(--dur-micro) ease, transform var(--dur-medium) var(--ease-spring);
+  transition: color var(--dur-micro) ease, background-color var(--dur-micro) ease, transform var(--dur-medium) var(--ease-spring);
 }
-.trace-dot i.dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--ink-2);
+.hero-ctrl:active { transform: scale(var(--press-scale)); }
+.hero-ctrl i { font-size: 14px; }
+.hero-ctrl.pulse { color: var(--ink); }
+.hero-ctrl.pulse i { color: var(--accent-bright); }
+.hero-ctrl[aria-pressed="true"] { color: var(--ink); }
+.hero-ctrl .tdot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3);
   transition: background-color var(--dur-short) ease, box-shadow var(--dur-short) ease;
 }
-.trace-dot[aria-pressed="true"] { color: var(--ink); }
-.trace-dot[aria-pressed="true"] i.dot {
-  background: var(--accent-text);
-  box-shadow: 0 0 10px var(--accent-text);
+.hero-ctrl[aria-pressed="true"] .tdot {
+  background: var(--accent-bright);
+  box-shadow: 0 0 8px var(--accent-bright);
 }
-.trace-dot:active { transform: scale(var(--press-scale)); }
+@media (hover: hover) and (pointer: fine) {
+  .hero-ctrl:hover { color: var(--ink); background-color: rgb(38 38 44 / .72); }
+}
+
+.hero-hud {
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  display: grid; gap: 11px;
+}
+.node-row {
+  display: flex; flex-wrap: wrap; gap: 4px;
+}
+.node-pill {
+  flex: 1 1 auto;
+  height: 30px; padding: 0 10px; border-radius: var(--radius-pill);
+  font: 500 0.75rem / 1 var(--font); color: var(--ink-2);
+  transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease;
+}
+.node-pill[aria-pressed="true"] {
+  background: var(--accent); color: var(--on-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .node-pill:hover:not([aria-pressed="true"]) { color: var(--ink); background: var(--fill-hover); }
+}
+.hud-readout {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-top: 10px; border-top: 1px solid var(--hairline);
+}
+.hud-info { display: grid; gap: 3px; min-width: 0; }
+.hud-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hud-top b { font: 500 0.875rem / 1.2 var(--font); color: var(--ink); }
+.hud-info p { font-size: 0.78rem; line-height: 1.4; color: var(--ink-2); }
+.hud-ev {
+  flex: none;
+  padding: 5px 9px; border-radius: var(--radius-xs);
+  background: var(--fill-quiet); border: 1px solid var(--hairline);
+  font: 500 0.7rem / 1 var(--mono); color: var(--ink-2);
+  white-space: nowrap;
+}
 
 /* ---------- Section Scaffolding (Hairlines & Vast Quiet Space) ---------- */
 .band {
@@ -375,7 +436,6 @@ p { text-wrap: pretty; }
 .fig h3 { font: var(--t-h3); letter-spacing: -0.014em; color: var(--ink); }
 .fig p { color: var(--ink-2); font-size: 0.9rem; line-height: 1.58; max-width: 34ch; }
 
-/* Fig 03 quiet inline offline control */
 .offline-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding-top: 12px; border-top: 1px solid var(--hairline);
@@ -416,7 +476,6 @@ p { text-wrap: pretty; }
 }
 .ios-switch[aria-checked="false"]::after { transform: translateX(0); }
 
-/* Mindcorpus hairline expandable note */
 .arch-note {
   margin-top: 42px;
   border-top: 1px solid var(--hairline);
@@ -454,7 +513,7 @@ p { text-wrap: pretty; }
 }
 .sys-tab .s-dot {
   width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3);
-  transition: background-color var(--dur-short) ease, box-shadow var(--dur-short) ease;
+  transition: background-color var(--dur-short) ease;
 }
 .sys-tab[data-sys="edge"] .s-dot { background: var(--live); }
 .sys-tab[aria-selected="true"] {
@@ -463,6 +522,28 @@ p { text-wrap: pretty; }
 }
 @media (hover: hover) and (pointer: fine) {
   .sys-tab:hover:not([aria-selected="true"]) { color: var(--ink); background: var(--fill-quiet); }
+}
+
+.sys-dock-right {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.edge-mode-toggle {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 4px; border-radius: var(--radius-pill);
+}
+.edge-mode-toggle[hidden] { display: none; }
+.edge-mode-toggle button {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 13px; border-radius: var(--radius-pill);
+  font: 500 0.78rem / 1 var(--font); color: var(--ink-2);
+  transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease;
+}
+.edge-mode-toggle button i { font-size: 14px; }
+.edge-mode-toggle button[aria-pressed="true"] {
+  background: var(--accent); color: var(--on-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .edge-mode-toggle button:hover:not([aria-pressed="true"]) { color: var(--ink); background: var(--fill-quiet); }
 }
 
 .sys-stage {
@@ -478,13 +559,13 @@ p { text-wrap: pretty; }
 }
 #studio-canvas:active { cursor: grabbing; }
 
-/* Real Cleo Edge showcase with Cleo Edge's soft bottom fade + draggable Liquid Glass lenses */
 .edge-showcase {
   position: relative; z-index: 2;
   width: min(920px, 100%);
   padding-bottom: 58px;
-  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+  animation: edge-in 380ms var(--ease-out) both;
 }
+@keyframes edge-in { from { opacity: 0; transform: scale(0.97) translateY(10px); } }
 .edge-showcase[hidden] { display: none; }
 .edge-frame {
   position: relative;
@@ -497,7 +578,6 @@ p { text-wrap: pretty; }
 }
 .edge-frame img { width: 100%; height: auto; border-radius: clamp(10px, 1.3vw, 17px); }
 
-/* Draggable Refractive Liquid Glass Lenses (signature Cleo Edge touch) */
 .lens {
   position: absolute; left: 0; top: 0; z-index: 4;
   touch-action: none; cursor: grab; will-change: transform;
@@ -529,7 +609,6 @@ p { text-wrap: pretty; }
 .edge-sub-dock button[aria-pressed="true"] { background: rgb(255 255 255 / .15); color: var(--ink); }
 @media (hover: hover) and (pointer: fine) { .edge-sub-dock button:hover { color: var(--ink); } }
 
-/* Hairline specification strip under the open stage */
 .sys-spec {
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) auto;
   gap: 24px clamp(24px, 4vw, 56px); align-items: start;
@@ -545,12 +624,10 @@ p { text-wrap: pretty; }
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 0.84rem; color: var(--ink);
 }
-.sys-points li::before {
-  content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3);
-}
+.sys-points li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-bright); }
 .sys-spec-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-self: end; }
 
-/* ---------- ACT IV: Sovereign Ledger vs Reactive Network (Dark Dualism Curtain) ---------- */
+/* ---------- ACT IV: Sovereign Ledger vs Reactive Network ---------- */
 .curtain-head-acts {
   display: inline-flex; align-items: center; gap: 3px;
   padding: 4px; border-radius: var(--radius-pill);
@@ -577,10 +654,10 @@ p { text-wrap: pretty; }
   clip-path: inset(0 calc(100% - var(--split)) 0 0);
 }
 .curtain-network {
-  background: radial-gradient(circle at 75% 42%, rgb(212 0 0 / .10), transparent 54%), var(--void);
+  background-color: var(--void);
   background-image:
     radial-gradient(rgb(255 255 255 / .12) 1px, transparent 1px),
-    radial-gradient(circle at 75% 42%, rgb(212 0 0 / .10), transparent 54%);
+    radial-gradient(circle at 75% 42%, rgb(212 0 0 / .12), transparent 54%);
   background-size: 20px 20px, 100% 100%;
   clip-path: inset(0 0 0 var(--split));
 }
@@ -599,7 +676,7 @@ p { text-wrap: pretty; }
   font: 500 0.75rem / 1.65 var(--mono); color: var(--ink);
   overflow-x: auto; font-variant-numeric: tabular-nums;
 }
-.curtain-network .curtain-code { border-color: rgb(255 91 82 / .24); }
+.curtain-network .curtain-code { border-color: rgb(255 59 48 / .26); }
 .curtain-line {
   position: absolute; top: 0; bottom: 0; left: var(--split); width: 1px;
   background: var(--hairline-strong); pointer-events: none; z-index: 4;
@@ -629,7 +706,7 @@ p { text-wrap: pretty; }
 .spark-q b { font: 500 0.96rem / 1.38 var(--font); color: var(--ink-2); transition: color var(--dur-micro) ease; }
 .spark-q span { font-size: 0.8125rem; color: var(--ink-3); }
 .spark-q[aria-pressed="true"] {
-  border-left-color: var(--accent-text);
+  border-left-color: var(--accent-bright);
   background: var(--fill-quiet);
 }
 .spark-q[aria-pressed="true"] b { color: var(--ink); }
@@ -644,7 +721,7 @@ p { text-wrap: pretty; }
 }
 .spark-out-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .spark-id { display: inline-flex; align-items: center; gap: 8px; font: 500 0.9375rem / 1 var(--font); }
-.spark-id i { color: var(--accent-text); font-size: 16px; }
+.spark-id i { color: var(--accent-bright); font-size: 16px; }
 .spark-answer { font-size: 0.96rem; line-height: 1.64; color: var(--ink); }
 .spark-facts { display: grid; border-top: 1px solid var(--hairline); }
 .spark-facts li {
@@ -655,17 +732,28 @@ p { text-wrap: pretty; }
 .spark-facts li span { font: 500 0.8125rem / 1.35 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
 .spark-guard { font-size: 0.8rem; color: var(--ink-3); line-height: 1.5; }
 
-/* ---------- ACT VI: Stippled Cleo Emblem Closing + 5-Column Footer ---------- */
+/* ---------- ACT VI: Animated Stippled Signal Sanctuary (Closing + Footer) ---------- */
 .closing {
   position: relative;
-  background: var(--void);
-  padding-top: clamp(96px, 13vh, 160px);
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(50% 42% at 92% 96%, var(--accent-wine), transparent 72%),
+    radial-gradient(46% 38% at 10% 84%, var(--accent-violet-glow), transparent 72%),
+    radial-gradient(56% 36% at 50% 24%, var(--accent-glow), transparent 72%),
+    var(--void);
+  padding-top: clamp(104px, 13vh, 168px);
 }
 .closing::before {
-  content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0;
+  content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; z-index: 2;
   width: min(1240px, 94vw); height: 1px; pointer-events: none;
   background: linear-gradient(90deg, transparent, var(--hairline) 16%, var(--hairline) 84%, transparent);
 }
+.closing-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; display: block;
+}
+.closing-inner, .footer { position: relative; z-index: 1; }
 .closing-inner {
   display: grid; justify-items: center; text-align: center; gap: 22px;
   padding-bottom: clamp(88px, 11vh, 136px);
@@ -680,27 +768,23 @@ p { text-wrap: pretty; }
   font: 500 clamp(2.25rem, 4.8vw, 4.1rem) / 1.04 var(--font);
   letter-spacing: -0.042em;
   max-width: 15ch;
+  text-shadow: 0 0 24px var(--void);
 }
-.closing h2 .spec-word {
-  background: var(--spectrum);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.closing p { font: var(--t-lede); color: var(--ink-2); max-width: 44ch; }
+.closing h2 .crimson-word { color: var(--accent-bright); }
+.closing p { font: var(--t-lede); color: var(--ink-2); max-width: 44ch; text-shadow: 0 0 18px var(--void); }
 .closing-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-top: 8px; }
 
-.footer { border-top: 1px solid var(--hairline); padding-block: 56px 40px; }
+.footer { border-top: 1px solid rgb(255 255 255 / .10); padding-block: 56px 40px; }
 .foot-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 28px; align-items: start; }
 .foot-logo { display: inline-flex; width: max-content; }
 .foot-logo img { width: 18px; height: 24px; }
-.foot-cols h2 { font: 500 0.875rem / 1.4 var(--font); color: var(--ink); margin-bottom: 18px; }
+.foot-cols h2 { font: 500 0.875rem / 1.4 var(--font); color: var(--ink); margin-bottom: 18px; text-shadow: 0 0 14px var(--void); }
 .foot-cols ul { display: grid; gap: 12px; }
-.foot-cols ul a { font-size: 0.84rem; color: var(--ink-2); transition: color var(--dur-micro) ease; }
+.foot-cols ul a { font-size: 0.84rem; color: var(--ink-2); text-shadow: 0 0 14px var(--void); transition: color var(--dur-micro) ease; }
 @media (hover: hover) and (pointer: fine) { .foot-cols ul a:hover { color: var(--ink); } }
 .foot-legal {
   display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
-  margin-top: 68px; padding-top: 24px; border-top: 1px solid var(--hairline);
+  margin-top: 68px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / .10);
   font-size: 0.8125rem; color: var(--ink-3);
 }
 .foot-legal a { transition: color var(--dur-micro) ease; }
@@ -731,6 +815,9 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1020px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .hero-dock { justify-self: start; width: 100%; }
+  .hero-dock-actions { justify-content: flex-start; }
   .band-head, .spark-grid { grid-template-columns: minmax(0, 1fr); }
   .figs { grid-template-columns: minmax(0, 1fr); }
   .fig { padding-inline: 0; }
@@ -740,8 +827,8 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
   .sys-spec-acts { justify-self: start; }
 }
 @media (max-width: 780px) {
-  .hero-inner { flex-direction: column; align-items: flex-start; }
-  .hero-whisper { display: none; }
+  .hero-ledger { grid-template-columns: 1fr; }
+  .hud-readout { flex-direction: column; align-items: flex-start; }
   .curtain { min-height: 0; }
   .curtain-layer { position: static; clip-path: none !important; }
   .curtain-cols { grid-template-columns: 1fr; gap: 24px; }
@@ -753,7 +840,7 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
 }
 @media (prefers-reduced-motion: reduce) {
   .statement.scrub .w { opacity: 1; }
-  .btn, .sys-tab, .spark-q, .ios-switch::after { transition: none; }
+  .btn, .sys-tab, .spark-q, .node-pill, .ios-switch::after { transition: none; }
 }
 </style>
 </head>
@@ -795,10 +882,10 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
 </header>
 
 <main id="main">
-  <!-- ACT I: Pure-Void Mindcorpus Stippled Point-Cloud Hero (No Top Bar, No Bounding Box) -->
+  <!-- ACT I: Pure-Void Cleo Crimson & Silver 3D Stippled Point-Cloud Hero + Interactive First-Idea Network Controls -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-canvas-layer" id="hero-stage">
-      <canvas id="hero-cloud" role="img" aria-label="Interactive 3D stippled point-cloud network representing Cleo Edge live and five connected systems taking shape"></canvas>
+      <canvas id="hero-cloud" role="img" aria-label="Interactive 3D stippled point-cloud network in Cleo Crimson and titanium silver representing Cleo Edge live and five connected systems"></canvas>
       <canvas id="hero-overlay" aria-hidden="true"></canvas>
     </div>
     <div class="hero-vignette" aria-hidden="true"></div>
@@ -806,23 +893,64 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1 class="hero-title" id="hero-title">
-          <span class="hl">One</span>
-          <span class="hl">Connected</span>
-          <span class="hl">Business.</span>
+          <span class="hl">Every sale.</span>
+          <span class="hl hl-sub">Every system.</span>
+          <span class="hl">One <span class="hl-cleo">Cleo.</span></span>
         </h1>
-        <p class="hero-lede">Sell offline today with Cleo Edge. Reach, Flow, Core, Mesh, and Spark are taking shape on the same ledger.</p>
+        <p class="hero-lede">Cleo starts where business happens, at the counter with Cleo Edge, and grows into one sovereign ledger for Reach, Flow, Core, Mesh, and Spark.</p>
         <div class="hero-actions">
-          <a class="btn red" href="signup">Get started</a>
+          <a class="btn red" href="signup">Start with Cleo Edge</a>
           <a class="btn lg glass-btn" href="edge" data-refract="0.45">Explore Cleo Edge</a>
         </div>
+        <dl class="hero-ledger">
+          <div>
+            <dt>Available today</dt>
+            <dd>Cleo Edge (Beta 1.4.2-beta.1)</dd>
+          </div>
+          <div>
+            <dt>In development</dt>
+            <dd class="sub">Reach, Flow, Core, Mesh, and Spark</dd>
+          </div>
+        </dl>
       </div>
 
-      <div class="hero-corner">
-        <span class="hero-whisper">Drag to orbit</span>
-        <button class="trace-dot lg" id="trace-toggle" type="button" aria-pressed="false" data-refract="0.4">
-          <i class="dot" aria-hidden="true"></i>
-          <span>Network traces</span>
-        </button>
+      <!-- Incorporated First-Idea Interactive Spatial Network Controls + Readout -->
+      <div class="hero-dock">
+        <div class="hero-dock-actions">
+          <button class="hero-ctrl pulse lg" id="pulse-sale-btn" type="button" data-refract="0.4">
+            <i class="ph-fill ph-lightning" aria-hidden="true"></i>
+            <span>Pulse sale</span>
+          </button>
+          <button class="hero-ctrl lg" id="trace-toggle" type="button" aria-pressed="false" data-refract="0.4">
+            <i class="tdot" aria-hidden="true"></i>
+            <span>Traces</span>
+          </button>
+          <button class="hero-ctrl lg" id="hero-pause-btn" type="button" aria-pressed="false" aria-label="Pause 3D motion" data-refract="0.4">
+            <i class="ph ph-pause" aria-hidden="true"></i>
+            <span>Pause</span>
+          </button>
+        </div>
+
+        <div class="hero-hud lg-thick" data-refract="0.35">
+          <div class="node-row" role="group" aria-label="Focus a Cleo system in the 3D network">
+            <button class="node-pill" type="button" data-node="edge" aria-pressed="true">Edge</button>
+            <button class="node-pill" type="button" data-node="reach" aria-pressed="false">Reach</button>
+            <button class="node-pill" type="button" data-node="flow" aria-pressed="false">Flow</button>
+            <button class="node-pill" type="button" data-node="core" aria-pressed="false">Core</button>
+            <button class="node-pill" type="button" data-node="mesh" aria-pressed="false">Mesh</button>
+            <button class="node-pill" type="button" data-node="spark" aria-pressed="false">Spark</button>
+          </div>
+          <div class="hud-readout" aria-live="polite">
+            <div class="hud-info">
+              <div class="hud-top">
+                <b id="hud-title">Cleo Edge (POS)</b>
+                <span class="tag live" id="hud-badge">Beta 1.4.2-beta.1</span>
+              </div>
+              <p id="hud-desc">Offline counter terminal, BIR invoicing, Owner Dashboard, and Back Office.</p>
+            </div>
+            <code class="hud-ev" id="hud-event">edge.sale.committed</code>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -914,14 +1042,19 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
           <button class="sys-tab" type="button" role="tab" data-sys="mesh" aria-selected="false"><i class="s-dot" aria-hidden="true"></i>Mesh</button>
           <button class="sys-tab" type="button" role="tab" data-sys="spark" aria-selected="false"><i class="s-dot" aria-hidden="true"></i>Spark</button>
         </div>
-        <span class="mono" id="studio-hint">Live product · Drag glass lenses</span>
+        <div class="sys-dock-right">
+          <div class="edge-mode-toggle lg" id="edge-mode-toggle" role="group" aria-label="Cleo Edge view mode" data-refract="0.4">
+            <button type="button" data-edge-mode="hologram" aria-pressed="true"><i class="ph ph-cube-transparent" aria-hidden="true"></i>Holographic</button>
+            <button type="button" data-edge-mode="ui" aria-pressed="false"><i class="ph ph-monitor" aria-hidden="true"></i>Live UI</button>
+          </div>
+          <span class="mono" id="studio-hint">3D Hologram · Drag to orbit</span>
+        </div>
       </div>
 
       <div class="sys-stage" id="sys-stage">
         <canvas id="studio-canvas" aria-hidden="true"></canvas>
 
-        <!-- Real Cleo Edge Product Showcase (Visible when Cleo Edge is active) -->
-        <div class="edge-showcase" id="edge-showcase" data-lens-stage>
+        <div class="edge-showcase" id="edge-showcase" data-lens-stage hidden>
           <div class="edge-frame">
             <img id="edge-shot" src="assets/landing/terminal-dark.jpg" alt="Cleo Edge Terminal live product interface" width="1312" height="820" loading="lazy">
           </div>
@@ -1066,14 +1199,16 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     </div>
   </section>
 
-  <!-- ACT VI: Interactive Stippled Cleo Emblem Closing + 5-Column Footer -->
-  <section class="closing" aria-labelledby="closing-title">
+  <!-- ACT VI: Animated Stippled Signal Sanctuary + Cleo Emblem Closing + 5-Column Footer -->
+  <section class="closing" id="closing-zone" aria-labelledby="closing-title">
+    <canvas class="closing-bg" id="closing-bg" aria-hidden="true"></canvas>
+
     <div class="wrap closing-inner">
       <div class="emblem-wrap" id="emblem-wrap" title="Hover or click">
-        <canvas id="emblem-cloud" role="img" aria-label="Interactive stippled point-cloud rendering of the Cleo emblem"></canvas>
+        <canvas id="emblem-cloud" role="img" aria-label="Interactive stippled point-cloud rendering of the Cleo emblem in Cleo Crimson"></canvas>
       </div>
-      <h2 id="closing-title">The network that <span class="spec-word">starts</span> at your counter.</h2>
-      <p>Run Cleo Edge Beta today on Windows, Android, or the web. Your ledger is already shaped for the systems taking form around it.</p>
+      <h2 id="closing-title">Cleo begins at your <span class="crimson-word">counter.</span></h2>
+      <p>Run Cleo Edge Beta today on Windows, Android, or the web. Your ledger is already shaped for every system taking form around it.</p>
       <div class="closing-acts">
         <a class="btn red" href="signup">Start with Cleo Edge</a>
         <a class="btn lg glass-btn" href="edge" data-refract="0.45">Visit Cleo Edge</a>
@@ -1160,7 +1295,6 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const TAU = Math.PI * 2;
 
-  /* Deterministic fast PRNG so every sculpture looks balanced on first paint */
   function mulberry32(seed) {
     let a = seed >>> 0;
     return () => {
@@ -1171,21 +1305,20 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     };
   }
 
-  /* Cleo spectral palette (vibrant luminous stops calibrated for pure #000000 void) */
-  const SPECTRUM_STOPS = [
-    [255, 76, 66],   // 0.00 Edge Crimson
-    [255, 148, 54],  // 0.18 Warm Coral
-    [252, 224, 92],  // 0.36 Reach Solar Amber
-    [84, 236, 146],  // 0.54 Flow Luminous Mint
-    [76, 212, 255],  // 0.72 Core Electric Cyan
-    [142, 132, 255], // 0.86 Mesh Indigo
-    [216, 134, 255]  // 1.00 Spark Violet
+  /* Curated Cleo Palette: Cleo Crimson -> Warm Orange -> Solar Yellow -> Royal Violet */
+  const CLEO_RAMP = [
+    [218, 18, 22],   // 0.00 Deep Cleo Crimson
+    [255, 59, 48],   // 0.20 Cleo Red (Edge)
+    [255, 126, 36],  // 0.42 Warm Orange (Reach)
+    [255, 206, 68],  // 0.64 Solar Yellow (Flow / Core)
+    [162, 99, 255],  // 0.84 Royal Violet (Mesh)
+    [218, 166, 255]  // 1.00 Luminous Violet Highlight (Spark)
   ];
-  function sampleSpectrum(t) {
-    const u = clamp(t, 0, 1) * (SPECTRUM_STOPS.length - 1);
-    const i = Math.min(SPECTRUM_STOPS.length - 2, Math.floor(u));
+  function sampleCleo(t) {
+    const u = clamp(t, 0, 1) * (CLEO_RAMP.length - 1);
+    const i = Math.min(CLEO_RAMP.length - 2, Math.floor(u));
     const f = u - i;
-    const a = SPECTRUM_STOPS[i], b = SPECTRUM_STOPS[i + 1];
+    const a = CLEO_RAMP[i], b = CLEO_RAMP[i + 1];
     return [
       Math.round(a[0] + (b[0] - a[0]) * f),
       Math.round(a[1] + (b[1] - a[1]) * f),
@@ -1297,30 +1430,31 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mobileMenu.hidden) closeMenu(); });
   }
 
-  /* ---------- 3. ACT I: Mindcorpus-Grade Organic 3D Stippled Point-Cloud Hero ---------- */
+  /* ---------- 3. ACT I: Cleo Crimson & Platinum 3D Stippled Point-Cloud Hero + First-Idea Controls ---------- */
   (() => {
     const stage = $('#hero-stage');
     const canvas = $('#hero-cloud');
     const overlay = $('#hero-overlay');
     const traceBtn = $('#trace-toggle');
+    const pulseBtn = $('#pulse-sale-btn');
+    const pauseBtn = $('#hero-pause-btn');
+    const nodeBtns = $$('.node-pill');
+    const hudTitle = $('#hud-title'), hudBadge = $('#hud-badge'), hudDesc = $('#hud-desc'), hudEvent = $('#hud-event');
     if (!stage || !canvas || !overlay) return;
     const ctx = canvas.getContext('2d');
     const octx = overlay.getContext('2d');
 
     const rand = mulberry32(42071);
 
-    /* Sculpt 6 organically fused folded volumetric shells forming one sweeping Mindcorpus-like
-       archipelago / neural point-cloud across the center-right void */
     const LOBES = [
-      { id: 'edge',  name: 'Cleo Edge',  note: 'INV 00001249 · ₱715.00 · Beta', cx: -0.88, cy:  0.14, cz:  0.18, rx: 0.50, ry: 0.34, rz: 0.38, count: 2950, hue: 0.04 },
-      { id: 'reach', name: 'Cleo Reach', note: 'CRM · Loyalty sync (In dev)',    cx: -0.48, cy: -0.54, cz: -0.06, rx: 0.42, ry: 0.36, rz: 0.34, count: 2200, hue: 0.22 },
-      { id: 'flow',  name: 'Cleo Flow',  note: 'BAS · Reorder rule (In dev)',    cx: -0.02, cy: -0.04, cz:  0.22, rx: 0.54, ry: 0.48, rz: 0.40, count: 3400, hue: 0.47 },
-      { id: 'core',  name: 'Cleo Core',  note: 'ERP · Stock BOM (In dev)',       cx:  0.42, cy:  0.26, cz: -0.14, rx: 0.48, ry: 0.45, rz: 0.38, count: 2850, hue: 0.68 },
-      { id: 'mesh',  name: 'Cleo Mesh',  note: 'SI · Ledger webhook (In dev)',   cx:  0.78, cy: -0.22, cz:  0.10, rx: 0.42, ry: 0.42, rz: 0.35, count: 2200, hue: 0.84 },
-      { id: 'spark', name: 'Cleo Spark', note: 'AI · Cited forecast (In dev)',   cx:  1.04, cy:  0.22, cz:  0.14, rx: 0.38, ry: 0.42, rz: 0.32, count: 1900, hue: 0.96 }
+      { id: 'edge',  title: 'Cleo Edge (POS)',            badge: 'Beta 1.4.2-beta.1', badgeClass: 'live',  event: 'edge.sale.committed',   desc: 'Offline counter terminal, BIR invoicing, Owner Dashboard, and Back Office.', cx: -0.88, cy:  0.14, cz:  0.18, rx: 0.50, ry: 0.34, rz: 0.38, count: 3100, targetRotY: -0.26, targetRotX: 0.14 },
+      { id: 'reach', title: 'Cleo Reach (CRM)',           badge: 'In development',    badgeClass: 'dev',   event: 'reach.member.credited', desc: 'Customer profiles, branch loyalty, and receipt-linked follow-ups.',           cx: -0.48, cy: -0.54, cz: -0.06, rx: 0.42, ry: 0.36, rz: 0.34, count: 2150, targetRotY: -0.08, targetRotX: 0.28 },
+      { id: 'flow',  title: 'Cleo Flow (Automation)',     badge: 'In development',    badgeClass: 'dev',   event: 'flow.rule.triggered',   desc: 'Event-driven reorder triggers, shift close routines, and approval gates.',    cx: -0.02, cy: -0.04, cz:  0.22, rx: 0.54, ry: 0.48, rz: 0.40, count: 3300, targetRotY:  0.04, targetRotX: 0.12 },
+      { id: 'core',  title: 'Cleo Core (ERP)',            badge: 'In development',    badgeClass: 'dev',   event: 'core.stock.deducted',   desc: 'Recipe BOM cost accounting, multi-branch purchasing, and supplier payables.', cx:  0.42, cy:  0.26, cz: -0.14, rx: 0.48, ry: 0.45, rz: 0.38, count: 2800, targetRotY:  0.22, targetRotX: 0.06 },
+      { id: 'mesh',  title: 'Cleo Mesh (Integration)',    badge: 'In development',    badgeClass: 'dev',   event: 'mesh.webhook.signed',   desc: 'Signed webhooks, accounting sync, and e-commerce inventory bridges.',         cx:  0.78, cy: -0.22, cz:  0.10, rx: 0.42, ry: 0.42, rz: 0.35, count: 2150, targetRotY:  0.34, targetRotX: 0.18 },
+      { id: 'spark', title: 'Cleo Spark (Built-in AI)',   badge: 'In development',    badgeClass: 'spark', event: 'spark.forecast.cited',  desc: 'Cited answers across branches with human approval before any write.',         cx:  1.04, cy:  0.22, cz:  0.14, rx: 0.38, ry: 0.42, rz: 0.32, count: 1900, targetRotY:  0.46, targetRotX: 0.10 }
     ];
 
-    /* Multi-octave 3D curl-like organic folding for dramatic bright ridges & dark pockets */
     function organicWarp(x, y, z) {
       const wx = Math.sin(y * 2.9 + z * 2.1) * 0.18 + Math.cos(z * 4.2 - x * 2.3) * 0.08;
       const wy = Math.cos(x * 2.6 - z * 2.4) * 0.19 + Math.sin(x * 4.5 + y * 2.7) * 0.08;
@@ -1328,13 +1462,15 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       return [x + wx, y + wy, z + wz];
     }
 
+    const edgeCenter = organicWarp(LOBES[0].cx, LOBES[0].cy, LOBES[0].cz);
+
     const pts = [];
-    for (const lobe of LOBES) {
+    for (let li = 0; li < LOBES.length; li++) {
+      const lobe = LOBES[li];
       for (let i = 0; i < lobe.count; i++) {
         const u = rand(), v = rand();
         const theta = u * TAU;
         const phi = Math.acos(2 * v - 1);
-        // Shell-biased distribution: crisp glowing ridges (72%) + deep core (16%) + wispy outer dust (12%)
         const mode = rand();
         let rPow;
         if (mode < 0.72) rPow = 0.70 + Math.pow(rand(), 0.7) * 0.32;
@@ -1346,21 +1482,25 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
         let pz = lobe.cz + Math.sin(phi) * Math.sin(theta) * lobe.rz * rPow;
         [px, py, pz] = organicWarp(px, py, pz);
 
-        // Spectral color smoothly sweeps left-to-right across the entire cloud like Mindcorpus
-        const specT = clamp((px + 1.38) / 2.66 + (py * 0.08) + (rand() - 0.5) * 0.05, 0, 1);
-        let [cr, cg, cb] = sampleSpectrum(specT);
-        // Luminous star highlight on ridge crests
-        const isCrest = mode < 0.32;
-        if (isCrest) {
-          cr = Math.round(lerp(cr, 255, 0.38));
-          cg = Math.round(lerp(cg, 255, 0.38));
-          cb = Math.round(lerp(cb, 255, 0.38));
-        }
+        const isCrest = mode < 0.30;
         const edgeAtten = mode >= 0.88 ? 0.62 : 1;
+
+        /* Cleo Palette across the 3D cloud: Crimson (Edge) -> Orange (Reach) -> Yellow (Flow/Core) -> Violet (Mesh/Spark) */
+        const specT = clamp((px + 1.38) / 2.66 + (py * 0.08) + (rand() - 0.5) * 0.06, 0, 1);
+        let [baseR, baseG, baseB] = sampleCleo(specT);
+        if (isCrest) {
+          baseR = Math.round(lerp(baseR, 255, 0.34));
+          baseG = Math.round(lerp(baseG, 246, 0.30));
+          baseB = Math.round(lerp(baseB, 240, 0.30));
+        }
+
+        const distFromEdge = Math.hypot(px - edgeCenter[0], py - edgeCenter[1], pz - edgeCenter[2]);
         pts.push({
+          lobeIdx: li,
           bx: px, by: py, bz: pz,
           ox: 0, oy: 0,
-          r: cr, g: cg, b: cb,
+          r: baseR, g: baseG, b: baseB,
+          distEdge: distFromEdge,
           size: isCrest ? (rand() < 0.55 ? 2.4 : 2.0) : (mode < 0.72 && rand() < 0.55 ? 1.9 : 1.35),
           alpha: (0.62 + rand() * 0.38) * edgeAtten,
           phase: rand() * TAU
@@ -1368,32 +1508,26 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       }
     }
 
-    /* Sparse internal anchor nodes for Mindcorpus gossamer hairline filaments inside dark cavities */
     const anchors = [];
     for (let i = 0; i < 165; i++) {
       const p = pts[Math.floor(rand() * pts.length)];
-      anchors.push({ x: p.bx, y: p.by, z: p.bz, r: p.r, g: p.g, b: p.b });
+      anchors.push({ x: p.bx, y: p.by, z: p.bz });
     }
     const edges = [];
     for (let i = 0; i < anchors.length; i++) {
       let linked = 0;
       for (let j = i + 1; j < anchors.length && linked < 3; j++) {
-        const dx = anchors[i].x - anchors[j].x;
-        const dy = anchors[i].y - anchors[j].y;
-        const dz = anchors[i].z - anchors[j].z;
-        const dist = Math.hypot(dx, dy, dz);
+        const dist = Math.hypot(anchors[i].x - anchors[j].x, anchors[i].y - anchors[j].y, anchors[i].z - anchors[j].z);
         if (dist > 0.16 && dist < 0.54) {
-          edges.push([i, j, dist]);
+          edges.push([i, j]);
           linked++;
         }
       }
     }
 
-    /* 6 focal trace nodes (one per Cleo system) */
-    const traceNodes = LOBES.map((l) => {
+    const traceNodes = LOBES.map((l, idx) => {
       const [x, y, z] = organicWarp(l.cx, l.cy, l.cz);
-      const [r, g, b] = sampleSpectrum(l.hue);
-      return { ...l, x, y, z, r, g, b, sx: 0, sy: 0, sz: 0 };
+      return { ...l, idx, x, y, z, sx: 0, sy: 0, sz: 0 };
     });
 
     let W = 0, H = 0, dpr = 1, imgData = null;
@@ -1412,22 +1546,59 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     resize();
     new ResizeObserver(resize).observe(stage);
 
-    let rotY = -0.18, rotX = 0.14, velY = 0.00055, velX = 0;
+    let rotY = -0.22, rotX = 0.14, velY = 0.00055, velX = 0;
+    let targetRotY = null, targetRotX = null;
     let dragging = false, lx = 0, ly = 0;
     let pointerX = -9999, pointerY = -9999;
     let showTraces = false;
+    let paused = false;
+    let activeLobe = 0;
+    let shockAt = -9999;
     let inView = true;
 
+    function focusNode(key) {
+      const idx = LOBES.findIndex((l) => l.id === key);
+      if (idx < 0) return;
+      activeLobe = idx;
+      const l = LOBES[idx];
+      nodeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.node === key)));
+      hudTitle.textContent = l.title;
+      hudBadge.textContent = l.badge;
+      hudBadge.className = `tag ${l.badgeClass}`;
+      hudDesc.textContent = l.desc;
+      hudEvent.textContent = l.event;
+      targetRotY = l.targetRotY;
+      targetRotX = l.targetRotX;
+      if (paused || reducedMotion.matches) draw(performance.now());
+    }
+    nodeBtns.forEach((b) => b.addEventListener('click', () => focusNode(b.dataset.node)));
+
+    if (pulseBtn) {
+      pulseBtn.addEventListener('click', () => {
+        shockAt = performance.now();
+        if (paused || reducedMotion.matches) draw(performance.now());
+      });
+    }
     if (traceBtn) {
       traceBtn.addEventListener('click', () => {
         showTraces = !showTraces;
         traceBtn.setAttribute('aria-pressed', String(showTraces));
-        if (reducedMotion.matches) draw(performance.now());
+        if (paused || reducedMotion.matches) draw(performance.now());
+      });
+    }
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', () => {
+        paused = !paused;
+        pauseBtn.setAttribute('aria-pressed', String(paused));
+        const ic = $('i', pauseBtn), sp = $('span', pauseBtn);
+        if (ic) ic.className = paused ? 'ph ph-play' : 'ph ph-pause';
+        if (sp) sp.textContent = paused ? 'Play' : 'Pause';
       });
     }
 
     stage.addEventListener('pointerdown', (e) => {
-      dragging = true; lx = e.clientX; ly = e.clientY;
+      dragging = true; targetRotY = null; targetRotX = null;
+      lx = e.clientX; ly = e.clientY;
       stage.setPointerCapture(e.pointerId);
     });
     stage.addEventListener('pointermove', (e) => {
@@ -1461,34 +1632,44 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     }
 
     function draw(now) {
+      if (!imgData) return;
       const t = now * 0.001;
-      if (!dragging && !reducedMotion.matches) {
-        rotY += velY;
-        rotX = clamp(rotX + velX, -0.75, 0.75);
-        velY = lerp(velY, 0.00055, 0.03);
-        velX *= 0.94;
+      const rm = reducedMotion.matches || paused;
+      if (!dragging && !rm) {
+        if (targetRotY !== null) {
+          rotY = lerp(rotY, targetRotY, 0.06);
+          rotX = lerp(rotX, targetRotX, 0.06);
+          if (Math.abs(rotY - targetRotY) < 0.004) { targetRotY = null; targetRotX = null; }
+        } else {
+          rotY += velY;
+          rotX = clamp(rotX + velX, -0.75, 0.75);
+          velY = lerp(velY, 0.00055, 0.03);
+          velX *= 0.94;
+        }
       }
 
-      // Scroll-coupled gentle parallax pan (Mindcorpus subtle hero drift)
       const scrollRatio = clamp(scrollY / Math.max(H, 600), 0, 1);
       const isNarrow = W < 820;
-      const cxPos = isNarrow ? W * 0.52 : W * (0.57 + scrollRatio * 0.08);
-      const cyPos = isNarrow ? H * 0.36 : H * (0.50 - scrollRatio * 0.06);
-      const scale = Math.min(W * (isNarrow ? 0.34 : 0.285), H * 0.39);
+      const cxPos = isNarrow ? W * 0.52 : W * (0.56 + scrollRatio * 0.06);
+      const cyPos = isNarrow ? H * 0.34 : H * (0.44 - scrollRatio * 0.05);
+      const scale = Math.min(W * (isNarrow ? 0.32 : 0.275), H * 0.37);
 
       const cy = Math.cos(rotY), sy = Math.sin(rotY);
       const cx = Math.cos(rotX), sx = Math.sin(rotX);
 
-      /* 1. Stamp 11,700 luminous stippled particles directly into additive pixel buffer */
+      // Shockwave radius expanding from Cleo Edge outward when "Pulse sale" is clicked
+      const shockElapsed = (now - shockAt) * 0.001;
+      const shockActive = shockElapsed >= 0 && shockElapsed < 2.2;
+      const shockRadius = shockElapsed * 1.35;
+
       const data = imgData.data;
       data.fill(0);
       const repulseR = 120;
       const repulseR2 = repulseR * repulseR;
-      const rm = reducedMotion.matches;
 
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];
-        const breathe = rm ? 0 : Math.sin(t * 0.95 + p.phase) * 0.018;
+        const breathe = rm ? 0 : Math.sin(t * 0.95 + p.phase) * 0.016;
         const bx = p.bx + breathe, by = p.by + breathe * 0.6, bz = p.bz;
         const x1 = bx * cy - bz * sy;
         const z1 = bx * sy + bz * cy;
@@ -1516,11 +1697,33 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
         const iy = (py + p.oy) | 0;
         if (ix < 1 || ix >= W - 2 || iy < 1 || iy >= H - 2) continue;
 
-        const depthFade = clamp((pz2(z2)), 0.48, 1.0);
-        const lum = clamp(p.alpha * depthFade * 1.18 * (rm ? 1 : (0.90 + 0.10 * Math.sin(t * 1.9 + p.phase))), 0.34, 1);
-        const rr = (p.r * lum) | 0;
-        const gg = (p.g * lum) | 0;
-        const bb = (p.b * lum) | 0;
+        const depthFade = clamp(pz2(z2), 0.46, 1.0);
+        let r = p.r, g = p.g, b = p.b;
+        let boost = 1.0;
+
+        // Highlight focused lobe in warm Cleo Crimson when user selects another system
+        if (p.lobeIdx === activeLobe && activeLobe !== 0) {
+          r = lerp(r, 255, 0.72);
+          g = lerp(g, 74, 0.68);
+          b = lerp(b, 64, 0.68);
+          boost = 1.2;
+        }
+
+        // Expanding Cleo Crimson sale shockwave
+        if (shockActive) {
+          const wave = Math.exp(-Math.pow((p.distEdge - shockRadius) / 0.24, 2)) * (1 - shockElapsed / 2.2);
+          if (wave > 0.04) {
+            r = lerp(r, 255, wave * 0.95);
+            g = lerp(g, 64, wave * 0.8);
+            b = lerp(b, 52, wave * 0.8);
+            boost += wave * 0.55;
+          }
+        }
+
+        const lum = clamp(p.alpha * depthFade * 1.15 * boost * (rm ? 1 : (0.90 + 0.10 * Math.sin(t * 1.9 + p.phase))), 0.30, 1);
+        const rr = (r * lum) | 0;
+        const gg = (g * lum) | 0;
+        const bb = (b * lum) | 0;
 
         const k = (iy * W + ix) * 4;
         data[k] = data[k] + rr > 255 ? 255 : data[k] + rr;
@@ -1530,7 +1733,7 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
 
         if (p.size >= 1.8) {
           const k1 = k + 4, k2 = k + W * 4, k3 = k2 + 4;
-          const hr = (rr * 0.84) | 0, hg = (gg * 0.84) | 0, hb = (bb * 0.84) | 0;
+          const hr = (rr * 0.82) | 0, hg = (gg * 0.82) | 0, hb = (bb * 0.82) | 0;
           data[k1] = data[k1] + rr > 255 ? 255 : data[k1] + rr;
           data[k1 + 1] = data[k1 + 1] + gg > 255 ? 255 : data[k1 + 1] + gg;
           data[k1 + 2] = data[k1 + 2] + bb > 255 ? 255 : data[k1 + 2] + bb;
@@ -1549,12 +1752,12 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       }
       ctx.putImageData(imgData, 0, 0);
 
-      /* 2. Gossamer internal network filaments drawn cleanly behind the stippled particles */
+      /* Gossamer internal filaments drawn cleanly behind the particles */
       const projAnchors = anchors.map((a) => project(a.x, a.y, a.z, cy, sy, cx, sx, cxPos, cyPos, scale));
       ctx.save();
       ctx.globalCompositeOperation = 'destination-over';
       ctx.lineWidth = 0.7;
-      ctx.strokeStyle = 'rgba(210,218,240,0.085)';
+      ctx.strokeStyle = 'rgba(218,218,228,0.085)';
       ctx.beginPath();
       for (const [i, j] of edges) {
         const a = projAnchors[i], b = projAnchors[j];
@@ -1566,56 +1769,56 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
 
       octx.clearRect(0, 0, W, H);
 
-      /* 3. Optional Mindcorpus-style crisp synaptic traces & node labels (toggled by dot) */
       for (const n of traceNodes) {
         const [nx, ny, nz] = project(n.x, n.y, n.z, cy, sy, cx, sx, cxPos, cyPos, scale);
         n.sx = nx; n.sy = ny; n.sz = nz;
       }
 
-      if (showTraces) {
-        // Connect Cleo Edge to all 5 sibling systems with animated glowing pulses
+      /* Always show subtle Cleo Crimson synaptic pulse during shockwave or when Traces is toggled on */
+      if (showTraces || shockActive) {
         const root = traceNodes[0];
         for (let i = 1; i < traceNodes.length; i++) {
           const dst = traceNodes[i];
-          octx.strokeStyle = `rgba(${dst.r},${dst.g},${dst.b},0.34)`;
+          const lineA = showTraces ? 0.30 : (1 - shockElapsed / 2.2) * 0.42;
+          octx.strokeStyle = `rgba(255,74,64,${lineA.toFixed(3)})`;
           octx.lineWidth = 1;
           octx.beginPath();
           octx.moveTo(root.sx, root.sy);
           octx.lineTo(dst.sx, dst.sy);
           octx.stroke();
 
-          if (!reducedMotion.matches) {
-            const u = (t * 0.32 + i * 0.19) % 1;
-            const qx = lerp(root.sx, dst.sx, u);
-            const qy = lerp(root.sy, dst.sy, u);
-            octx.fillStyle = `rgb(${dst.r},${dst.g},${dst.b})`;
+          if (!rm) {
+            const u = shockActive ? clamp(shockElapsed * 0.72, 0, 1) : ((t * 0.32 + i * 0.19) % 1);
+            octx.fillStyle = '#ff453a';
             octx.beginPath();
-            octx.arc(qx, qy, 2.6, 0, TAU);
+            octx.arc(lerp(root.sx, dst.sx, u), lerp(root.sy, dst.sy, u), 2.7, 0, TAU);
             octx.fill();
           }
         }
+      }
 
-        // Draw crisp tracking reticles and minimal mono labels
+      if (showTraces) {
         octx.font = '500 11px SFMono-Regular, Consolas, Menlo, monospace';
         for (const n of traceNodes) {
-          octx.strokeStyle = `rgba(${n.r},${n.g},${n.b},0.85)`;
+          const isHot = n.idx === 0 || n.idx === activeLobe;
+          octx.strokeStyle = isHot ? 'rgba(255,59,48,0.92)' : 'rgba(220,220,230,0.68)';
           octx.lineWidth = 1.25;
           octx.beginPath();
-          octx.arc(n.sx, n.sy, n.id === 'edge' ? 8 : 5.5, 0, TAU);
+          octx.arc(n.sx, n.sy, isHot ? 8 : 5.5, 0, TAU);
           octx.stroke();
 
-          octx.fillStyle = `rgb(${n.r},${n.g},${n.b})`;
+          octx.fillStyle = isHot ? '#ff3b30' : '#e5e5ea';
           octx.beginPath();
           octx.arc(n.sx, n.sy, 2.2, 0, TAU);
           octx.fill();
 
-          const label = `${n.name} · ${n.note}`;
+          const label = `${n.id.toUpperCase()} · ${n.event}`;
           const tw = octx.measureText(label).width;
           const lxPos = clamp(n.sx + 13, 16, W - tw - 24);
-          const lyPos = clamp(n.sy - 6, 86, H - 140);
-          octx.fillStyle = 'rgba(0,0,0,0.72)';
+          const lyPos = clamp(n.sy - 6, 86, H - 180);
+          octx.fillStyle = 'rgba(0,0,0,0.78)';
           octx.fillRect(lxPos - 6, lyPos - 11, tw + 12, 18);
-          octx.fillStyle = 'rgba(245,245,247,0.92)';
+          octx.fillStyle = isHot ? '#ffffff' : 'rgba(220,220,228,0.88)';
           octx.fillText(label, lxPos, lyPos + 2);
         }
       }
@@ -1664,18 +1867,18 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     update();
   })();
 
-  /* ---------- 5. ACT II: Three Borderless Interactive Stippled Figures ---------- */
-  /* Fig 01: 3D Stippled Ledger Strata (hover tilts & separates planes) */
+  /* ---------- 5. ACT II: Three Borderless Interactive Stippled Figures (Original Cleo Palette) ---------- */
+  /* Fig 01: 3D Stippled Ledger Strata */
   (() => {
     const c = $('#fig-strata');
     if (!c) return;
     const ctx = c.getContext('2d');
     const rand = mulberry32(9103);
     const layers = [
-      { z: -2, label: 'RLS',     col: [120, 125, 145] },
-      { z: -1, label: 'AUDIT',   col: [148, 154, 174] },
-      { z:  0, label: 'STOCK',   col: [56, 189, 248]  },
-      { z:  1, label: 'JOURNAL', col: [255, 149, 0]   },
+      { z: -2, label: 'RLS',     col: [126, 98, 188]  },
+      { z: -1, label: 'AUDIT',   col: [168, 108, 255] },
+      { z:  0, label: 'STOCK',   col: [255, 206, 68]  },
+      { z:  1, label: 'JOURNAL', col: [255, 126, 36]  },
       { z:  2, label: 'EDGE',    col: [255, 59, 48]   }
     ];
     const dots = [];
@@ -1735,11 +1938,10 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
         ctx.fillRect(px, py, d.edge ? 1.9 : 1.35, d.edge ? 1.9 : 1.35);
       }
 
-      // Quiet right-side layer tags with clean vertical breathing room
       ctx.font = '500 10px SFMono-Regular, Consolas, Menlo, monospace';
       for (const L of layers) {
         const py = cy0 - L.z * (hover ? 26 : 20);
-        ctx.fillStyle = `rgba(${L.col[0]},${L.col[1]},${L.col[2]},0.84)`;
+        ctx.fillStyle = `rgba(${L.col[0]},${L.col[1]},${L.col[2]},0.88)`;
         ctx.fillText(L.label, W - 56, clamp(py + 3, 18, H - 10));
       }
     }
@@ -1747,7 +1949,7 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     draw(0); if (!reducedMotion.matches) requestAnimationFrame(loop);
   })();
 
-  /* Fig 02: Interactive Stippled Synaptic Event Bus (click fires signal wave) */
+  /* Fig 02: Interactive Stippled Synaptic Event Bus (Cleo Crimson + Platinum) */
   (() => {
     const c = $('#fig-bus');
     if (!c) return;
@@ -1755,18 +1957,18 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     const rand = mulberry32(4419);
     const nodes = [
       { id: 'EDGE',  x: 0.17, y: 0.50, col: [255, 59, 48]   },
-      { id: 'REACH', x: 0.48, y: 0.22, col: [248, 212, 72]  },
-      { id: 'FLOW',  x: 0.56, y: 0.54, col: [74, 222, 128]  },
-      { id: 'CORE',  x: 0.50, y: 0.82, col: [56, 189, 248]  },
-      { id: 'MESH',  x: 0.82, y: 0.34, col: [129, 114, 255] },
-      { id: 'SPARK', x: 0.84, y: 0.70, col: [204, 120, 255] }
+      { id: 'REACH', x: 0.48, y: 0.22, col: [255, 126, 36]  },
+      { id: 'FLOW',  x: 0.56, y: 0.54, col: [255, 206, 68]  },
+      { id: 'CORE',  x: 0.50, y: 0.82, col: [255, 172, 64]  },
+      { id: 'MESH',  x: 0.82, y: 0.34, col: [162, 99, 255]  },
+      { id: 'SPARK', x: 0.84, y: 0.70, col: [216, 152, 255] }
     ];
     const links = [[0,1],[0,2],[0,3],[1,4],[2,4],[2,5],[3,5],[4,5]];
     const cloud = [];
     for (const n of nodes) {
       for (let i = 0; i < 65; i++) {
         const ang = rand() * TAU, rad = Math.pow(rand(), 0.7) * 0.08;
-        cloud.push({ nx: n.x, ny: n.y, dx: Math.cos(ang) * rad, dy: Math.sin(ang) * rad * 1.4, col: n.col, a: 0.25 + rand() * 0.65, ph: rand() * TAU });
+        cloud.push({ nx: n.x, ny: n.y, dx: Math.cos(ang) * rad, dy: Math.sin(ang) * rad * 1.4, col: n.col, a: 0.28 + rand() * 0.65, ph: rand() * TAU });
       }
     }
     const packets = [];
@@ -1795,13 +1997,13 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       ctx.clearRect(0, 0, W, H);
 
       ctx.lineWidth = 0.8;
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.beginPath();
       for (const [a, b] of links) {
-        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-        ctx.beginPath();
         ctx.moveTo(nodes[a].x * W, nodes[a].y * H);
         ctx.lineTo(nodes[b].x * W, nodes[b].y * H);
-        ctx.stroke();
       }
+      ctx.stroke();
 
       for (const p of cloud) {
         const drift = reducedMotion.matches ? 0 : Math.sin(t * 1.4 + p.ph) * 2;
@@ -1817,13 +2019,13 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
         const na = nodes[pk.a], nb = nodes[pk.b];
         const x = lerp(na.x * W, nb.x * W, pk.t);
         const y = lerp(na.y * H, nb.y * H, pk.t);
-        ctx.fillStyle = `rgb(${nb.col[0]},${nb.col[1]},${nb.col[2]})`;
-        ctx.beginPath(); ctx.arc(x, y, 2.8, 0, TAU); ctx.fill();
+        ctx.fillStyle = pk.a === 0 ? '#ff3b30' : '#f5f5f7';
+        ctx.beginPath(); ctx.arc(x, y, 2.6, 0, TAU); ctx.fill();
       }
 
       ctx.font = '500 10px SFMono-Regular, Consolas, Menlo, monospace';
       for (const n of nodes) {
-        ctx.fillStyle = 'rgba(245,245,247,0.78)';
+        ctx.fillStyle = n.id === 'EDGE' ? '#ff5b52' : 'rgba(220,220,228,0.74)';
         ctx.fillText(n.id, n.x * W - 14, n.y * H + 20);
       }
     }
@@ -1831,7 +2033,7 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     draw(0); if (!reducedMotion.matches) requestAnimationFrame(loop);
   })();
 
-  /* Fig 03: Interactive Offline Isolation Stipple Cluster + Real Toggle */
+  /* Fig 03: Interactive Offline Isolation Stipple Cluster (Cleo Crimson + Platinum Silver) */
   (() => {
     const card = $('#fig-offline-card');
     const c = $('#fig-offline');
@@ -1889,10 +2091,9 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       const ex = W * 0.28, ey = H * 0.48;
       const cx = W * 0.74, cy = H * 0.48;
 
-      // Tether line (solid/animated when online, broken dashed when offline)
       ctx.save();
       ctx.setLineDash(offline ? [3, 6] : [1, 0]);
-      ctx.strokeStyle = offline ? 'rgba(245,158,11,0.35)' : 'rgba(52,211,153,0.42)';
+      ctx.strokeStyle = offline ? 'rgba(245,158,11,0.38)' : 'rgba(52,211,153,0.44)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(ex + 38, ey);
@@ -1910,7 +2111,6 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
         ctx.beginPath(); ctx.arc(lerp(ex + 38, cx - 38, u), ey, 2.4, 0, TAU); ctx.fill();
       }
 
-      // Edge stipple cluster (always vibrant crimson, pulses when ringing sale)
       for (const d of edgeDots) {
         const boost = 1 + ping * 0.25;
         const drift = reducedMotion.matches ? 0 : Math.sin(t * 1.5 + d.ph) * 2;
@@ -1918,17 +2118,15 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
         ctx.fillRect(ex + d.dx * W * boost + drift, ey + d.dy * H * boost, 1.5, 1.5);
       }
 
-      // Cloud stipple cluster (dims peacefully when offline)
-      const cloudAlpha = offline ? 0.24 : 0.85;
+      const cloudAlpha = offline ? 0.22 : 0.88;
       for (const d of cloudDots) {
         const drift = reducedMotion.matches ? 0 : Math.cos(t * 1.2 + d.ph) * 2;
         ctx.fillStyle = offline
-          ? `rgba(140,140,152,${(d.a * cloudAlpha).toFixed(2)})`
-          : `rgba(56,189,248,${(d.a * cloudAlpha).toFixed(2)})`;
+          ? `rgba(148,140,164,${(d.a * cloudAlpha).toFixed(2)})`
+          : `rgba(176,122,255,${(d.a * cloudAlpha).toFixed(2)})`;
         ctx.fillRect(cx + d.dx * W + drift, cy + d.dy * H, 1.4, 1.4);
       }
 
-      // Ring pulse around Edge on click
       if (ping > 0.02) {
         ctx.strokeStyle = `rgba(255,91,82,${(ping * 0.7).toFixed(2)})`;
         ctx.lineWidth = 1.2;
@@ -1936,7 +2134,7 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       }
 
       ctx.font = '500 10px SFMono-Regular, Consolas, Menlo, monospace';
-      ctx.fillStyle = 'rgba(245,245,247,0.82)';
+      ctx.fillStyle = '#ff5b52';
       ctx.fillText('EDGE', ex - 13, H - 16);
       ctx.fillStyle = offline ? 'rgba(154,154,162,0.45)' : 'rgba(245,245,247,0.72)';
       ctx.fillText(offline ? 'PAUSED' : 'CLOUD', cx - 18, H - 16);
@@ -1945,49 +2143,49 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     draw(0); if (!reducedMotion.matches) requestAnimationFrame(loop);
   })();
 
-  /* ---------- 6. ACT III: Six-System Morphing 3D Point-Cloud Studio + Cleo Edge Showcase ---------- */
+  /* ---------- 6. ACT III: Six-System Morphing 3D Hologram Studio + Cleo Edge Live UI Switch ---------- */
   const SYSTEMS = {
     edge: {
       title: 'Cleo Edge', kind: 'Point of Sale · Live now', badge: 'Beta 1.4.2-beta.1', badgeClass: 'live',
-      hint: 'Live product · Drag glass lenses',
+      hint: '3D Hologram · Drag to orbit',
       desc: 'Offline-first counter selling, BIR-ready invoicing, Owner Dashboard, and Back Office in one fast app across web, Windows 10/11, and Android tablets.',
       points: ['Offline selling', 'Sequential BIR invoices', 'Multi-branch ready'],
-      live: true, hueA: 0.0, hueB: 0.14
+      live: true, rampA: 0.04, rampB: 0.44
     },
     reach: {
       title: 'Cleo Reach', kind: 'CRM · Unreleased', badge: 'In development', badgeClass: 'dev',
-      hint: 'Concept point-cloud · Drag to orbit',
+      hint: 'Concept hologram · Drag to orbit',
       desc: 'Customer profiles, loyalty points, and receipt-linked follow-ups driven directly by committed Cleo Edge checkouts.',
       points: ['Receipt-linked profiles', 'Branch loyalty balances', 'Consent-scoped outreach'],
-      live: false, hueA: 0.16, hueB: 0.34
+      live: false, rampA: 0.34, rampB: 0.62
     },
     flow: {
       title: 'Cleo Flow', kind: 'Business Automation · Unreleased', badge: 'In development', badgeClass: 'dev',
-      hint: 'Concept point-cloud · Drag to orbit',
+      hint: 'Concept hologram · Drag to orbit',
       desc: 'Event-driven rules that turn low-stock thresholds, shift closings, and approvals into predictable, auditable workflows.',
       points: ['Event-triggered rules', 'Shift close routines', 'Human approval gates'],
-      live: false, hueA: 0.42, hueB: 0.62
+      live: false, rampA: 0.44, rampB: 0.70
     },
     core: {
       title: 'Cleo Core', kind: 'ERP · Unreleased', badge: 'In development', badgeClass: 'dev',
-      hint: 'Concept point-cloud · Drag to orbit',
+      hint: 'Concept hologram · Drag to orbit',
       desc: 'Multi-branch purchasing, recipe BOM cost accounting, and supplier payables built directly on the centavo stock ledger.',
       points: ['Weighted average cost', 'Supplier purchase orders', 'Recipe BOM deductions'],
-      live: false, hueA: 0.64, hueB: 0.78
+      live: false, rampA: 0.56, rampB: 0.78
     },
     mesh: {
       title: 'Cleo Mesh', kind: 'System Integration · Unreleased', badge: 'In development', badgeClass: 'dev',
-      hint: 'Concept point-cloud · Drag to orbit',
+      hint: 'Concept hologram · Drag to orbit',
       desc: 'Signed webhooks, accounting connectors, and e-commerce inventory bridges keeping external tools synced without risking checkout.',
       points: ['Signed event webhooks', 'Accounting exports', 'Idempotent retry queues'],
-      live: false, hueA: 0.78, hueB: 0.90
+      live: false, rampA: 0.78, rampB: 0.98
     },
     spark: {
       title: 'Cleo Spark', kind: 'Cross-cutting AI · Unreleased', badge: 'In development', badgeClass: 'spark',
-      hint: 'Concept point-cloud · Drag to orbit',
+      hint: 'Concept hologram · Drag to orbit',
       desc: 'An intelligence layer embedded inside every Cleo product to forecast demand, spot anomalies, and draft actions with human sign-off.',
       points: ['Cited ledger queries', 'Anomaly alerts', 'Approval-gated drafts'],
-      live: false, hueA: 0.0, hueB: 1.0
+      live: false, rampA: 0.08, rampB: 0.98
     }
   };
 
@@ -1995,27 +2193,66 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     const stage = $('#sys-stage');
     const canvas = $('#studio-canvas');
     const showcase = $('#edge-showcase');
+    const modeWrap = $('#edge-mode-toggle');
+    const modeBtns = $$('[data-edge-mode]');
     const hint = $('#studio-hint');
     if (!stage || !canvas || !showcase) return;
     const ctx = canvas.getContext('2d');
 
-    const COUNT = 4400;
+    const COUNT = 4600;
     const rand = mulberry32(314159);
 
-    /* Generate 6 iconic 3D point-cloud targets so particles morph smoothly when switching tabs */
     function genShape(kind) {
       const out = new Float32Array(COUNT * 3);
       for (let i = 0; i < COUNT; i++) {
         let x = 0, y = 0, z = 0;
         const u = rand(), v = rand();
-        if (kind === 'edge') {
-          // Wide soft atmospheric dust framing the live Cleo Edge product screen
-          const ang = u * TAU, rad = 0.78 + rand() * 0.95;
-          x = Math.cos(ang) * rad * 1.45;
-          y = Math.sin(ang) * rad * 0.72;
+        if (kind === 'edge_aura') {
+          // Expanded ambient particle field framing the live Cleo Edge UI screen
+          const ang = u * TAU, rad = 0.85 + rand() * 0.92;
+          x = Math.cos(ang) * rad * 1.48;
+          y = Math.sin(ang) * rad * 0.74;
           z = (v - 0.5) * 0.9;
+        } else if (kind === 'edge') {
+          // Volumetric 3D Cleo Edge Counter Hologram: tilted POS tablet deck with illuminated tile grid + orbital ring + beacon
+          if (i < COUNT * 0.58) {
+            const pMode = rand();
+            let gx, gy, gz = (rand() - 0.5) * 0.05;
+            if (pMode < 0.34) {
+              // Crisp luminous bezel outline
+              if (rand() < 0.5) { gx = rand() < 0.5 ? -0.94 : 0.94; gy = (v - 0.5) * 1.12; }
+              else { gx = (u - 0.5) * 1.88; gy = rand() < 0.5 ? -0.56 : 0.56; }
+            } else if (pMode < 0.68) {
+              // Internal POS product tiles + right-side order receipt column
+              const col = Math.floor(u * 4);
+              const row = Math.floor(v * 3);
+              gx = -0.78 + col * 0.48 + (rand() - 0.5) * 0.34;
+              gy = -0.36 + row * 0.34 + (rand() - 0.5) * 0.22;
+              gz = 0.04 + (rand() - 0.5) * 0.03;
+            } else {
+              gx = (u - 0.5) * 1.78;
+              gy = (v - 0.5) * 1.02;
+            }
+            const tilt = 0.28;
+            x = gx;
+            y = gy * Math.cos(tilt) - gz * Math.sin(tilt) - 0.08;
+            z = gy * Math.sin(tilt) + gz * Math.cos(tilt);
+          } else if (i < COUNT * 0.80) {
+            // Sweeping orbital transaction ring around the counter
+            const ang = u * TAU;
+            const r = 1.12 + (v - 0.5) * 0.12;
+            x = Math.cos(ang) * r;
+            y = Math.sin(ang) * r * 0.30 + 0.16;
+            z = Math.sin(ang) * r * 0.86;
+          } else {
+            // Sculpted Cleo counter pedestal & beacon
+            const ang = u * TAU, p = Math.acos(2 * v - 1);
+            const r = Math.pow(rand(), 0.65) * 0.30;
+            x = Math.sin(p) * Math.cos(ang) * r * 1.25;
+            y = 0.54 + Math.cos(p) * r * 0.48;
+            z = Math.sin(p) * Math.sin(ang) * r * 1.25;
+          }
         } else if (kind === 'reach') {
-          // Orbiting twin-helix customer constellation
           const arm = i % 2 === 0 ? 0 : Math.PI;
           const t = (u - 0.5) * 3.6;
           const r = 0.55 + Math.sin(t * 1.4) * 0.25 + (rand() - 0.5) * 0.24;
@@ -2024,7 +2261,6 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
           y = t * 0.34 + (rand() - 0.5) * 0.16;
           z = Math.sin(ang) * r * 1.25;
         } else if (kind === 'flow') {
-          // Braided aerodynamic automation ribbons
           const strand = i % 3;
           const t = (u - 0.5) * 2.8;
           const phase = strand * (TAU / 3);
@@ -2033,7 +2269,6 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
           y = Math.sin(t * 2.1 + phase) * 0.44 + Math.cos(t * 4.2) * 0.08 + spread;
           z = Math.cos(t * 2.1 + phase) * 0.44 + (v - 0.5) * 0.14;
         } else if (kind === 'core') {
-          // Crystalline nested 3D ledger cube & inner octahedral lattice
           if (i < COUNT * 0.68) {
             const face = i % 6;
             const a = (u - 0.5) * 1.32, b = (v - 0.5) * 1.32, s = 0.66;
@@ -2050,7 +2285,6 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
             z = Math.sin(p) * Math.sin(ang) * r;
           }
         } else if (kind === 'mesh') {
-          // Twin organic hubs bridged by arcing data streams
           if (i < COUNT * 0.62) {
             const side = i % 2 === 0 ? -0.82 : 0.82;
             const ang = u * TAU, p = Math.acos(2 * v - 1);
@@ -2066,7 +2300,6 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
             z = Math.cos(t * Math.PI) * arc * 0.14 + (v - 0.5) * 0.08;
           }
         } else {
-          // Spark: luminous 3D (2,3) torus knot / neural aurora
           const t = u * TAU;
           const tube = v * TAU;
           const R = 0.68 + 0.26 * Math.cos(3 * t);
@@ -2080,7 +2313,7 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       return out;
     }
 
-    const shapes = {};
+    const shapes = { edge_aura: genShape('edge_aura') };
     for (const key of Object.keys(SYSTEMS)) shapes[key] = genShape(key);
 
     const cur = new Float32Array(shapes.edge);
@@ -2088,8 +2321,9 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     const seedTone = Float32Array.from({ length: COUNT }, () => rand());
 
     let activeSys = 'edge';
+    let edgeMode = 'hologram'; // 'hologram' (same 3D animation as all products) | 'ui' (live Cleo Edge interface)
     let target = shapes.edge;
-    let rotY = 0.25, rotX = 0.22, dragging = false, lx = 0, ly = 0;
+    let rotY = -0.28, rotX = 0.18, dragging = false, lx = 0, ly = 0;
     let W = 0, H = 0, inView = true, sImg = null;
 
     const resize = () => {
@@ -2102,7 +2336,7 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     new IntersectionObserver((es) => { inView = es[0].isIntersecting; }).observe(stage);
 
     canvas.addEventListener('pointerdown', (e) => {
-      if (activeSys === 'edge') return;
+      if (activeSys === 'edge' && edgeMode === 'ui') return;
       dragging = true; lx = e.clientX; ly = e.clientY;
       canvas.setPointerCapture(e.pointerId);
     });
@@ -2120,8 +2354,8 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       if (!sImg) return;
       const t = now * 0.001;
       const rm = reducedMotion.matches;
-      if (!dragging && !rm) rotY += 0.0022;
-      const morphRate = rm ? 1 : 0.08;
+      if (!dragging && !rm) rotY += 0.0024;
+      const morphRate = rm ? 1 : 0.085;
       for (let i = 0; i < cur.length; i++) cur[i] += (target[i] - cur[i]) * morphRate;
 
       const data = sImg.data;
@@ -2129,9 +2363,10 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       const sys = SYSTEMS[activeSys];
       const cy = Math.cos(rotY), sy = Math.sin(rotY);
       const cx = Math.cos(rotX), sx = Math.sin(rotX);
-      const scale = Math.min(W * 0.29, H * 0.40);
+      const scale = Math.min(W * 0.30, H * 0.42);
       const cx0 = W * 0.5, cy0 = H * 0.5;
-      const dim = activeSys === 'edge' ? 0.45 : 0.98;
+      const showingUI = activeSys === 'edge' && edgeMode === 'ui';
+      const dim = showingUI ? 0.46 : 1.0;
 
       for (let i = 0; i < COUNT; i++) {
         const px0 = cur[i * 3], py0 = cur[i * 3 + 1], pz0 = cur[i * 3 + 2];
@@ -2144,22 +2379,27 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
         const iy = (cy0 + y2 * scale * persp) | 0;
         if (ix < 1 || ix >= W - 2 || iy < 1 || iy >= H - 2) continue;
 
-        const u = clamp((px0 + 1.1) / 2.2 * 0.7 + seedTone[i] * 0.3, 0, 1);
-        const [r, g, b] = sampleSpectrum(lerp(sys.hueA, sys.hueB, u));
-        const depth = clamp((z2 + 1.3) / 2.2, 0.32, 1);
-        const lum = depth * dim * (rm ? 1 : (0.76 + 0.24 * Math.sin(t * 1.4 + seedPhase[i])));
+        const u = lerp(sys.rampA, sys.rampB, clamp((px0 + 1.1) / 2.2 * 0.68 + seedTone[i] * 0.32, 0, 1));
+        const [r, g, b] = sampleCleo(u);
+        const depth = clamp((z2 + 1.45) / 1.95, 0.52, 1);
+        const lum = clamp(depth * dim * 1.22 * (rm ? 1 : (0.84 + 0.16 * Math.sin(t * 1.4 + seedPhase[i]))), 0.32, 1);
         const rr = (r * lum) | 0, gg = (g * lum) | 0, bb = (b * lum) | 0;
         const k = (iy * W + ix) * 4;
         data[k] = data[k] + rr > 255 ? 255 : data[k] + rr;
         data[k + 1] = data[k + 1] + gg > 255 ? 255 : data[k + 1] + gg;
         data[k + 2] = data[k + 2] + bb > 255 ? 255 : data[k + 2] + bb;
         data[k + 3] = 255;
-        if (i % 3 === 0) {
-          const k1 = k + 4;
+        if (i % 2 === 0) {
+          const k1 = k + 4, k2 = k + W * 4;
+          const hr = (rr * 0.8) | 0, hg = (gg * 0.8) | 0, hb = (bb * 0.8) | 0;
           data[k1] = data[k1] + rr > 255 ? 255 : data[k1] + rr;
           data[k1 + 1] = data[k1 + 1] + gg > 255 ? 255 : data[k1 + 1] + gg;
           data[k1 + 2] = data[k1 + 2] + bb > 255 ? 255 : data[k1 + 2] + bb;
           data[k1 + 3] = 255;
+          data[k2] = data[k2] + hr > 255 ? 255 : data[k2] + hr;
+          data[k2 + 1] = data[k2 + 1] + hg > 255 ? 255 : data[k2 + 1] + hg;
+          data[k2 + 2] = data[k2 + 2] + hb > 255 ? 255 : data[k2 + 2] + hb;
+          data[k2 + 3] = 255;
         }
       }
       ctx.putImageData(sImg, 0, 0);
@@ -2167,19 +2407,34 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     const loop = (now) => { if (inView) draw(now); if (!reducedMotion.matches) requestAnimationFrame(loop); };
     draw(0); if (!reducedMotion.matches) requestAnimationFrame(loop);
 
-    /* Tab Switching */
     const tabs = $$('.sys-tab');
     const specBadge = $('#spec-badge'), specTitle = $('#spec-title'), specKind = $('#spec-kind');
     const specDesc = $('#spec-desc'), specPoints = $('#spec-points'), specActs = $('#spec-acts');
+
+    function syncEdgeMode() {
+      const isEdge = activeSys === 'edge';
+      if (modeWrap) modeWrap.hidden = !isEdge;
+      const showUI = isEdge && edgeMode === 'ui';
+      showcase.hidden = !showUI;
+      target = showUI ? shapes.edge_aura : shapes[activeSys];
+      modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.edgeMode === edgeMode)));
+      if (hint) {
+        hint.textContent = showUI ? 'Live product · Drag glass lenses' : SYSTEMS[activeSys].hint;
+      }
+      if (reducedMotion.matches) draw(performance.now());
+    }
+
+    modeBtns.forEach((b) => b.addEventListener('click', () => {
+      edgeMode = b.dataset.edgeMode === 'ui' ? 'ui' : 'hologram';
+      syncEdgeMode();
+    }));
 
     function selectSystem(key) {
       const s = SYSTEMS[key];
       if (!s) return;
       activeSys = key;
-      target = shapes[key];
       tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sys === key)));
-      showcase.hidden = !s.live;
-      if (hint) hint.textContent = s.hint;
+      syncEdgeMode();
 
       specBadge.textContent = s.badge;
       specBadge.className = `tag ${s.badgeClass}`;
@@ -2194,7 +2449,6 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     }
     tabs.forEach((b) => b.addEventListener('click', () => selectSystem(b.dataset.sys)));
 
-    /* Cleo Edge real screen switcher + fullscreen dialog */
     const EDGE_VIEWS = {
       terminal:   { src: 'assets/landing/terminal-dark.jpg',   title: 'Cleo Edge Terminal' },
       owner:      { src: 'assets/landing/owner-dark.jpg',      title: 'Cleo Edge Owner Dashboard' },
@@ -2227,7 +2481,7 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     }
   })();
 
-  /* ---------- 7. Draggable Refractive Liquid Glass Lenses (over Cleo Edge screen) ---------- */
+  /* ---------- 7. Draggable Refractive Liquid Glass Lenses ---------- */
   (() => {
     const stage = $('[data-lens-stage]');
     if (!stage || matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
@@ -2242,6 +2496,7 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       const placeHome = () => {
         if (state.moved) return;
         const b = stage.getBoundingClientRect();
+        if (b.width < 10 || b.height < 10) return;
         state.x = Math.max(8, b.width * homes[idx].rx);
         state.y = Math.max(8, (b.height - 60) * homes[idx].ry);
         el.style.transform = `translate3d(${state.x}px, ${state.y}px, 0)`;
@@ -2359,7 +2614,124 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     }));
   })();
 
-  /* ---------- 10. ACT VI: Interactive Stippled Point-Cloud Cleo Emblem ---------- */
+  /* ---------- 10. ACT VI: Animated Stippled Signal Field & Lit Grid Background (Closing + Footer) ---------- */
+  (() => {
+    const zone = $('#closing-zone');
+    const c = $('#closing-bg');
+    if (!zone || !c) return;
+    const ctx = c.getContext('2d');
+    const rand = mulberry32(88421);
+
+    let W = 0, H = 0, inView = false;
+    let pointerX = -999, pointerY = -999;
+
+    // Drifting luminous Crimson, Orange, Yellow, and Violet signal pulses gliding across the architectural grid
+    const PULSE_COLS = ['255,59,48', '255,126,36', '255,206,68', '162,99,255'];
+    const pulses = Array.from({ length: 16 }, (_, i) => ({
+      horiz: i % 2 === 0,
+      lane: rand(),
+      pos: rand(),
+      speed: (0.045 + rand() * 0.065) * (rand() < 0.5 ? 1 : -1),
+      len: 75 + rand() * 115,
+      col: PULSE_COLS[i % PULSE_COLS.length]
+    }));
+
+    // Subtle undulating horizon stipple particles across the bottom sanctuary
+    const COLS = 56, ROWS = 26;
+    const gridSeeds = Float32Array.from({ length: COLS * ROWS }, () => rand());
+
+    const resize = () => {
+      const r = zone.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      W = Math.max(320, Math.round(r.width));
+      H = Math.max(480, Math.round(r.height));
+      c.width = W * dpr; c.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize(); new ResizeObserver(resize).observe(zone);
+    new IntersectionObserver((es) => { inView = es[0].isIntersecting; }).observe(zone);
+
+    zone.addEventListener('pointermove', (e) => {
+      const r = zone.getBoundingClientRect();
+      pointerX = e.clientX - r.left; pointerY = e.clientY - r.top;
+    });
+    zone.addEventListener('pointerleave', () => { pointerX = -999; pointerY = -999; });
+
+    function draw(now) {
+      const t = now * 0.001;
+      const rm = reducedMotion.matches;
+      ctx.clearRect(0, 0, W, H);
+
+      /* 1. Whisper architectural grid lines (nod to Cleo Edge's lit grid) */
+      const cell = 64;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(255,255,255,0.032)';
+      ctx.beginPath();
+      for (let x = (W % cell) * 0.5; x < W; x += cell) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+      for (let y = 0; y < H; y += cell) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+      ctx.stroke();
+
+      /* 2. Undulating stippled telemetry wave field (Cleo Crimson + Silver) */
+      const stepX = W / (COLS - 1);
+      const stepY = H / (ROWS - 1);
+      for (let r = 0; r < ROWS; r++) {
+        const ny = r / (ROWS - 1);
+        for (let col = 0; col < COLS; col++) {
+          const nx = col / (COLS - 1);
+          const seed = gridSeeds[r * COLS + col];
+          const wave = Math.sin(nx * 5.2 + t * 0.65) * Math.cos(ny * 3.8 - t * 0.45);
+          const x = col * stepX + (rm ? 0 : Math.cos(ny * 4.5 + t * 0.5) * 6);
+          const y = r * stepY + (rm ? 0 : wave * 12);
+
+          // Wake nearby points gently with pointer
+          const distP = Math.hypot(x - pointerX, y - pointerY);
+          const prox = distP < 160 ? (1 - distP / 160) : 0;
+
+          const crest = (wave + 1) * 0.5;
+          if (crest < 0.28 && prox === 0 && seed > 0.35) continue;
+
+          const tone = clamp(nx * 0.85 + seed * 0.15, 0, 1);
+          const [dr, dg, db] = sampleCleo(tone);
+          const alpha = clamp((crest * 0.42 + prox * 0.55) * (0.50 + ny * 0.50), 0.08, 0.90);
+          const sz = (crest > 0.68 || prox > 0.32) ? (2.0 + prox * 1.1) : 1.5;
+          ctx.fillStyle = `rgba(${dr},${dg},${db},${alpha.toFixed(3)})`;
+          ctx.fillRect(x, y, sz, sz);
+        }
+      }
+
+      /* 3. Gliding Crimson, Orange, Yellow, and Violet signal streaks along the grid lanes */
+      for (const p of pulses) {
+        if (!rm) {
+          p.pos += p.speed * 0.016;
+          if (p.pos > 1.25) p.pos = -0.25;
+          if (p.pos < -0.25) p.pos = 1.25;
+        }
+        const grad = p.horiz
+          ? ctx.createLinearGradient(p.pos * W - p.len, 0, p.pos * W + p.len, 0)
+          : ctx.createLinearGradient(0, p.pos * H - p.len, 0, p.pos * H + p.len);
+        grad.addColorStop(0, `rgba(${p.col},0)`);
+        grad.addColorStop(0.5, `rgba(${p.col},0.42)`);
+        grad.addColorStop(1, `rgba(${p.col},0)`);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        if (p.horiz) {
+          const y = Math.round((p.lane * H) / cell) * cell;
+          ctx.moveTo(p.pos * W - p.len, y);
+          ctx.lineTo(p.pos * W + p.len, y);
+        } else {
+          const x = Math.round((p.lane * W) / cell) * cell + (W % cell) * 0.5;
+          ctx.moveTo(x, p.pos * H - p.len);
+          ctx.lineTo(x, p.pos * H + p.len);
+        }
+        ctx.stroke();
+      }
+    }
+
+    const loop = (now) => { if (inView) draw(now); if (!reducedMotion.matches) requestAnimationFrame(loop); };
+    draw(0); if (!reducedMotion.matches) requestAnimationFrame(loop);
+  })();
+
+  /* ---------- 11. ACT VI: Interactive Stippled Point-Cloud Cleo Emblem (Pure Cleo Crimson) ---------- */
   (() => {
     const wrap = $('#emblem-wrap'), c = $('#emblem-cloud');
     if (!wrap || !c) return;
@@ -2396,13 +2768,13 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
           if (alpha > 48) {
             const jx = (rand() - 0.5) * step * 0.85;
             const jy = (rand() - 0.5) * step * 0.85;
-            const t = clamp((x / W) * 0.55 + (y / H) * 0.45, 0, 1);
-            const [cr, cg, cb] = sampleSpectrum(lerp(0.0, 0.24, t));
+            const t = clamp((x / W) * 0.45 + (y / H) * 0.55, 0, 1);
+            const [cr, cg, cb] = sampleCleo(lerp(0.02, 0.36, t));
             next.push({
               bx: x + jx, by: y + jy, x: x + jx, y: y + jy,
               r: cr, g: cg, b: cb,
               sz: rand() < 0.65 ? 1.65 : 2.25,
-              a: clamp((0.62 + rand() * 0.38) * (alpha / 255), 0.35, 1),
+              a: clamp((0.66 + rand() * 0.34) * (alpha / 255), 0.38, 1),
               ph: rand() * TAU
             });
           }
