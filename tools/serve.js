@@ -64,8 +64,8 @@ function send(res, status, body, headers = {}) {
 
 // Clean addresses, as .htaccess serves them (Docs/design/DESIGN_GUIDELINES.md §H). Only the website preview
 // turns them on: the Windows app serves the same files with their file names (its sign-in allow list names them).
-const CLEAN = { '/cleo': '/cleo.html', '/edge': '/landing.html', '/app': '/index.html', '/login': '/index.html', '/signup': '/index.html', '/plans': '/index.html', '/privacy': '/legal/privacy.html', '/terms': '/legal/terms.html' };
-const MOVED = { '/landing.html': '/', '/cleo.html': '/cleo', '/index.html': '/app', '/admin.html': '/admin/', '/legal/privacy.html': '/privacy', '/legal/terms.html': '/terms' };
+const CLEAN = { '/cleo': '/cleo-platform.html', '/edge': '/cleo-edge.html', '/app': '/index.html', '/login': '/index.html', '/signup': '/index.html', '/plans': '/index.html', '/privacy': '/legal/privacy.html', '/terms': '/legal/terms.html' };
+const MOVED = { '/landing.html': '/', '/cleo-edge.html': '/edge', '/cleo.html': '/cleo', '/cleo-platform.html': '/cleo', '/index.html': '/app', '/admin.html': '/admin/', '/legal/privacy.html': '/privacy', '/legal/terms.html': '/terms' };
 
 /** Serve one static file request. `rewrite(html, pathname)` lets a test server adjust a page as it goes out. */
 function serveStatic(req, res, { rewrite = null, headers: extra = {}, cleanUrls = false } = {}) {
@@ -88,7 +88,7 @@ function serveStatic(req, res, { rewrite = null, headers: extra = {}, cleanUrls 
   if (!pathname.endsWith('/') && !path.extname(pathname)) {
     try { if (fs.statSync(path.resolve(ROOT, '.' + pathname)).isDirectory()) { res.writeHead(301, { ...securityHeaders(), Location: pathname + '/' + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '') }); return res.end(); } } catch { /* not a folder */ }
   }
-  if (pathname === '/') pathname = '/landing.html';
+  if (pathname === '/') pathname = '/cleo-edge.html';
   else if (pathname.endsWith('/')) pathname += 'index.html';
   const file = path.resolve(ROOT, '.' + pathname);
   if (file !== ROOT && !file.startsWith(ROOT + path.sep)) return send(res, 403, 'Forbidden');

@@ -1,4 +1,4 @@
-// Auth return paths: runs the entry guard of index.html and landing.html (module.exports = destination) on
+// Auth return paths: runs the entry guard of index.html and cleo-edge.html (module.exports = destination) on
 // the addresses Supabase and the apps send people back to, and checks redirectUrl(). Usage: node tools/check-auth-paths.mjs
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
@@ -9,7 +9,7 @@ const load = (file) => {
   vm.runInNewContext(src, sandbox);
   return sandbox.module.exports;
 };
-const app = load('index.html'), landing = load('landing.html');
+const app = load('index.html'), landing = load('cleo-edge.html');
 const cases = [
   // [page, address, expected next address (null = stays)]
   ['landing', 'https://cleopos.online/?code=abc', 'https://cleopos.online/app?code=abc'],
@@ -17,13 +17,13 @@ const cases = [
   ['landing', 'https://cleopos.online/?error=access_denied&error_description=x', 'https://cleopos.online/app?error=access_denied&error_description=x'],
   ['landing', 'https://cleopos.online/#/owner/dashboard', 'https://cleopos.online/app#/owner/dashboard'],
   ['landing', 'https://cleopos.online/', null],
-  ['landing', 'https://cleopos.online/landing.html?code=abc', 'https://cleopos.online/index.html?code=abc'],
-  ['landing', 'https://aeso-pro.github.io/Cleo-v1.4/landing.html?code=abc', 'https://aeso-pro.github.io/Cleo-v1.4/index.html?code=abc'],
+  ['landing', 'https://cleopos.online/cleo-edge.html?code=abc', 'https://cleopos.online/index.html?code=abc'],
+  ['landing', 'https://aeso-pro.github.io/Cleo-v1.4/cleo-edge.html?code=abc', 'https://aeso-pro.github.io/Cleo-v1.4/index.html?code=abc'],
   ['operations', 'https://cleopos.online/app?code=abc', null],
   ['operations', 'https://cleopos.online/app?auth=recovery#access_token=t', null],
   ['operations', 'https://aeso-pro.github.io/Cleo-v1.4/index.html?code=abc', null],
   ['operations', 'http://127.0.0.1:47823/index.html?code=abc', null],
-  ['operations', 'https://aeso-pro.github.io/Cleo-v1.4/', 'https://aeso-pro.github.io/Cleo-v1.4/landing.html'],
+  ['operations', 'https://aeso-pro.github.io/Cleo-v1.4/', 'https://aeso-pro.github.io/Cleo-v1.4/cleo-edge.html'],
   ['operations', 'https://aeso-pro.github.io/Cleo-v1.4/?code=abc', 'https://aeso-pro.github.io/Cleo-v1.4/index.html?code=abc'],
 ];
 let bad = 0;

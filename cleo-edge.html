@@ -19,7 +19,7 @@
     let file = null;
     // the app: its clean address where the host has them (Hostinger), the file elsewhere
     if (page === 'landing' && operational) file = /\.html$/.test(url.pathname) ? 'index.html' : 'app';
-    else if (page === 'operations' && url.pathname.endsWith('/')) file = operational ? 'index.html' : 'landing.html';
+    else if (page === 'operations' && url.pathname.endsWith('/')) file = operational ? 'index.html' : 'cleo-edge.html';
     if (!file) return null;
     const next = new URL(file, url);
     next.search = url.search; next.hash = url.hash;

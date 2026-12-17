@@ -137,7 +137,7 @@ const MIRRORS = [
 const ICON_FAMILIES = { ph: ['CleoGlyph', 'regular', 'Phosphor'], 'ph-fill': ['CleoGlyph-Fill', 'fill', 'Phosphor-Fill'], 'ph-bold': ['CleoGlyph-Bold', 'bold', 'Phosphor-Bold'] };
 
 function write() {
-  const landingFile = path.join(ROOT, 'landing.html');
+  const landingFile = path.join(ROOT, 'cleo-edge.html');
   const landing = fs.readFileSync(landingFile, 'utf8');
   const open = '<script id="screen-data" type="application/json">';
   const a = landing.indexOf(open), b = landing.indexOf('</script>', a);

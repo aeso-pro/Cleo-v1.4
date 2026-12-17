@@ -8,7 +8,7 @@
   'use strict';
   const me = document.currentScript;
   const root = me?.dataset.root || '';
-  const FILES = { cleo: ['cleo.html', ''], edge: ['landing.html', ''], app: ['index.html', ''], login: ['index.html', '#/'], signup: ['index.html', '#/setup'], plans: ['index.html', '#/plans'],
+  const FILES = { cleo: ['cleo-platform.html', ''], edge: ['cleo-edge.html', ''], app: ['index.html', ''], login: ['index.html', '#/'], signup: ['index.html', '#/setup'], plans: ['index.html', '#/plans'],
     privacy: ['legal/privacy.html', ''], terms: ['legal/terms.html', ''] };
   const CLEAN = /^(?:\.\.\/)*(cleo|edge|app|login|signup|plans|privacy|terms)(\?[^#]*)?(#.*)?$/;
   const fileFor = (href) => {

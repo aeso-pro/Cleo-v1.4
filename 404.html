@@ -11,7 +11,7 @@
    to its file, keeping the query (sign-in callbacks) and the #route. Anything else shows the note below. */
 (() => {
   const seg = location.pathname.replace(/\/+$/, '').split('/').pop();
-  const to = { cleo: ['cleo.html', ''], edge: ['landing.html', ''], app: ['index.html', ''], login: ['index.html', '#/'], signup: ['index.html', '#/setup'], plans: ['index.html', '#/plans'],
+  const to = { cleo: ['cleo-platform.html', ''], edge: ['cleo-edge.html', ''], app: ['index.html', ''], login: ['index.html', '#/'], signup: ['index.html', '#/setup'], plans: ['index.html', '#/plans'],
     privacy: ['legal/privacy.html', ''], terms: ['legal/terms.html', ''] }[seg];
   // home: the site's root, or the project folder on GitHub Pages (/Cleo-v1.4/)
   const home = location.hostname.endsWith('.github.io') ? `/${location.pathname.split('/')[1] || ''}/`.replace('//', '/') : '/';

@@ -9,9 +9,10 @@
    BACKEND: never cache API responses here; the terminal's offline sales
    queue belongs in IndexedDB, uploaded by the app when the connection returns.
    ===================================================================== */
-const CACHE = 'cleo-55d2cbb434';
+const CACHE = 'cleo-4385a117e6';
 const FILES = [
-  "landing.html",
+  "cleo-edge.html",
+  "cleo-platform.html",
   "index.html",
   "manifest.webmanifest",
   "content/plans.md",
@@ -85,13 +86,15 @@ self.addEventListener('fetch', (e) => {
     const home = path === new URL(self.registration.scope).pathname;
     // every address of a page shares the page's one cache entry (clean addresses included)
     const rel = path.slice(new URL(self.registration.scope).pathname.length);
-    const PAGES = { '': 'landing.html', 'landing.html': 'landing.html', 'index.html': 'index.html', app: 'index.html', login: 'index.html', signup: 'index.html', plans: 'index.html',
+    const PAGES = { '': 'cleo-edge.html', edge: 'cleo-edge.html', 'cleo-edge.html': 'cleo-edge.html', 'landing.html': 'cleo-edge.html',
+      cleo: 'cleo-platform.html', 'cleo-platform.html': 'cleo-platform.html', 'cleo.html': 'cleo-platform.html',
+      'index.html': 'index.html', app: 'index.html', login: 'index.html', signup: 'index.html', plans: 'index.html',
       privacy: 'legal/privacy.html', 'legal/privacy.html': 'legal/privacy.html', terms: 'legal/terms.html', 'legal/terms.html': 'legal/terms.html' };
     const key = PAGES[rel] || req;
     e.respondWith(fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(key, copy)); } return res; }).catch(async () => {
       const hit = await caches.match(key, { ignoreSearch: true });
       if (hit) return hit;
-      if (home) return (await caches.match('landing.html')) || Response.error();
+      if (home) return (await caches.match('cleo-edge.html')) || Response.error();
       return Response.error();
     }));
     return;

@@ -27,6 +27,7 @@ The README describes building from `Frontend/source/` with `node source/build.js
 
 - `#cleo-env` in `index.html` and `admin/index.html` now carries public build metadata (`product`, `version`, `channel`), exposed on `Cleo.env` so BIR supplier metadata, Devices, Live Monitor, About and receipt test pages read one version string (`1.4.2-beta.1`).
 - `landing.html`, `index.html` (Android updater), `apps/desktop/main.js` (`autoUpdater.allowPrerelease = true`), and `apps/android/configure-android.js` (monotonic channel-aware `versionCode` `1040230` > legacy `10401`) now handle SemVer pre-release tags (`v1.4.2-beta.1`, `v1.4.2-beta.2` → `v1.4.2`).
+- **HTML file rename & parent landing page:** Renamed `landing.html` -> `cleo-edge.html` (`/`, `/edge`) and added the dedicated parent **Cleo** platform landing page `cleo-platform.html` (`/cleo`), with `.htaccess`, `tools/serve.js`, `sw.js`, `assets/clean-links.js`, `404.html`, `tools/check-auth-paths.mjs`, and `tools/capture-screens.js` updated in sync (legacy `/landing.html` and `/cleo.html` 301 cleanly). `index.html` stays `index.html` for Electron, Capacitor, and Supabase Auth redirects.
 - **No backend / contract changes:** Supabase URL, publishable key, OAuth/deep-link IDs (`online.cleopos.desktop`, `online.cleopos.app`, `cleopos.online`), database RPCs/tables, download filenames (`Cleo-Setup.exe`, `Cleo.apk`), and legal acceptance version (`privacy 1.0, terms 1.0`) are untouched.
 
 ### 2026-11-19 · Claude Code (overhaul Phase 2), `cleo-overhaul/phase-2-frontend`
