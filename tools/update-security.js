@@ -5,7 +5,7 @@
      node tools/update-security.js           bring .htaccess and sw.js up to date
      node tools/update-security.js --check   change nothing; exit 1 if anything is out of date
 
-   Run it after ANY edit to index.html, landing.html or admin/index.html, and before
+   Run it after ANY edit to index.html, cleo-edge.html, cleo-platform.html or admin/index.html, and before
    every upload. It keeps three things true:
 
    1. The Content-Security-Policy in .htaccess lists the SHA-256 of every inline

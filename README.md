@@ -1,8 +1,8 @@
-# Cleo Edge (Beta) front end
+# Cleo & Cleo Edge (Beta)
 
-Current channel: **Beta (`1.4.2-beta.1`)** — the offline-first point of sale branch of the Cleo business network by Aeso Technologies Inc.
+Current channel: **Cleo Edge Beta (`1.4.2-beta.1`)** — the offline-first point of sale branch of the **Cleo** business network by Aeso Technologies Inc. (upcoming branches in development: **Cleo Reach**, **Cleo Flow**, **Cleo Core**, **Cleo Mesh**, and **Cleo Arx**).
 
-One web app with three modes: **Terminal**, **Owner Dashboard** and **Back Office**. It is built from the feature specification in `Docs/`, and the spec's "Front end" column says what is built.
+One web app (`index.html`) with three modes: **Terminal**, **Owner Dashboard**, and **Back Office**, paired with two public landing pages: **Cleo Edge** (`cleo-edge.html` at `/` and `/edge`) and the **Cleo Platform** (`cleo-platform.html` at `/cleo`).
 
 Supabase authentication and account/business onboarding are implemented. The app runs on one of two data sources (`source/env.js`):
 
@@ -13,30 +13,34 @@ The auth/onboarding migration has been applied to the target project. Its guard 
 
 This is not a complete production POS backend. Catalog/settings writes, terminal registration and PIN credentials, sales uploads, stock, reports, billing, subscriptions, and payment APIs still return an unavailable-integration error. A new real business reaches plan selection, but cannot activate a paid plan through the unfinished payment APIs. The demo continues to simulate those flows.
 
-## Folder
+## Repository layout
 
 ```
-Frontend/
-  .env.example            build settings: data source, demo on or off, Supabase URL and publishable key (copy to .env)
-  landing.html            public landing page at the root URL (built)
-  index.html              the whole app (built from source/, don't edit by hand)
-  sw.js                   service worker for offline use (built)
-  manifest.webmanifest    lets the app be installed
-  legal/                  Privacy Policy and Terms and Conditions as public pages (built)
-  content/plans.md        the plans (names, prices, limits, features); edit by hand, see "Plans" below
-  assets/                 fonts, brand images and icon fonts; all local, see assets/README.md
-  source/                 the code index.html is built from; edit here, then build
-  data/                   JSON copies of the data the screens use, regenerated from source/
-  tests/                  unit tests (node --test) and browser regression tests (headless Edge or Chrome)
+Cleo-v1.4/
+  cleo-edge.html          Cleo Edge public landing page (/ and /edge)
+  cleo-platform.html      Cleo Platform overview landing page (/cleo)
+  index.html              Cleo Edge operational app (/app, /login, /signup, /plans)
+  admin/                  Admin console (/admin/)
+  styles/tokens.css       Shared design tokens
+  sw.js                   Service worker for offline use (cache name synced by tools/update-security.js)
+  .htaccess               Clean URLs, 301s, and strict CSP script hashes
+  manifest.webmanifest    PWA install manifest
+  legal/                  Privacy Policy and Terms and Conditions (/privacy, /terms)
+  content/plans.md        Plan definitions (names, prices, limits, features)
+  assets/                 Local fonts, brand artwork, screenshots, and vendored Supabase SDK
+  apps/                   Desktop (Electron) and Android (Capacitor) wrappers
+  supabase/               Database migrations, RLS tests, and local E2E stand-in
+  tools/                  Local preview server (serve.js), security hash sync (update-security.js), checks
+  Docs/                   Architecture, design guidelines, handoff log, and progress tracker
 ```
 
-## Run it
+## Run locally
 
 ```bash
-node source/serve.js
+node tools/serve.js
 ```
 
-Open [http://localhost:5175/](http://localhost:5175/) for the landing page, or [http://localhost:5175/index.html](http://localhost:5175/index.html) for operations. Sign in, Get started and plan choices on the landing page open the operational app. Node 18 or later; no frontend package installation is required. The official Supabase SDK is already vendored locally. The server answers on this machine only; `HOST=0.0.0.0` permits local-network access, but authenticated deployments outside localhost require HTTPS and their own exact callback allowlist. It never serves dotfiles such as `.env`.
+Open [http://127.0.0.1:5175/](http://127.0.0.1:5175/) for Cleo Edge (`cleo-edge.html`), [http://127.0.0.1:5175/cleo](http://127.0.0.1:5175/cleo) for the Cleo Platform (`cleo-platform.html`), or [http://127.0.0.1:5175/app](http://127.0.0.1:5175/app) for operations (`index.html`). After editing `index.html`, `cleo-edge.html`, `cleo-platform.html`, or `admin/index.html`, run `node tools/update-security.js` to refresh the CSP script hashes in `.htaccess` and the cache version in `sw.js`. Node 18 or later; no frontend package installation is required. The official Supabase SDK is already vendored locally. The server answers on this machine only; `HOST=0.0.0.0` permits local-network access, but authenticated deployments outside localhost require HTTPS and their own exact callback allowlist. It never serves dotfiles such as `.env`.
 
 ### Data sources
 
@@ -51,7 +55,7 @@ Build settings come from `Frontend/.env` (copy `.env.example`) or the environmen
 - `CLEO_DEMO`: `on` (default) or `off`. `off` leaves the sample business out of `index.html` entirely; use it for production.
 - `CLEO_SUPABASE_URL`, `CLEO_SUPABASE_PUBLISHABLE_KEY`: the project origin and its publishable (or legacy anon) key. Both are public by design; the build refuses a secret or service-role key. A newly copied `.env.example` is deliberately blank; obtain a publishable key from the intended project, never a secret.
 
-The production host should serve `landing.html` as the directory's default document and retain explicit `index.html` for operations. `.htaccess` provides this on Apache. For other hosts, configure the equivalent root-document rule. An early guard in the generated index also redirects bare directory URLs to the landing on static hosts that still default to index. Old `/#/...` app bookmarks, subdirectory deployments and `?offline` / `?online` preview links retain their route and query. The install manifest continues to launch `index.html`. This does not deploy or configure an external host.
+The production host should serve `cleo-edge.html` as the directory's default document (`/` and `/edge`), `cleo-platform.html` at `/cleo`, and retain `index.html` (`/app`) for operations. `.htaccess` provides this on Apache along with 301s from legacy `/landing.html` and `/cleo.html`. For other hosts, configure the equivalent root-document rule. An early guard in `index.html` also redirects bare directory URLs to `cleo-edge.html` on static hosts that still default to `index.html`. Old `/#/...` app bookmarks, subdirectory deployments and `?offline` / `?online` preview links retain their route and query. The install manifest continues to launch `index.html`. This does not deploy or configure an external host.
 
 Run `node source/build.js` to rebuild the app, landing, legal pages and offline cache together. `node source/build-landing.js` rebuilds only the standalone landing plus the offline cache. Both entry pages have separate cache keys, so a visit to the public homepage cannot overwrite the cached app.
 

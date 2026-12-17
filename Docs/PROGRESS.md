@@ -32,7 +32,7 @@ Statuses: NOT_STARTED, IN_PROGRESS, WAITING (hard gate), BLOCKED, DONE
 ## REPOSITORY CONVENTIONS FOR THIS LOOP
 - **`docs/` means `Docs/`.** The repository keeps its documents in `Docs/` (capital D). Windows treats both spellings as one folder and `.htaccess` blocks both, so every `docs/...` path in the superprompt is written to `Docs/...`.
 - **The repository is public.** GitHub Pages serves the repository's files, including `Docs/`. Exploitable security detail (live settings, specific weaknesses with file and line) goes in the git-ignored `Docs/private/` folder. Committed documents refer to those items as `S-n` with a severity and an owning phase.
-- **No build, lint or type-check exists yet.** `index.html` and `landing.html` are built files edited directly; after editing them, run `node tools/update-security.js`. Tests: `supabase/tests` (`npm test`).
+- **No build, lint or type-check exists yet.** `index.html`, `cleo-edge.html`, `cleo-platform.html`, and `admin/index.html` are built files edited directly; after editing them, run `node tools/update-security.js`. Tests: `supabase/tests` (`npm test`).
 
 ## CURRENT PHASE CHECKLIST (Phase 2 — Frontend)
 Skills: Impeccable (critique, audit; then distill, quieter, typeset, layout, animate, polish, harden), Taste Skill `design-taste-frontend`, Emil Kowalski `apple-design`, `animate`, `review-animations` — installed. **Not installed:** UI/UX Pro Max (`/ui-ux-pro-max`), Emil `choreograph` and `animation-performance`; continuing without them (superprompt Phase 2 allows this).
@@ -81,6 +81,7 @@ Phase 1 entries:
 - 2026-11-19 · 1 · **ADR folder** — the architecture (section 12) suggests `docs/adr/NNN-title.md`; the superprompt says `docs/architecture/adr/` — ADRs go in `Docs/architecture/adr/`, numbered from 011 to continue the architecture's 001–010.
 
 ## OWNER DECISIONS
+- 2026-12-18 · **Cleo Ecosystem & Edge Beta (`cleo-overhaul/cleo-edge-beta`):** Rebranded the POS product to **Cleo Edge** (`1.4.2-beta.1`), renamed `landing.html` → `cleo-edge.html` (`/` and `/edge`), added the parent Cleo platform page `cleo-platform.html` (`/cleo`), and defined the upcoming network modules (**Cleo Reach**, **Cleo Flow**, **Cleo Core**, **Cleo Mesh**, and **Cleo Arx** CLI/intelligence layer).
 - 2026-11-20 · **Merge:** "merge it to the main branch at github and main folder in my local." The owner reviewed Phase 2 and had `cleo-overhaul/phase-2-frontend` (stacked on the Phase 1 branch, so the Phase 1 documents come along) fast-forwarded into `main` on GitHub and in the local `main` folder. GitHub Pages, which serves `main`, now shows the new design. Later phases still work on their own branches and merge only on the owner's word.
 - 2026-11-19 · **Priority:** "Prioritize the frontend for now." Phase 1 is paused with the live inventory, the gap analysis and the ADRs still open; Phase 2 (Frontend) starts on `cleo-overhaul/phase-2-frontend`, stacked on the Phase 1 branch. Phase 1 resumes afterwards.
 - 2026-11-19 · **Loop mode:** GATED — stop after every phase for review and merge.
@@ -97,7 +98,7 @@ Phase 1 entries:
 - Phase 1: none. Documentation only; review and merge the branch when ready.
 - Phase 2 (when the site moves to Hostinger; the owner does these):
   1. Run `node tools/update-security.js --check` (must say "Up to date").
-  2. Upload the web files to `public_html`: `index.html`, `landing.html`, `404.html`, `.htaccess`, `sw.js`, `manifest.webmanifest`, `sitemap.xml`, `robots.txt`, `admin.html`, `admin/`, `assets/`, `styles/`, `legal/`, `content/`. Not `Docs/`, `supabase/`, `backend/`, `tools/`, `apps/`.
+  2. Upload the web files to `public_html`: `index.html`, `cleo-edge.html`, `cleo-platform.html`, `404.html`, `.htaccess`, `sw.js`, `manifest.webmanifest`, `sitemap.xml`, `robots.txt`, `admin.html`, `admin/`, `assets/`, `styles/`, `legal/`, `content/`. Not `Docs/`, `supabase/`, `backend/`, `tools/`, `apps/`.
   3. Supabase › Authentication › URL Configuration: Site URL `https://cleopos.online/`; add `https://cleopos.online/app**`; keep `https://cleopos.online/index.html**` and the Windows, Android and GitHub Pages entries for now (`Docs/design/CLEAN_URLS.md`).
   4. Check: `curl -sI https://cleopos.online/index.html` answers `301` with `Location: /app`; the other rows of the table in `CLEAN_URLS.md` likewise.
 

@@ -6,7 +6,7 @@ A running log between the two developers on Cleo v1.4: **Claude Code (frontend)*
 
 | Area | Owner | Where it lives |
 | --- | --- | --- |
-| Landing page, app screens, CSS, motion, accessibility | Frontend | `landing.html`; the CSS sections and screen code in `index.html` (`core.css` … `launcher.css`, `core.js`, `owner.js`, `backoffice.js`, `terminal.js`, `launcher.js`) |
+| Landing pages, app screens, CSS, motion, accessibility | Frontend | `cleo-edge.html`, `cleo-platform.html`; the CSS sections and screen code in `index.html` (`core.css` … `launcher.css`, `core.js`, `owner.js`, `backoffice.js`, `terminal.js`, `launcher.js`) |
 | Static files the pages load | Frontend | `assets/`, `legal/`, `content/plans.md`, `sw.js` |
 | Supabase schema, RLS, RPCs, Edge Functions, email templates, tests | Backend | `supabase/` |
 | The real data-source adapter | Backend | the `backend/supabase.js` section of `index.html` (banner `===== backend/supabase.js`) |
@@ -21,13 +21,13 @@ The README describes building from `Frontend/source/` with `node source/build.js
 
 ## Log
 
-### 2026-12-12 · Antigravity (owner brainstorming & release alignment), `cleo-overhaul/cleo-edge-beta`
+### 2026-12-18 · Owner release alignment, `cleo-overhaul/cleo-edge-beta`
 
-**POS branch renamed to Cleo Edge and versioned as Beta (`1.4.2-beta.1`).** Per owner decision on the expanded Cleo business network (**Cleo Edge** POS, **Cleo Reach** CRM, **Cleo Flow** BAS automation, **Cleo Core** ERP, **Cleo Mesh** system integration, and cross-cutting **Cleo Spark** AI), the frontend, manifests, Electron/Android wrappers and GitHub release workflow now identify the POS product as **Cleo Edge** on Beta version **`1.4.2-beta.1`**:
+**POS branch renamed to Cleo Edge (`1.4.2-beta.1`), dedicated Cleo Platform landing added (`/cleo`), and cross-cutting AI CLI named Cleo Arx.** Per owner decision on the expanded Cleo business network (**Cleo Edge** live Beta, plus **Cleo Reach**, **Cleo Flow**, **Cleo Core**, **Cleo Mesh**, and **Cleo Arx** in development), the frontend, manifests, Electron/Android wrappers, and GitHub release workflow now reflect the updated product lineup:
 
-- `#cleo-env` in `index.html` and `admin/index.html` now carries public build metadata (`product`, `version`, `channel`), exposed on `Cleo.env` so BIR supplier metadata, Devices, Live Monitor, About and receipt test pages read one version string (`1.4.2-beta.1`).
-- `landing.html`, `index.html` (Android updater), `apps/desktop/main.js` (`autoUpdater.allowPrerelease = true`), and `apps/android/configure-android.js` (monotonic channel-aware `versionCode` `1040230` > legacy `10401`) now handle SemVer pre-release tags (`v1.4.2-beta.1`, `v1.4.2-beta.2` → `v1.4.2`).
-- **HTML file rename & parent landing page:** Renamed `landing.html` -> `cleo-edge.html` (`/`, `/edge`) and added the dedicated parent **Cleo** platform landing page `cleo-platform.html` (`/cleo`), with `.htaccess`, `tools/serve.js`, `sw.js`, `assets/clean-links.js`, `404.html`, `tools/check-auth-paths.mjs`, and `tools/capture-screens.js` updated in sync (legacy `/landing.html` and `/cleo.html` 301 cleanly). `index.html` stays `index.html` for Electron, Capacitor, and Supabase Auth redirects.
+- `#cleo-env` in `index.html` and `admin/index.html` carries public build metadata (`product`, `version`, `channel`), exposed on `Cleo.env` so BIR supplier metadata, Devices, Live Monitor, About and receipt test pages read one version string (`1.4.2-beta.1`).
+- `cleo-edge.html`, `index.html` (Android updater), `apps/desktop/main.js` (`autoUpdater.allowPrerelease = true`), and `apps/android/configure-android.js` (monotonic channel-aware `versionCode` `1040230` > legacy `10401`) handle SemVer pre-release tags (`v1.4.2-beta.1`, `v1.4.2-beta.2` → `v1.4.2`).
+- **HTML file rename & parent landing page:** Renamed `landing.html` → `cleo-edge.html` (`/`, `/edge`) and added the dedicated parent **Cleo** platform landing page `cleo-platform.html` (`/cleo`), with `.htaccess`, `tools/serve.js`, `sw.js`, `assets/clean-links.js`, `404.html`, `sitemap.xml`, `tools/check-auth-paths.mjs`, and `tools/capture-screens.js` updated in sync (legacy `/landing.html` and `/cleo.html` 301 cleanly). `index.html` stays `index.html` for Electron, Capacitor, and Supabase Auth redirects.
 - **No backend / contract changes:** Supabase URL, publishable key, OAuth/deep-link IDs (`online.cleopos.desktop`, `online.cleopos.app`, `cleopos.online`), database RPCs/tables, download filenames (`Cleo-Setup.exe`, `Cleo.apk`), and legal acceptance version (`privacy 1.0, terms 1.0`) are untouched.
 
 ### 2026-11-19 · Claude Code (overhaul Phase 2), `cleo-overhaul/phase-2-frontend`

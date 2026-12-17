@@ -3,7 +3,7 @@
    Cleo landing screen captures. No packages needed.
 
      node tools/capture-screens.js serve    serve the app for capturing (http://localhost:5176)
-     node tools/capture-screens.js write    put the captures into landing.html (#screen-data)
+     node tools/capture-screens.js write    put the captures into cleo-edge.html (#screen-data)
 
    The landing shows the real Terminal, Owner Dashboard and Back Office as
    DOM captures: each screen's markup at 1440 x 960 in dark mode, with the
@@ -141,7 +141,7 @@ function write() {
   const landing = fs.readFileSync(landingFile, 'utf8');
   const open = '<script id="screen-data" type="application/json">';
   const a = landing.indexOf(open), b = landing.indexOf('</script>', a);
-  if (a < 0 || b < 0) throw new Error('landing.html has no #screen-data block');
+  if (a < 0 || b < 0) throw new Error('cleo-edge.html has no #screen-data block');
   const old = JSON.parse(landing.slice(a + open.length, b));
 
   const shots = {};
@@ -208,7 +208,7 @@ function write() {
   }
   const data = JSON.stringify({ css: prefix + '\n' + css, screens }).replace(/</g, '\\u003c');
   fs.writeFileSync(landingFile, landing.slice(0, a + open.length) + data + landing.slice(b));
-  console.log(`landing.html: #screen-data is now ${Math.round(data.length / 1024)} KB (was ${Math.round((b - a - open.length) / 1024)} KB). Run node tools/update-security.js next.`);
+  console.log(`cleo-edge.html: #screen-data is now ${Math.round(data.length / 1024)} KB (was ${Math.round((b - a - open.length) / 1024)} KB). Run node tools/update-security.js next.`);
 }
 
 const cmd = process.argv[2];

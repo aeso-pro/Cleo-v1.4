@@ -1,14 +1,14 @@
 # Putting Cleo on Hostinger
 
-Cleo is a static site: two pages, a service worker and an `assets` folder. Sign-in and data live in the Supabase project, so nothing is installed on the host.
+Cleo is a static site: landing pages (`cleo-edge.html`, `cleo-platform.html`), the app (`index.html`), a service worker, and static asset folders. Sign-in and data live in the Supabase project, so nothing is installed on the host.
 
 ## What to upload
 
 Upload only these, into `public_html` (the site's root folder):
 
-- `landing.html`, `index.html`, `admin.html` (forwards to `/admin`), `sw.js`, `manifest.webmanifest`
+- `cleo-edge.html`, `cleo-platform.html`, `index.html`, `404.html`, `admin.html` (forwards to `/admin`), `sw.js`, `manifest.webmanifest`, `sitemap.xml`, `robots.txt`
 - `.htaccess` (a hidden file: turn on "show hidden files" in the file manager)
-- the folders `admin` (with its own hidden `.htaccess`), `assets`, `content` and `legal`
+- the folders `admin` (with its own hidden `.htaccess`), `assets`, `styles`, `content` and `legal`
 
 Leave everything else off the server: `Docs`, `backend`, `supabase`, `tools`, the root `.md` files and any `.env` file. `.htaccess` refuses them anyway if they are uploaded by mistake.
 
@@ -29,7 +29,7 @@ node tools/update-security.js
 1. Websites → your domain → **File Manager** → open `public_html`.
 2. Delete the placeholder `default.php` or `index.php` if one is there.
 3. Upload the deploy ZIP, right-click it → **Extract** into `public_html`, then delete the ZIP.
-4. Check that `.htaccess` is in `public_html` next to `landing.html`.
+4. Check that `.htaccess` is in `public_html` next to `cleo-edge.html` and `cleo-platform.html`.
 5. Websites → your domain → **Security → SSL**: make sure the certificate is active.
 6. Open `https://<your domain>/`. The landing page should load; **Sign in** opens `index.html`.
 
