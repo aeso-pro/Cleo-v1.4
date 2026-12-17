@@ -64,8 +64,8 @@ function send(res, status, body, headers = {}) {
 
 // Clean addresses, as .htaccess serves them (Docs/design/DESIGN_GUIDELINES.md §H). Only the website preview
 // turns them on: the Windows app serves the same files with their file names (its sign-in allow list names them).
-const CLEAN = { '/app': '/index.html', '/login': '/index.html', '/signup': '/index.html', '/plans': '/index.html', '/privacy': '/legal/privacy.html', '/terms': '/legal/terms.html' };
-const MOVED = { '/landing.html': '/', '/index.html': '/app', '/admin.html': '/admin/', '/legal/privacy.html': '/privacy', '/legal/terms.html': '/terms' };
+const CLEAN = { '/cleo': '/cleo.html', '/edge': '/landing.html', '/app': '/index.html', '/login': '/index.html', '/signup': '/index.html', '/plans': '/index.html', '/privacy': '/legal/privacy.html', '/terms': '/legal/terms.html' };
+const MOVED = { '/landing.html': '/', '/cleo.html': '/cleo', '/index.html': '/app', '/admin.html': '/admin/', '/legal/privacy.html': '/privacy', '/legal/terms.html': '/terms' };
 
 /** Serve one static file request. `rewrite(html, pathname)` lets a test server adjust a page as it goes out. */
 function serveStatic(req, res, { rewrite = null, headers: extra = {}, cleanUrls = false } = {}) {

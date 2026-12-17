@@ -35,6 +35,8 @@ Options -Indexes -MultiViews
   # (sign-in callbacks keep their code); the browser keeps the #fragment.
   RewriteCond %{THE_REQUEST} \s/+landing\.html[\s?] [NC]
   RewriteRule ^landing\.html$ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+cleo\.html[\s?] [NC]
+  RewriteRule ^cleo\.html$ /cleo [R=301,L]
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
   RewriteRule ^index\.html$ /app [R=301,L]
   RewriteCond %{THE_REQUEST} \s/+admin\.html[\s?] [NC]
@@ -42,8 +44,10 @@ Options -Indexes -MultiViews
   RewriteCond %{THE_REQUEST} \s/+legal/(privacy|terms)\.html[\s?] [NC]
   RewriteRule ^legal/(privacy|terms)\.html$ /$1 [R=301,L]
   # One spelling per page: no trailing slash (relative links in the pages depend on it).
-  RewriteRule ^(app|login|signup|plans|privacy|terms)/$ /$1 [R=301,L,NC]
+  RewriteRule ^(cleo|edge|app|login|signup|plans|privacy|terms)/$ /$1 [R=301,L,NC]
   # The clean addresses serve the files. /login, /signup and /plans open the app on that screen.
+  RewriteRule ^cleo$ cleo.html [L]
+  RewriteRule ^edge$ landing.html [L]
   RewriteRule ^(app|login|signup|plans)$ index.html [L]
   RewriteRule ^(privacy|terms)$ legal/$1.html [L]
 </IfModule>
@@ -77,7 +81,7 @@ Options -Indexes -MultiViews
   # script-src lists the fingerprint of each inline script the pages contain, so injected markup
   # cannot run. After ANY edit to index.html or landing.html, run:  node tools/update-security.js
   # (it rewrites this line). A page that shows blank with a policy error in the console needs that.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-0hxYDxLxGI7JOzLDFgK89Dz9pCzJFIngVM0ZTN8PQYU=' 'sha256-0tMX6J1cQz0uXkMwMLRujzAH1stXuljAcDnmuMllDSc=' 'sha256-2qHDW24pibUG6x0Zyp2g0ygtjpvQa1npdsw/AONoZjs=' 'sha256-4XQ3G9Y/ScpIs8StGRJnXXMiFnhcFdwBGnHz0BPzhOs=' 'sha256-DHNogkMKyaKYt2dSEEjnv3kTvKM+J0i4d9EymcE0X14=' 'sha256-IH9kMbi2O/IzT4CmL6YHGetdULNpaq+Ps9+JSw1KCmQ=' 'sha256-f2xdKiuOPga8+TY7sFKR1FQ6IGxgfGezYcQII2FAQIw=' 'sha256-n/rIluhrGHtePSKhrXSA/e+19fr7LUFzC285SaJhwQU=' 'sha256-n0Wj9FLdTRqZM/YbIr0uaumu0SW3+/IGaJjUk3nA8Hc=' 'sha256-xcdZGFiRg++qsk1H5HgizqsHIgX70XFFmlx9wsX6qxw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://ntbkbvlsgymupjdpuvob.supabase.co wss://ntbkbvlsgymupjdpuvob.supabase.co https://api.github.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-0hxYDxLxGI7JOzLDFgK89Dz9pCzJFIngVM0ZTN8PQYU=' 'sha256-0tMX6J1cQz0uXkMwMLRujzAH1stXuljAcDnmuMllDSc=' 'sha256-4XQ3G9Y/ScpIs8StGRJnXXMiFnhcFdwBGnHz0BPzhOs=' 'sha256-7aUfdt5mX8x6S89Itf7xR5hAygq4GERi/NXPm+fVjA4=' 'sha256-DHNogkMKyaKYt2dSEEjnv3kTvKM+J0i4d9EymcE0X14=' 'sha256-IH9kMbi2O/IzT4CmL6YHGetdULNpaq+Ps9+JSw1KCmQ=' 'sha256-KEJFN62irtOPAtAXjtQzuy87HVT+RJFgTBi0H2LDTYc=' 'sha256-f2xdKiuOPga8+TY7sFKR1FQ6IGxgfGezYcQII2FAQIw=' 'sha256-n/rIluhrGHtePSKhrXSA/e+19fr7LUFzC285SaJhwQU=' 'sha256-n0Wj9FLdTRqZM/YbIr0uaumu0SW3+/IGaJjUk3nA8Hc=' 'sha256-xcdZGFiRg++qsk1H5HgizqsHIgX70XFFmlx9wsX6qxw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://ntbkbvlsgymupjdpuvob.supabase.co wss://ntbkbvlsgymupjdpuvob.supabase.co https://api.github.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
   Header always unset X-Powered-By
   Header unset X-Powered-By
 </IfModule>
