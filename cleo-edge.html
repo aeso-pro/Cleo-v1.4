@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-page="landing">
+<html lang="en" data-page="landing" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <script>/* Explicit index.html is always the operational app. Directory URLs are the
@@ -43,8 +43,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161618">
+<meta name="theme-color" content="#000000">
 <link rel="preload" href="assets/fonts/HelveticaNeueLight.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/fonts/HelveticaNeueRoman.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/fonts/HelveticaNeueMedium.otf" as="font" type="font/otf" crossorigin>
@@ -696,9 +695,127 @@ main { overflow-x: clip; }
 @media (hover: hover) { .download.soon:hover { background: none; } }
 .soon-tag { flex: none; padding: 5px 11px; border-radius: var(--radius-pill); background: var(--fill); color: var(--label-2); font: 500 .75rem / 1 var(--font); letter-spacing: .01em; }
 .download-grid.reveal.in .download.soon { transition-delay: 180ms; }
+
+/* ================= v10: Platform Design Philosophy Synthesis (Pure Void Obsidian, Zero Blue, Pass-Through Liquid Glass, 3D Holograms) ================= */
+:root[data-page="landing"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-elevated: #0d0c0c;
+  --bg-raised: #161515;
+  --label: #f7f5f4;
+  --label-2: #a39e9c;
+  --label-3: #6b6665;
+  --separator: rgb(255 255 255 / .14);
+  --line: rgb(255 255 255 / .14);
+  --fill: rgb(255 255 255 / .055);
+  --fill-strong: rgb(255 255 255 / .11);
+  --accent: #d40000;
+  --accent-hover: #ea1515;
+  --accent-text: #ff5b52;
+  --accent-fill: rgb(212 0 0 / .16);
+  --accent-orange: #ff7e24;
+  --accent-yellow: #ffce44;
+  --accent-violet: #ce4ce0;
+  --glass-tint: rgb(24 22 22 / .22);
+  --glass-tint-thick: rgb(18 16 16 / .32);
+  --glass-rim-light: rgb(255 255 255 / .46);
+  --glass-rim-catch: rgb(255 255 255 / .18);
+  --glass-edge: rgb(255 255 255 / .16);
+  --glass-depth: rgb(0 0 0 / .36);
+  --glass-label: #f7f5f4;
+  --glass-label-2: #a39e9c;
+  --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / .11), rgb(255 255 255 / .02) 48%, rgb(255 255 255 / .04) 100%);
+}
+html, body { background: #000000; color: var(--label); }
+
+/* Zero-blue payment mix bars (Crimson / Orange / Yellow / Warm Violet) */
+.c-cash { --c: #ff3b30; }
+.c-wallet { --c: #ff7e24; }
+.c-card { --c: #ffce44; }
+.c-acct { --c: #ce4ce0; }
+
+/* True crystal-clear pass-through Liquid Glass on navbar, buttons & draggable lenses */
+.nav-bar.glass {
+  background: var(--glass-sheen), rgb(24 22 22 / .22) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(185%) brightness(1.12) !important;
+  backdrop-filter: blur(10px) saturate(185%) brightness(1.12) var(--refract,) !important;
+}
+.mobile-nav.glass-thick {
+  background: var(--glass-sheen), rgb(18 16 16 / .36) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%) brightness(1.08) !important;
+  backdrop-filter: blur(14px) saturate(180%) brightness(1.08) !important;
+}
+.lens {
+  background: radial-gradient(120% 90% at 28% 18%, rgb(255 255 255 / .16), rgb(255 255 255 / .02) 45%, transparent 72%), rgb(255 255 255 / .02) !important;
+  -webkit-backdrop-filter: blur(0.6px) saturate(175%) contrast(1.06) brightness(1.08) !important;
+  backdrop-filter: blur(0.6px) saturate(175%) contrast(1.06) brightness(1.08) var(--refract,) !important;
+}
+.lens::before {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .26), inset 1.5px 1.5px 0 0 rgb(255 255 255 / .52), inset -1.5px -1.5px 0 0 rgb(255 255 255 / .18) !important;
+}
+
+/* Minimalist Holographic Loading Screen (No Loading Bar) */
+.cleo-loader {
+  position: fixed; inset: 0; z-index: 200;
+  background: #000000;
+  display: grid; place-items: center;
+  transition: opacity 360ms var(--ease-out), transform 360ms var(--ease-out), visibility 360ms;
+}
+.cleo-loader.is-done { opacity: 0; transform: scale(1.03); visibility: hidden; pointer-events: none; }
+.loader-core { display: grid; justify-items: center; gap: 20px; width: min(260px, 80vw); }
+.loader-stage { width: 128px; height: 156px; position: relative; }
+.loader-stage canvas { width: 100%; height: 100%; display: block; }
+.loader-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--label); }
+.loader-brand .word {
+  display: block; height: 15px; aspect-ratio: 1890 / 746; background: currentColor;
+  -webkit-mask: url("assets/brand/cleo-wordmark.svg") center / contain no-repeat;
+  mask: url("assets/brand/cleo-wordmark.svg") center / contain no-repeat;
+}
+.loader-brand .b-sub { font: 500 0.95rem / 1 var(--font); color: var(--label-2); letter-spacing: -0.015em; }
+.loader-meta { display: inline-flex; align-items: center; gap: 10px; font: 500 0.6875rem / 1.4 var(--mono); letter-spacing: 0.12em; color: var(--label-3); }
+
+/* Hairline obsidian discipline on cards, figures, counter, console, pricing */
+.figs { background: rgb(16 14 14 / .52); }
+.counter, .console, .price-card, .free-plan, .enterprise, .download-grid { background: #0d0c0c; }
+.price-card.featured { background: #120e0e; box-shadow: 0 0 0 1.5px var(--accent), 0 30px 60px -36px rgb(0 0 0 / .6); }
+
+/* Closing Sanctuary: Animated Stippled Signal Field + Big Round 3D Metaball Cleo Emblem Hologram */
+.gridzone {
+  background:
+    radial-gradient(50% 42% at 92% 96%, rgb(128 8 18 / .28), transparent 72%),
+    radial-gradient(46% 38% at 10% 84%, rgb(206 76 222 / .14), transparent 72%),
+    radial-gradient(56% 36% at 50% 24%, rgb(212 0 0 / .11), transparent 72%),
+    #000000 !important;
+}
+.gridzone::before {
+  content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; z-index: 2;
+  width: min(1240px, 94vw); height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--line) 16%, var(--line) 84%, transparent);
+}
+.gridzone > .closing-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+.gridzone .closing, .gridzone .footer { position: relative; z-index: 1; }
+.gridzone .closing-slot {
+  width: clamp(300px, 36vw, 440px) !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1.12;
+  margin: 0 auto 28px !important;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.gridzone .closing-slot:active { cursor: grabbing; }
+.gridzone .closing-slot canvas { width: 100%; height: 100%; display: block; }
+.gridzone .closing h2 .crimson-word { color: #ff3b30; }
 </style>
 </head>
 <body>
+<!-- Holographic Cleo Edge Loading Screen (No Loading Bar) -->
+<div class="cleo-loader" id="cleo-loader" role="status" aria-label="Loading Cleo Edge">
+ <div class="loader-core">
+  <div class="loader-stage"><canvas id="loader-canvas" aria-hidden="true"></canvas></div>
+  <div class="loader-brand"><span class="word" aria-hidden="true"></span><span class="b-sub">Edge</span></div>
+  <div class="loader-meta"><span>CLEO EDGE</span><span aria-hidden="true">·</span><span class="num" id="loader-pct">00%</span></div>
+ </div>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav-wrap">
  <div class="nav-bar glass">
@@ -729,11 +846,11 @@ main { overflow-x: clip; }
   <div class="scene-wrap" data-lens-stage>
    <div class="scene" data-scene>
     <figure class="shot back">
-     <picture><source media="(prefers-color-scheme: dark)" srcset="assets/landing/owner-dark.jpg"><img src="assets/landing/owner-light.jpg" alt="The Cleo Owner Dashboard: net sales, revenue and profit, payment mix" width="1440" height="900" fetchpriority="high"></picture>
+     <img src="assets/landing/owner-dark.jpg" alt="The Cleo Owner Dashboard: net sales, revenue and profit, payment mix" width="1440" height="900" fetchpriority="high">
      <button class="screen-open" data-enlarge="owner" aria-label="View the Owner Dashboard larger"></button>
     </figure>
     <figure class="shot front">
-     <picture><source media="(prefers-color-scheme: dark)" srcset="assets/landing/terminal-dark.jpg"><img src="assets/landing/terminal-light.jpg" alt="The Cleo Terminal with a café order and the Charge button" width="1312" height="820" fetchpriority="high"></picture>
+     <img src="assets/landing/terminal-dark.jpg" alt="The Cleo Terminal with a café order and the Charge button" width="1312" height="820" fetchpriority="high">
      <button class="screen-open" data-enlarge="terminal" aria-label="View the Terminal larger"></button>
     </figure>
    </div>
@@ -793,7 +910,7 @@ main { overflow-x: clip; }
    </div>
    <div class="ws-shot reveal">
     <figure class="shot">
-     <picture><source media="(prefers-color-scheme: dark)" srcset="assets/landing/terminal-dark.jpg"><img src="assets/landing/terminal-light.jpg" alt="The Cleo Terminal sell screen with an open order" width="1312" height="820" decoding="async"></picture>
+     <img src="assets/landing/terminal-dark.jpg" alt="The Cleo Terminal sell screen with an open order" width="1312" height="820" decoding="async">
      <button class="screen-open" data-enlarge="terminal" aria-label="View the Terminal larger"></button>
     </figure>
     <div class="float receipt-card" aria-label="A sample sales invoice for order A-0213, total ₱715.00">
@@ -831,7 +948,7 @@ main { overflow-x: clip; }
    </div>
    <div class="ws-shot right reveal">
     <figure class="shot">
-     <picture><source media="(prefers-color-scheme: dark)" srcset="assets/landing/owner-dark.jpg"><img src="assets/landing/owner-light.jpg" alt="The Cleo Owner Dashboard" width="1440" height="900" decoding="async"></picture>
+     <img src="assets/landing/owner-dark.jpg" alt="The Cleo Owner Dashboard" width="1440" height="900" decoding="async">
      <button class="screen-open" data-enlarge="owner" aria-label="View the Owner Dashboard larger"></button>
     </figure>
     <div class="float mix-card" role="group" aria-label="Payment mix today, sample data">
@@ -862,7 +979,7 @@ main { overflow-x: clip; }
    </div>
    <div class="ws-shot reveal">
     <figure class="shot">
-     <picture><source media="(prefers-color-scheme: dark)" srcset="assets/landing/backoffice-dark.jpg"><img src="assets/landing/backoffice-light.jpg" alt="The Cleo Back Office overview" width="1440" height="900" decoding="async"></picture>
+     <img src="assets/landing/backoffice-dark.jpg" alt="The Cleo Back Office overview" width="1440" height="900" decoding="async">
      <button class="screen-open" data-enlarge="backoffice" aria-label="View the Back Office larger"></button>
     </figure>
     <div class="float transfer-card" role="group" aria-label="A stock transfer waiting for approval, sample data">
@@ -965,11 +1082,14 @@ main { overflow-x: clip; }
  </section>
 
  </main>
-<div class="gridzone" data-grid>
+<div class="gridzone" id="edge-closing-zone">
+ <canvas class="closing-bg" id="edge-closing-bg" aria-hidden="true"></canvas>
  <section class="closing wrap" aria-labelledby="closing-title">
-  <div class="closing-slot" data-mark-slot aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 980.27 1330.77' width='980.27' height='1330.77'%3E%3Cpath fill='%23d40000' d='M697.19 488.06A179.45 179.45 0 1 0 697.19 842.72A245.48 245.48 0 1 1 489.31 1085.36A179.45 179.45 0 0 0 282.68 908.03A245.48 245.48 0 1 1 282.68 422.74A179.45 179.45 0 0 0 489.31 245.42A245.48 245.48 0 1 1 697.19 488.06Z'/%3E%3C/svg%3E" alt="" width="192" height="260" loading="lazy"></div>
-  <h2 id="closing-title">Here’s to what<br>you’re building.</h2>
-  <p>Let Cleo take care of the counter.</p>
+  <div class="closing-slot" id="edge-emblem-wrap" title="Drag to orbit in 3D or click to pulse">
+   <canvas id="edge-emblem-3d" role="img" aria-label="Interactive 3D rounded hologram of the Cleo emblem"></canvas>
+  </div>
+  <h2 id="closing-title">Here’s to what<br>you’re <span class="crimson-word">building.</span></h2>
+  <p>Let Cleo Edge take care of the counter.</p>
   <a class="btn red" href="signup">Make it yours<i class="ci ci-arrow-up-right" aria-hidden="true"></i></a>
  </section>
 <footer class="footer">
@@ -988,7 +1108,7 @@ main { overflow-x: clip; }
 
 <dialog class="screen-dialog" id="screen-dialog" aria-labelledby="screen-dialog-title">
  <div class="screen-dialog-bar"><div><h3 id="screen-dialog-title">Cleo Terminal</h3><p>The real app · sample data</p></div><button class="icon-btn" id="screen-close" aria-label="Close"><i class="ci ci-x" aria-hidden="true"></i></button></div>
- <div class="screen-dialog-body"><picture id="screen-picture"><source media="(prefers-color-scheme: dark)" srcset="assets/landing/terminal-dark.jpg"><img src="assets/landing/terminal-light.jpg" alt="The Cleo Terminal sell screen" width="1312" height="820"></picture></div>
+ <div class="screen-dialog-body"><picture id="screen-picture"><img src="assets/landing/terminal-dark.jpg" alt="The Cleo Terminal sell screen" width="1312" height="820"></picture></div>
 </dialog>
 
 <dialog class="comparison-dialog" id="comparison-dialog" aria-labelledby="comparison-title" aria-describedby="comparison-description">
@@ -1308,8 +1428,7 @@ main { overflow-x: clip; }
  $$('[data-enlarge]').forEach((b) => b.addEventListener('click', () => {
   const [title, file, alt] = SCREENS[b.dataset.enlarge] || SCREENS.terminal;
   $('#screen-dialog-title').textContent = title;
-  pic.querySelector('source').srcset = `assets/landing/${file}-dark.jpg`;
-  const img = pic.querySelector('img'); img.src = `assets/landing/${file}-light.jpg`; img.alt = alt;
+  const img = pic.querySelector('img'); img.src = `assets/landing/${file}-dark.jpg`; img.alt = alt;
   dlg.showModal();
  }));
  $('#screen-close').addEventListener('click', () => dlg.close());
@@ -1365,234 +1484,187 @@ main { overflow-x: clip; }
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true }); move();
  }
 
- /* ---------- the last page: the original lit box grid ----------
-    Ported from the original landing (Docs/design/GRIDBOX_REMOVAL.md keeps the history): 18px rounded boxes
-    lit by four drifting lights in the ambient colours, a shimmer per box, a breathing unlit grid, a pointer
-    light, organic ripples on a tap, the Cleo mark lit box by box when the closing arrives, and a three-strand
-    wave through the footer. The field fades in from the top of the closing. Drawn about 30 fps, only while
-    the zone is on screen; one still frame under reduced motion. */
- const zone = $('[data-grid]');
- if (!zone || matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
- const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d'); if (!ctx) return;
- canvas.className = 'grid-bg'; canvas.setAttribute('aria-hidden', 'true'); zone.prepend(canvas);
- const fine = matchMedia('(hover: hover) and (pointer: fine)'), scheme = matchMedia('(prefers-color-scheme: dark)');
- const clamp = (n, a, b) => Math.max(a, Math.min(b, n)), smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
- const CELL = 18, GAP = 5, RAD = 3.5;
+ /* ---------- Cleo Edge v10: Platform Design Philosophy Visual Engine ----------
+    Bar-free 3D Holographic Loading Screen + Animated Stippled Signal Sanctuary (Closing + Footer)
+    + Big Smooth Round Edgeless 3D Metaball Cleo Emblem Hologram (Zero Blue Palette). */
+ const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+ const lerp = (a, b, t) => a + (b - a) * t;
+ const TAU = Math.PI * 2;
+ function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+   a |= 0; a = (a + 0x6D2B79F5) | 0;
+   let t = Math.imul(a ^ (a >>> 15), 1 | a);
+   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+ }
+ const CLEO_RAMP = [
+  [218, 18, 22], [255, 59, 48], [255, 126, 36],
+  [255, 206, 68], [206, 76, 222], [240, 148, 236]
+ ];
+ function sampleCleo(t) {
+  const u = clamp(t, 0, 1) * (CLEO_RAMP.length - 1);
+  const i = Math.min(CLEO_RAMP.length - 2, Math.floor(u));
+  const f = u - i, a = CLEO_RAMP[i], b = CLEO_RAMP[i + 1];
+  return [Math.round(a[0] + (b[0] - a[0]) * f), Math.round(a[1] + (b[1] - a[1]) * f), Math.round(a[2] + (b[2] - a[2]) * f)];
+ }
 
- /* ripples: organic wavefronts (the app's Ripple) */
- const Ripple = (() => {
-  const TAU = Math.PI * 2, BINS = 96, rnd = Math.random;
-  const one = (x, y, t0, speed, life, band, k) => ({
-   x, y, t0, speed: speed * (.82 + rnd() * .36), life, band, k,
-   harm: [2, 3, 4, 6].map((n, i) => [n, (.05 + rnd() * .1) / (1 + i * .45), rnd() * TAU, (rnd() - .5) * 2.4]),
-   dir: rnd() * TAU, skew: .06 + rnd() * .2, lobes: 2 + Math.floor(rnd() * 3), lp: [rnd() * TAU, rnd() * TAU],
-   echo: .48 + rnd() * .2, sh: new Float32Array(BINS), pa: new Float32Array(BINS),
-  });
-  function make(x, y, t0, { speed = 620, life = 1.9, band = 20, splash = true } = {}) {
-   const out = [one(x, y, t0, speed, life, band, 1)];
-   if (splash && rnd() < .75) for (let i = 0, n = 1 + Math.floor(rnd() * 3); i < n; i++) {
-    const a = rnd() * TAU, d = band * (2.5 + rnd() * 5);
-    out.push(one(x + Math.cos(a) * d, y + Math.sin(a) * d, t0 + .1 + rnd() * .35, speed * (.4 + rnd() * .3), life * (.5 + rnd() * .2), band * .7, .5 + rnd() * .25));
+ /* 1. Bar-Free Holographic Loading Screen */
+ (() => {
+  const loader = $('#cleo-loader'), c = $('#loader-canvas'), pctEl = $('#loader-pct');
+  if (!loader || !c) return;
+  const dismiss = () => { loader.classList.add('is-done'); setTimeout(() => { loader.hidden = true; }, 560); };
+  if (still) { if (pctEl) pctEl.textContent = '100%'; dismiss(); return; }
+  const ctx = c.getContext('2d');
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const W = 128, H = 156;
+  c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const rand = mulberry32(9902);
+  const lobes = [{ cx: .22, cy: -.56, r: .34 }, { cx: -.34, cy: 0, r: .36 }, { cx: .22, cy: .56, r: .34 }];
+  const dots = [];
+  for (let i = 0; i < 620; i++) {
+   const L = lobes[i % 3], u = rand(), v = rand(), th = u * TAU, ph = Math.acos(2 * v - 1), rad = L.r * (.62 + rand() * .38);
+   const tx = L.cx + Math.sin(ph) * Math.cos(th) * rad, ty = L.cy + Math.cos(ph) * rad, tz = Math.sin(ph) * Math.sin(th) * rad * .65;
+   const [r, g, b] = sampleCleo((ty + .9) / 1.8);
+   dots.push({ sx: (rand() - .5) * 3.2, sy: (rand() - .5) * 3.2, sz: (rand() - .5) * 2.4, tx, ty, tz, r, g, b, szDot: rand() < .55 ? 1.8 : 1.3 });
+  }
+  const minDuration = 620; let start = null, fontsReady = false, done = false;
+  const finish = () => { if (done) return; done = true; if (pctEl) pctEl.textContent = '100%'; setTimeout(dismiss, 60); };
+  (document.fonts?.ready || Promise.resolve()).then(() => { fontsReady = true; });
+  setTimeout(() => { fontsReady = true; }, 640);
+  setTimeout(finish, 760);
+  function frame(now) {
+   if (done) return;
+   if (start === null) start = now;
+   const elapsed = Math.max(0, now - start), raw = clamp(elapsed / minDuration, 0, 1), ease = 1 - Math.pow(1 - raw, 3);
+   if (pctEl) pctEl.textContent = String(Math.min(100, Math.round((fontsReady ? ease : ease * .94) * 100))).padStart(2, '0') + '%';
+   ctx.clearRect(0, 0, W, H);
+   const rot = (1 - ease) * -.55 + Math.sin(elapsed * .003) * .16, cy = Math.cos(rot), sy = Math.sin(rot);
+   for (let i = 0; i < dots.length; i++) {
+    const d = dots[i], x0 = lerp(d.sx, d.tx, ease), y0 = lerp(d.sy, d.ty, ease), z0 = lerp(d.sz, d.tz, ease);
+    const x1 = x0 * cy - z0 * sy, z1 = x0 * sy + z0 * cy, p = 2.6 / (2.6 - z1);
+    ctx.fillStyle = `rgba(${d.r},${d.g},${d.b},${clamp((z1 + 1.1) / 1.8, .35, 1).toFixed(2)})`;
+    ctx.fillRect(W * .5 + x1 * 56 * p, H * .5 + y0 * 56 * p, d.szDot, d.szDot);
    }
-   return out;
+   if (raw >= 1 && fontsReady) { finish(); return; }
+   requestAnimationFrame(frame);
   }
-  function prepare(r, t) {
-   const age = t - r.t0; r.age = age;
-   if (age <= 0 || age >= r.life) return false;
-   let hi = 0, lo = 9;
-   for (let b = 0; b < BINS; b++) {
-    const th = (b / BINS) * TAU - Math.PI;
-    let s = 1 + r.skew * Math.cos(th - r.dir);
-    for (const [n, a, p, w] of r.harm) s += a * Math.sin(n * th + p + w * age);
-    r.sh[b] = s; if (s > hi) hi = s; if (s < lo) lo = s;
-    r.pa[b] = .3 + .7 * (.5 + .5 * Math.sin(r.lobes * th + r.lp[0] + age * 1.4)) * (.6 + .4 * Math.sin((r.lobes + 3) * th + r.lp[1] - age * .9));
-   }
-   r.reach = r.speed * age; r.sig = r.band * (1 + age * .35); r.fade = (1 - age / r.life) ** 1.5 * r.k;
-   r.max = r.reach * hi + r.sig * 3; r.min = Math.max(0, r.reach * lo * Math.min(r.echo, .45) - r.sig * 3);
-   return true;
-  }
-  function at(r, dx, dy, ph = 0) {
-   let dist = Math.hypot(dx, dy);
-   if (dist > r.max || dist < r.min) return 0;
-   dist += Math.sin(ph * 3.7) * r.band * .35;
-   const f = ((Math.atan2(dy, dx) + Math.PI) / TAU) * BINS, i0 = Math.floor(f) % BINS, i1 = (i0 + 1) % BINS, u = f - Math.floor(f);
-   const R = r.reach * (r.sh[i0] + (r.sh[i1] - r.sh[i0]) * u), pa = r.pa[i0] + (r.pa[i1] - r.pa[i0]) * u, s2 = 2 * r.sig * r.sig;
-   let v = Math.exp(-((dist - R) ** 2) / s2) + .38 * Math.exp(-((dist - R * r.echo) ** 2) / (s2 * .7));
-   if (dist < R && dist > R * .45) v += .32 * (.5 + .5 * Math.sin(ph * 5.3 + r.age * 21)) ** 6 * ((dist - R * .45) / (R * .55));
-   return Math.min(1, v * pa * r.fade);
-  }
-  return { make, prepare, at };
+  requestAnimationFrame(frame);
  })();
 
- /* colours: the original ambient set; the unlit grid takes the label colour, so it works in both themes */
- const probe = document.createElement('i');
- const rgba = (v) => { probe.style.color = ''; probe.style.color = v; if (!probe.isConnected) zone.appendChild(probe); const m = getComputedStyle(probe).color.match(/[\d.]+/g) || [0, 0, 0, 0]; return [+m[0], +m[1], +m[2], m[3] == null ? 1 : +m[3]]; };
- let colours = [], ghostRGB = [255, 255, 255], accent = [212, 0, 0, 1], hot = [255, 106, 82, 1], haze = .34, dark = true;
- function readColours() {
-  const s = getComputedStyle(zone), get = (n, d) => s.getPropertyValue(n).trim() || d;
-  colours = [1, 2, 3, 4].map((i) => rgba(get(`--amb-${i}`, 'transparent')));
-  ghostRGB = rgba(get('--grid-ghost', '#fff')); accent = rgba(get('--grid-accent', '#d40000')); hot = rgba(get('--grid-hot', '#ff6a52'));
-  haze = parseFloat(get('--grid-haze', '.34')) || .34; probe.remove();
-  dark = ghostRGB[0] + ghostRGB[1] + ghostRGB[2] > 380;
- }
- // [light gain, brightest box, unlit grid]: the original's closing levels
- const LEVELS = { dark: [.4, .3, .03], light: [.42, .3, .05] };
- // [colour, centre x, sway x, period x (s), centre y, sway y, period y (s), radius (share of the long side), strength]
- const LIGHTS = [[0, .16, .16, 23, .22, .12, 29, .44, .95], [1, .84, .14, 31, .86, .12, 37, .48, 1], [2, .70, .20, 19, .3, .16, 26, .30, .9], [3, .38, .22, 34, .92, .10, 24, .42, .85]];
-
- const field = document.createElement('canvas'), fctx = field.getContext('2d'), tile = document.createElement('canvas'), lightPool = [];
- let W = 0, H = 0, S = 1, cols = 0, rows = 0, img = null, direct = null, phase = null, pattern = null, fadeEnd = 1, foot = null;
- function size() {
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  S = Math.max(1, Math.round(CELL * dpr) / CELL);
-  W = zone.clientWidth; H = zone.clientHeight; cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL);
-  if (!cols || !rows) { img = null; return; }   // not laid out yet (a background tab); the ResizeObserver sizes it later
-  canvas.width = Math.round(cols * CELL * S); canvas.height = Math.round(rows * CELL * S);
-  canvas.style.width = cols * CELL + 'px'; canvas.style.height = rows * CELL + 'px';
-  field.width = cols; field.height = rows; img = fctx.createImageData(cols, rows); direct = new Float32Array(cols * rows);
-  phase = Float32Array.from({ length: cols * rows }, () => Math.random() * Math.PI * 2);
-  const c = Math.round(CELL * S), g = (GAP / 2) * S, s = c - g * 2, r = RAD * S;
-  tile.width = tile.height = c;
-  const t = tile.getContext('2d'); t.clearRect(0, 0, c, c); t.beginPath();
-  t.moveTo(g + r, g); t.arcTo(g + s, g, g + s, g + s, r); t.arcTo(g + s, g + s, g, g + s, r); t.arcTo(g, g + s, g, g, r); t.arcTo(g, g, g + s, g, r); t.closePath(); t.fillStyle = '#000'; t.fill();
-  pattern = ctx.createPattern(tile, 'repeat');
-  const closing = $('.closing', zone), f = $('.footer', zone);
-  fadeEnd = closing ? closing.offsetTop + closing.offsetHeight * .42 : H * .4;   // the fading gradient: none at the top, full by the headline
-  foot = f ? { y: f.offsetTop, h: f.offsetHeight, w: W } : null;
-  readColours();
- }
-
- /* the Cleo mark, lit box by box */
- const slot = $('.closing-slot', zone);
- const markCols = () => Math.round((innerWidth >= 900 ? 24 : 16) * 980.27 / 1330.77);
- const fit = () => { if (!slot) return; slot.style.setProperty('--mark-w', markCols() * CELL + 'px'); slot.style.setProperty('--mark-h', Math.round(markCols() * 1330.77 / 980.27) * CELL + 'px'); };
- let mark = null;
- const emblem = new Image(); emblem.src = $('link[rel="icon"][type="image/svg+xml"]')?.href || 'assets/brand/cleo-emblem.svg';
- const ready = (emblem.decode ? emblem.decode() : new Promise((r, j) => { emblem.onload = r; emblem.onerror = j; })).then(() => true, () => false);
- function raster(mc) {
-  const mr = Math.round(mc * emblem.naturalHeight / emblem.naturalWidth);
-  const c = document.createElement('canvas'); c.width = mc; c.height = mr;
-  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(emblem, 0, 0, mc, mr);
-  const a = x.getImageData(0, 0, mc, mr).data, cov = new Float32Array(mc * mr);
-  for (let i = 0; i < cov.length; i++) { const v = a[i * 4 + 3] / 255; cov[i] = v < .22 ? 0 : Math.min(1, (v - .22) / .4); }
-  const delays = new Float32Array(mc * mr);
-  for (let j = 0; j < mr; j++) for (let i = 0; i < mc; i++) delays[j * mc + i] = Math.hypot((i + .5) / mc - .5, (j + .5) / mr - .5) * .85 + Math.random() * .16;
-  return { mc, mr, cov, delays };
- }
- const slotCentre = () => { let x = 0, y = 0, e = slot; while (e && e !== zone) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x + slot.offsetWidth / 2, y + slot.offsetHeight / 2]; };
-
- /* frame */
- const ripples = [], pointer = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4, a: 0, seen: 0 };
- let motionTime = 40, visible = false, raf = 0, last = 0;
- function render(t, now) {
-  if (!img) return;
-  direct.fill(0);
-  const plot = (x, y, v) => { const c = (x / CELL) | 0, r = (y / CELL) | 0; if (c < 0 || c >= cols || r < 0 || r >= rows) return; const i = r * cols + c; if (v > direct[i]) direct[i] = v; };
-  const extra = [];
-  // the mark
-  if (mark) {
-   const s = now / 1000, [cx, cy] = slotCentre(), { mc, mr, cov, delays } = mark.r;
-   const c0 = Math.round(cx / CELL - mc / 2), r0 = Math.round(cy / CELL - mr / 2); let sum = 0;
-   for (let j = 0; j < mr; j++) for (let i = 0; i < mc; i++) {
-    const k = j * mc + i, c = cov[k]; if (!c) continue;
-    let v;
-    if (still) v = mark.hold;
-    else { const since = s - mark.born - delays[k]; if (since <= 0) continue; const rise = 1 - (1 - Math.min(1, since / .42)) ** 3; v = rise * (mark.hold + (1 - mark.hold) * Math.exp(-Math.max(0, since - .42) * 2.5)); }
-    v *= c; if (v < .01) continue; sum += v; plot((c0 + i + .5) * CELL, (r0 + j + .5) * CELL, v);
-   }
-   if (sum > 0) extra.push([cx, cy, (Math.max(mc, mr) * CELL * .75) ** 2, accent[0], accent[1], accent[2], Math.min(.85, (sum / (mc * mr)) * 2.4)]);
-  }
-  // the footer's three-strand wave
-  if (foot) {
-   const count = Math.ceil(foot.w / CELL), tau = Math.PI * 2, firstRow = Math.ceil(foot.y / CELL), lastRow = Math.floor((foot.y + foot.h) / CELL) - 1;
-   for (let c = 0; c < count; c++) {
-    const x = (c + .5) * CELL, u = x / foot.w, edge = Math.min(1, u * 9, (1 - u) * 9);
-    for (let band = 0; band < 3; band++) {
-     const ph = u * tau * (1.15 + band * .15) - t * .38 + band * .9;
-     const y = foot.y + foot.h * .5 + (band - 1) * CELL * 1.2 + Math.sin(ph) * CELL * 1.15;
-     const row = y / CELL - .5, base = Math.floor(row), blend = row - base;
-     const pulse = (.5 + .5 * Math.cos(u * tau - t * .6 + band * 1.1)) ** 6, strength = edge * (.13 + .48 * pulse) * (dark ? 1 : .8);
-     for (let off = -1; off <= 2; off++) { const r = base + off; if (r < firstRow || r > lastRow) continue; const dd = Math.abs(off - blend), w = Math.max(0, 1 - dd / 1.6); plot(x, (r + .5) * CELL, strength * w * w); }
+ /* 2. Closing Sanctuary Animated Stippled Signal Background */
+ (() => {
+  const zone = $('#edge-closing-zone'), c = $('#edge-closing-bg');
+  if (!zone || !c || matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+  const ctx = c.getContext('2d'), rand = mulberry32(88422);
+  let W = 0, H = 0, inView = false, pointerX = -999, pointerY = -999;
+  const PULSE_COLS = ['255,59,48', '255,126,36', '255,206,68', '206,76,222'];
+  const pulses = Array.from({ length: 16 }, (_, i) => ({ horiz: i % 2 === 0, lane: rand(), pos: rand(), speed: (.045 + rand() * .065) * (rand() < .5 ? 1 : -1), len: 75 + rand() * 115, col: PULSE_COLS[i % PULSE_COLS.length] }));
+  const COLS = 56, ROWS = 26, gridSeeds = Float32Array.from({ length: COLS * ROWS }, () => rand());
+  const resize = () => { const r = zone.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); W = Math.max(320, Math.round(r.width)); H = Math.max(480, Math.round(r.height)); c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  resize(); new ResizeObserver(resize).observe(zone);
+  new IntersectionObserver((es) => { inView = es[0].isIntersecting; }).observe(zone);
+  zone.addEventListener('pointermove', (e) => { const r = zone.getBoundingClientRect(); pointerX = e.clientX - r.left; pointerY = e.clientY - r.top; }, { passive: true });
+  zone.addEventListener('pointerleave', () => { pointerX = -999; pointerY = -999; });
+  function draw(now) {
+   const t = now * .001; ctx.clearRect(0, 0, W, H);
+   const cell = 64; ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,0.032)'; ctx.beginPath();
+   for (let x = (W % cell) * .5; x < W; x += cell) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+   for (let y = 0; y < H; y += cell) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+   ctx.stroke();
+   const stepX = W / (COLS - 1), stepY = H / (ROWS - 1);
+   for (let r = 0; r < ROWS; r++) {
+    const ny = r / (ROWS - 1);
+    for (let col = 0; col < COLS; col++) {
+     const nx = col / (COLS - 1), seed = gridSeeds[r * COLS + col];
+     const wave = Math.sin(nx * 5.2 + t * .65) * Math.cos(ny * 3.8 - t * .45);
+     const x = col * stepX + (still ? 0 : Math.cos(ny * 4.5 + t * .5) * 6);
+     const y = r * stepY + (still ? 0 : wave * 12);
+     const distP = Math.hypot(x - pointerX, y - pointerY), prox = distP < 160 ? (1 - distP / 160) : 0;
+     const crest = (wave + 1) * .5; if (crest < .28 && prox === 0 && seed > .35) continue;
+     const [dr, dg, db] = sampleCleo(clamp(nx * .85 + seed * .15, 0, 1));
+     const alpha = clamp((crest * .42 + prox * .55) * (.50 + ny * .50), .08, .90);
+     const sz = (crest > .68 || prox > .32) ? (2.0 + prox * 1.1) : 1.5;
+     ctx.fillStyle = `rgba(${dr},${dg},${db},${alpha.toFixed(3)})`; ctx.fillRect(x, y, sz, sz);
     }
    }
-  }
-  const [gain, cap, ghost] = LEVELS[dark ? 'dark' : 'light'], L = Math.max(W, Math.min(H, 1100));
-  const lights = LIGHTS.map(([ci, cx, sx, px, cy, syw, py, rr, k]) => { const c = colours[ci] || [0, 0, 0, 0]; return [(cx + sx * Math.sin((t / px) * Math.PI * 2 + ci)) * W, (cy + syw * Math.cos((t / py) * Math.PI * 2 + ci * 1.7)) * H, (rr * L) ** 2, c[0], c[1], c[2], c[3] * k * (.85 + .15 * Math.sin(t * .35 + ci))]; });
-  if (pointer.a > .01) { const c = colours[2] || [0, 0, 0, 0]; lights.push([pointer.x, pointer.y, 200 ** 2, c[0], c[1], c[2], Math.min(1, c[3] * 2.4) * pointer.a]); }
-  for (const e of extra) lights.push(e);
-  const rings = still ? [] : ripples.filter((r) => Ripple.prepare(r, t));
-  const d = img.data, nl = lights.length, nr = rings.length;
-  for (let l = 0; l < nl; l++) {
-   let pool = lightPool[l];
-   if (!pool || pool.x.length !== cols || pool.y.length !== rows) pool = lightPool[l] = { x: new Float32Array(cols), y: new Float32Array(rows) };
-   const s = lights[l], factor = -2.4 / s[2];
-   for (let c = 0; c < cols; c++) pool.x[c] = Math.exp(((c + .5) * CELL - s[0]) ** 2 * factor) * s[6];
-   for (let r = 0; r < rows; r++) pool.y[r] = Math.exp(((r + .5) * CELL - s[1]) ** 2 * factor);
-  }
-  for (let r = 0, i = 0; r < rows; r++) {
-   const py = (r + .5) * CELL, visibility = smooth(py / fadeEnd);
-   for (let c = 0; c < cols; c++, i++) {
-    const v = direct[i], o = i * 4;
-    if (visibility < .001 && v < .003) { d[o] = d[o + 1] = d[o + 2] = d[o + 3] = 0; continue; }
-    const px = (c + .5) * CELL; let R = 0, G = 0, B = 0, Wt = 0;
-    for (let l = 0; l < nl; l++) { const s = lights[l], w = lightPool[l].x[c] * lightPool[l].y[r]; if (w < .002) continue; R += s[3] * w; G += s[4] * w; B += s[5] * w; Wt += w; }
-    const ph = phase[i], tw = .82 + .18 * Math.sin(t * 1.1 + ph);
-    let cr = Wt ? R / Wt : 0, cg = Wt ? G / Wt : 0, cb = Wt ? B / Wt : 0, lit = Math.min(cap, Wt * tw * gain) * visibility;
-    for (let k = 0; k < nr; k++) {
-     const rg = rings[k], s = Ripple.at(rg, px - rg.x, py - rg.y, ph); if (s < .01) continue;
-     const a = Math.min(.55, s * .5) * Math.max(visibility, .35); if (a < .004) continue;
-     const sum = lit + a; cr = (cr * lit + accent[0] * a) / sum; cg = (cg * lit + accent[1] * a) / sum; cb = (cb * lit + accent[2] * a) / sum; lit = Math.min(.8, sum);
-    }
-    if (v > .003) { const h = clamp((v - .55) / .45, 0, 1), a = v * (.7 + .3 * tw), sum = lit + a; cr = (cr * lit + (accent[0] + (hot[0] - accent[0]) * h) * a) / sum; cg = (cg * lit + (accent[1] + (hot[1] - accent[1]) * h) * a) / sum; cb = (cb * lit + (accent[2] + (hot[2] - accent[2]) * h) * a) / sum; lit = Math.min(.95, sum); }
-    const gh = ghost * (1 + .32 * Math.sin(t * .8 + ph * 1.7)) * visibility, tot = lit + gh || 1e-9;
-    d[o] = (cr * lit + ghostRGB[0] * gh) / tot; d[o + 1] = (cg * lit + ghostRGB[1] * gh) / tot; d[o + 2] = (cb * lit + ghostRGB[2] * gh) / tot; d[o + 3] = Math.min(255, tot * 255);
+   for (const p of pulses) {
+    if (!still) { p.pos += p.speed * .016; if (p.pos > 1.25) p.pos = -.25; if (p.pos < -.25) p.pos = 1.25; }
+    const grad = p.horiz ? ctx.createLinearGradient(p.pos * W - p.len, 0, p.pos * W + p.len, 0) : ctx.createLinearGradient(0, p.pos * H - p.len, 0, p.pos * H + p.len);
+    grad.addColorStop(0, `rgba(${p.col},0)`); grad.addColorStop(.5, `rgba(${p.col},0.42)`); grad.addColorStop(1, `rgba(${p.col},0)`);
+    ctx.strokeStyle = grad; ctx.lineWidth = 1.2; ctx.beginPath();
+    if (p.horiz) { const y = Math.round((p.lane * H) / cell) * cell; ctx.moveTo(p.pos * W - p.len, y); ctx.lineTo(p.pos * W + p.len, y); }
+    else { const x = Math.round((p.lane * W) / cell) * cell + (W % cell) * .5; ctx.moveTo(x, p.pos * H - p.len); ctx.lineTo(x, p.pos * H + p.len); }
+    ctx.stroke();
    }
   }
-  fctx.putImageData(img, 0, 0);
-  const cw = canvas.width, ch = canvas.height;
-  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, cw, ch);
-  ctx.imageSmoothingEnabled = false; ctx.drawImage(field, 0, 0, cols, rows, 0, 0, cw, ch);
-  ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = pattern; ctx.fillRect(0, 0, cw, ch);
-  ctx.globalCompositeOperation = 'destination-over'; ctx.globalAlpha = haze; ctx.imageSmoothingEnabled = true; ctx.drawImage(field, 0, 0, cols, rows, 0, 0, cw, ch);
-  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
- }
- let urgent = true;
- function frame(now) {
-  raf = 0;
-  if (document.hidden || !visible) return;
-  if (!urgent && last && now - last < 30) { raf = requestAnimationFrame(frame); return; }
-  urgent = false;
-  const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
-  if (!still) {
-   const ease = (tau) => 1 - Math.exp(-dt / tau);
-   pointer.x += (pointer.tx - pointer.x) * ease(.12); pointer.y += (pointer.ty - pointer.y) * ease(.12);
-   pointer.a += ((now - pointer.seen < 2000 ? 1 : 0) - pointer.a) * ease(.5);
-   motionTime += dt;
+  const loop = (now) => { if (inView) draw(now); if (!still) requestAnimationFrame(loop); };
+  draw(0); if (!still) requestAnimationFrame(loop);
+ })();
+
+ /* 3. Big Smooth Round Edgeless 3D Metaball Cleo Emblem Hologram (No Ring) */
+ (() => {
+  const wrap = $('#edge-emblem-wrap'), c = $('#edge-emblem-3d');
+  if (!wrap || !c) return;
+  const ctx = c.getContext('2d'), rand = mulberry32(202614);
+  let W = 0, H = 0, inView = false, eImg = null;
+  let rotY = -.28, rotX = .12, velY = .0044, velX = 0, dragging = false, lx = 0, ly = 0, rippleAt = -9999;
+  const BLOBS = [
+   { x: .34, y: -.60, z: 0, s: .105 }, { x: -.38, y: 0, z: 0, s: .116 }, { x: .34, y: .60, z: 0, s: .105 },
+   { x: -.02, y: -.31, z: 0, s: .024 }, { x: -.02, y: .31, z: 0, s: .024 }
+  ];
+  const ISO = 1.38;
+  const fieldVal = (x, y, z) => { let s = 0; for (let i = 0; i < BLOBS.length; i++) { const b = BLOBS[i], dx = x - b.x, dy = y - b.y, dz = z - b.z; s += b.s / (dx * dx + dy * dy + dz * dz + .010); } return s; };
+  const pts = []; let attempts = 0;
+  while (pts.length < 7000 && attempts < 28000) {
+   attempts++; const seed = BLOBS[pts.length % 3 === 0 ? (pts.length % 5) : (pts.length % 3)], u = rand(), v = rand(), th = u * TAU, ph = Math.acos(2 * v - 1);
+   const dx = Math.sin(ph) * Math.cos(th), dy = Math.cos(ph), dz = Math.sin(ph) * Math.sin(th);
+   let lo = .05, hi = .85;
+   if (fieldVal(seed.x + dx * hi, seed.y + dy * hi, seed.z + dz * hi) >= ISO) continue;
+   if (fieldVal(seed.x + dx * lo, seed.y + dy * lo, seed.z + dz * lo) < ISO) continue;
+   for (let step = 0; step < 12; step++) { const mid = (lo + hi) * .5; if (fieldVal(seed.x + dx * mid, seed.y + dy * mid, seed.z + dz * mid) >= ISO) lo = mid; else hi = mid; }
+   const px = seed.x + dx * lo, py = seed.y + dy * lo, pz = seed.z + dz * lo;
+   const [r, g, b] = sampleCleo(clamp((py + .92) * .46 + (px + .55) * .14 + (rand() - .5) * .08, 0, .94));
+   pts.push({ x: px, y: py, z: pz, r, g, b, big: rand() < .52 });
   }
-  for (let k = ripples.length - 1; k >= 0; k--) if (motionTime - ripples[k].t0 > ripples[k].life) ripples.splice(k, 1);
-  render(motionTime, now);
-  if (!still && !raf) raf = requestAnimationFrame(frame);
- }
- const request = () => { urgent = true; if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); };
- const pulse = (x, y) => { if (still) return; ripples.push(...Ripple.make(x, y, motionTime)); if (ripples.length > 18) ripples.splice(0, ripples.length - 18); request(); };
- fit(); size();
- new ResizeObserver(() => { fit(); size(); if (mark && mark.r.mc !== markCols()) mark = { ...mark, r: raster(markCols()) }; request(); }).observe(zone);
- scheme.addEventListener('change', () => { readColours(); request(); });
- new IntersectionObserver(([e]) => { visible = e.isIntersecting; last = 0; request(); }).observe(zone);
- document.addEventListener('visibilitychange', () => { last = 0; request(); });
- zone.addEventListener('pointermove', (e) => { if (still || !fine.matches) return; const b = canvas.getBoundingClientRect(); pointer.tx = e.clientX - b.left; pointer.ty = e.clientY - b.top; pointer.seen = performance.now(); if (pointer.x < -1000) { pointer.x = pointer.tx; pointer.y = pointer.ty; } }, { passive: true });
- // a tap on the open ground sends a ripple through the boxes
- zone.addEventListener('pointerdown', (e) => { if (e.button !== 0 || e.target.closest('a,button,input,label,summary,details,dialog,.glass')) return; const b = canvas.getBoundingClientRect(); pulse(e.clientX - b.left, e.clientY - b.top); });
- // the mark lights when the closing arrives, then a ripple runs out from it
- if (slot) new IntersectionObserver((entries, io) => {
-  if (!entries[0].isIntersecting || mark) return;
-  ready.then((ok) => {
-   if (!ok || mark) return;
-   try { mark = { r: raster(markCols()), born: performance.now() / 1000, hold: .78 }; } catch { return; }
-   zone.classList.add('mark-on'); io.disconnect(); request();
-   setTimeout(() => { const [x, y] = slotCentre(); pulse(x, y); }, 600);
-  });
- }, { threshold: .35 }).observe(slot);
+  const resize = () => { const r = wrap.getBoundingClientRect(); W = Math.max(260, Math.round(r.width)); H = Math.max(280, Math.round(r.height)); c.width = W; c.height = H; eImg = ctx.createImageData(W, H); };
+  resize(); new ResizeObserver(resize).observe(wrap);
+  new IntersectionObserver((es) => { inView = es[0].isIntersecting; }).observe(wrap);
+  wrap.addEventListener('pointerdown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; rippleAt = performance.now(); wrap.setPointerCapture(e.pointerId); });
+  wrap.addEventListener('pointermove', (e) => { if (!dragging) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; rotY += dx * .0085; rotX = clamp(rotX + dy * .0065, -.85, .85); velY = dx * .00055; velX = dy * .00035; });
+  const endD = () => { dragging = false; }; wrap.addEventListener('pointerup', endD); wrap.addEventListener('pointercancel', endD);
+  function draw(now) {
+   if (!eImg || !pts.length) return;
+   const t = now * .001;
+   if (!dragging && !still) { rotY += velY; rotX = clamp(rotX + velX, -.85, .85); velY = lerp(velY, .0044, .03); velX *= .94; }
+   const data = eImg.data; data.fill(0);
+   const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
+   const scale = Math.min(W, H) * .43, cx0 = W * .5, cy0 = H * .5;
+   const scanY = Math.sin(t * 1.15) * 1.1, ripElapsed = (now - rippleAt) * .001, ripActive = ripElapsed >= 0 && ripElapsed < 1.2;
+   for (let i = 0; i < pts.length; i++) {
+    const p = pts[i]; let x0 = p.x, y0 = p.y, z0 = p.z;
+    if (ripActive) { const d = Math.hypot(x0, y0, z0), wave = Math.exp(-Math.pow((d - ripElapsed * 1.6) / .22, 2)) * (1 - ripElapsed / 1.2); x0 *= 1 + wave * .16; y0 *= 1 + wave * .16; z0 *= 1 + wave * .22; }
+    const x1 = x0 * cy - z0 * sy, z1 = x0 * sy + z0 * cy, y2 = y0 * cx - z1 * sx, z2 = y0 * sx + z1 * cx;
+    const persp = 3.2 / (3.2 - z2), ix = (cx0 + x1 * scale * persp) | 0, iy = (cy0 + y2 * scale * persp) | 0;
+    if (ix < 1 || ix >= W - 2 || iy < 1 || iy >= H - 2) continue;
+    const scanBoost = still ? 0 : Math.exp(-Math.pow((y0 - scanY) / .20, 2)) * .42;
+    const depth = clamp((z2 + 1.05) / 1.65, .36, 1), lum = clamp(depth * 1.08 + scanBoost, .28, 1);
+    const rr = (lerp(p.r, 255, scanBoost * .55) * lum) | 0, gg = (lerp(p.g, 224, scanBoost * .45) * lum) | 0, bb = (lerp(p.b, 185, scanBoost * .35) * lum) | 0;
+    const k = (iy * W + ix) * 4;
+    data[k] = data[k] + rr > 255 ? 255 : data[k] + rr; data[k + 1] = data[k + 1] + gg > 255 ? 255 : data[k + 1] + gg; data[k + 2] = data[k + 2] + bb > 255 ? 255 : data[k + 2] + bb; data[k + 3] = 255;
+    if (p.big) {
+     const k1 = k + 4, k2 = k + W * 4, hr = (rr * .78) | 0, hg = (gg * .78) | 0, hb = (bb * .78) | 0;
+     data[k1] = data[k1] + rr > 255 ? 255 : data[k1] + rr; data[k1 + 1] = data[k1 + 1] + gg > 255 ? 255 : data[k1 + 1] + gg; data[k1 + 2] = data[k1 + 2] + bb > 255 ? 255 : data[k1 + 2] + bb; data[k1 + 3] = 255;
+     data[k2] = data[k2] + hr > 255 ? 255 : data[k2] + hr; data[k2 + 1] = data[k2 + 1] + hg > 255 ? 255 : data[k2 + 1] + hg; data[k2 + 2] = data[k2 + 2] + hb > 255 ? 255 : data[k2 + 2] + hb; data[k2 + 3] = 255;
+    }
+   }
+   ctx.putImageData(eImg, 0, 0);
+  }
+  draw(performance.now());
+  const loop = (now) => { if (inView) draw(now); if (!still) requestAnimationFrame(loop); };
+  if (!still) requestAnimationFrame(loop);
+ })();
 })();
 </script>
 <script>
@@ -1737,57 +1809,47 @@ main { overflow-x: clip; }
  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)');
  const scheme = matchMedia('(prefers-color-scheme: dark)');
 
- /* ---------- signal lines ---------- */
+ /* ---------- hero atmospheric stippled point-cloud wave (Platform Philosophy, zero blue) ---------- */
  const host = $('.hero-bg'), canvas = host && $('canvas', host), ctx = canvas?.getContext('2d');
  if (ctx && !matchMedia('(prefers-reduced-transparency: reduce)').matches) {
-  const GAP = 15, STEP = 10;
-  let W = 0, H = 0, dpr = 1, ink = [20, 20, 24], accent = [212, 0, 0], dark = false, visible = true, raf = 0, last = 0, t0 = performance.now();
-  const p = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4, a: 0, seen: -1e4 };
-  const rgb = (v) => { const m = v.match(/[\d.]+/g) || [0, 0, 0]; return [+m[0], +m[1], +m[2]]; };
-  function colours() { const s = getComputedStyle(host); ink = rgb(s.color); dark = ink[0] + ink[1] + ink[2] > 380; accent = dark ? [255, 77, 64] : [212, 0, 0]; }
-  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = host.clientWidth; H = host.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; colours(); }
-  // where the field shows: strongest a little above the middle, fading out to every edge
-  // on a phone the headline fills the width, so the field sits lower, behind the product, and stays fainter
-  const narrow = () => W < 700;
-  const mask = (x, y) => { const nx = (x / W - .5) / (narrow() ? .75 : .62), ny = (y / H - (narrow() ? .8 : .36)) / (narrow() ? .3 : .5); const r = nx * nx + ny * ny; return r >= 1 ? 0 : (1 - r) * (1 - r) * (narrow() ? .7 : 1); };
+  const RAMP = [[218,18,22],[255,59,48],[255,126,36],[255,206,68],[206,76,222],[240,148,236]];
+  const sample = (t) => { const u = Math.max(0, Math.min(1, t)) * (RAMP.length - 1), i = Math.min(RAMP.length - 2, Math.floor(u)), f = u - i, a = RAMP[i], b = RAMP[i + 1]; return [Math.round(a[0] + (b[0] - a[0]) * f), Math.round(a[1] + (b[1] - a[1]) * f), Math.round(a[2] + (b[2] - a[2]) * f)]; };
+  let s = 31415; const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const pts = Array.from({ length: 4200 }, () => {
+   const u = rnd(), v = rnd(), [r, g, b] = sample(Math.max(0, Math.min(1, u * 0.92 + (rnd() - 0.5) * 0.12)));
+   return { u, v, r, g, b, ph: rnd() * Math.PI * 2, big: rnd() < 0.35, a: 0.25 + rnd() * 0.65 };
+  });
+  let W = 0, H = 0, imgData = null, visible = true, raf = 0, px = -999, py = -999;
+  const size = () => { W = Math.max(320, host.clientWidth); H = Math.max(420, host.clientHeight); canvas.width = W; canvas.height = H; canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; imgData = ctx.createImageData(W, H); };
   function draw(now) {
-   const t = still ? 6 : (now - t0) / 1000;
-   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1;
-   const rows = Math.ceil(H / GAP) + 2, band = ((t % 11) / 11) * 1.6 - .3; // the sync pulse sweeps left to right every 11 s
-   for (let r = 0; r < rows; r++) {
-    const y0 = r * GAP - GAP;
-    let px = 0, py = 0, segA = -1, path = [];
-    const flush = (alpha, hot) => {
-     if (path.length < 2 || alpha < .004) { path = path.slice(-1); return; }
-     ctx.beginPath(); ctx.moveTo(path[0][0], path[0][1]); for (let i = 1; i < path.length; i++) ctx.lineTo(path[i][0], path[i][1]);
-     const c = hot > .02 ? accent.map((a, i) => Math.round(ink[i] + (a - ink[i]) * Math.min(1, hot * 1.6))) : ink;
-     ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${alpha.toFixed(3)})`; ctx.stroke(); path = path.slice(-1);
-    };
-    for (let x = -STEP, k = 0; x <= W + STEP; x += STEP, k++) {
-     let y = y0 + Math.sin(x * .006 + r * .32 + t * .35) * 7 + Math.sin(x * .013 - r * .21 - t * .22) * 3.5;
-     if (p.a > .01) { const dx = x - p.x, dy = y - p.y, d2 = dx * dx + dy * dy, f = Math.exp(-d2 / (2 * 90 * 90)) * p.a; y += (dy >= 0 ? 1 : -1) * 26 * f; }
-     path.push([x, y]); px = x; py = y;
-     if (k % 6 === 5) {
-      const m = mask(px, py), u = px / W, hot = still ? 0 : Math.exp(-(((u - band) / .06) ** 2)) * (1 - Math.abs(py / H - (narrow() ? .8 : .36)));
-      flush(m * (dark ? .16 : .1) + hot * m * (dark ? .45 : .2), hot);
-     }
-    }
-    flush(mask(px, py) * (dark ? .16 : .1), 0);
+   if (!imgData) return;
+   const t = still ? 2 : now * .0006, data = imgData.data; data.fill(0);
+   for (let i = 0; i < pts.length; i++) {
+    const pt = pts[i];
+    const wave = Math.sin(pt.u * 6.2 + t) * 42 + Math.cos(pt.v * 5.0 - t * 0.8) * 28;
+    let x = pt.u * W, y = pt.v * H * 0.72 + wave + 24;
+    const dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
+    if (d2 < 16900 && d2 > 1) { const d = Math.sqrt(d2), f = (1 - d / 130) * 18; x += (dx / d) * f; y += (dy / d) * f; }
+    const ix = x | 0, iy = y | 0;
+    if (ix < 1 || ix >= W - 2 || iy < 1 || iy >= H - 2) continue;
+    const edgeFade = Math.sin(pt.u * Math.PI) * Math.max(0, 1 - Math.abs(pt.v - 0.38) * 1.55);
+    if (edgeFade <= 0.04) continue;
+    const lum = Math.min(1, pt.a * edgeFade * 0.85 * (still ? 1 : (0.85 + 0.15 * Math.sin(t * 2 + pt.ph))));
+    const rr = (pt.r * lum) | 0, gg = (pt.g * lum) | 0, bb = (pt.b * lum) | 0, k = (iy * W + ix) * 4;
+    data[k] = data[k] + rr > 255 ? 255 : data[k] + rr; data[k + 1] = data[k + 1] + gg > 255 ? 255 : data[k + 1] + gg; data[k + 2] = data[k + 2] + bb > 255 ? 255 : data[k + 2] + bb; data[k + 3] = 255;
+    if (pt.big) { const k1 = k + 4; data[k1] = data[k1] + rr > 255 ? 255 : data[k1] + rr; data[k1 + 1] = data[k1 + 1] + gg > 255 ? 255 : data[k1 + 1] + gg; data[k1 + 2] = data[k1 + 2] + bb > 255 ? 255 : data[k1 + 2] + bb; data[k1 + 3] = 255; }
    }
+   ctx.putImageData(imgData, 0, 0);
   }
-  const frame = (now) => {
-   raf = 0; if (!visible || document.hidden) return;
-   if (now - last < 32) { raf = requestAnimationFrame(frame); return; } last = now;
-   p.x += (p.tx - p.x) * .14; p.y += (p.ty - p.y) * .14; p.a += ((now - p.seen < 1800 ? 1 : 0) - p.a) * .08;
-   draw(now); if (!still) raf = requestAnimationFrame(frame);
-  };
+  const frame = (now) => { raf = 0; if (!visible || document.hidden) return; draw(now); if (!still) raf = requestAnimationFrame(frame); };
   const kick = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); };
-  size(); new ResizeObserver(() => { size(); if (still) draw(performance.now()); kick(); }).observe(host);
-  scheme.addEventListener('change', () => { colours(); kick(); });
+  size(); draw(performance.now());
+  new ResizeObserver(() => { size(); draw(performance.now()); kick(); }).observe(host);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }).observe(host);
   document.addEventListener('visibilitychange', kick);
   const hero = $('.hero');
-  hero?.addEventListener('pointermove', (e) => { if (still || !fine.matches) return; const b = host.getBoundingClientRect(); p.tx = e.clientX - b.left; p.ty = e.clientY - b.top; if (p.x < -1000) { p.x = p.tx; p.y = p.ty; } p.seen = performance.now(); kick(); }, { passive: true });
+  hero?.addEventListener('pointermove', (e) => { if (still || !fine.matches) return; const b = host.getBoundingClientRect(); px = e.clientX - b.left; py = e.clientY - b.top; }, { passive: true });
+  hero?.addEventListener('pointerleave', () => { px = -999; py = -999; });
   kick();
  }
 

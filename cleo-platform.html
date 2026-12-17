@@ -38,32 +38,32 @@
 <link rel="stylesheet" href="styles/tokens.css">
 <script src="assets/clean-links.js" defer></script>
 <style>
-/* Cleo Platform Landing · Original Cleo Crimson & Obsidian Palette · Stippled Point-Cloud x Liquid Glass */
+/* Cleo Platform Landing · Cleo Crimson, Orange, Yellow & Warm Violet · Zero Blue · True Pass-Through Liquid Glass */
 :root[data-page="platform"] {
   color-scheme: dark;
   --void: #000000;
-  --surface: #0c0c0f;
-  --surface-raised: #141418;
-  --ink: #f5f5f7;
-  --ink-2: #9a9aa2;
-  --ink-3: #63636b;
-  --hairline: rgb(255 255 255 / .13);
-  --hairline-strong: rgb(255 255 255 / .24);
-  --fill-quiet: rgb(255 255 255 / .05);
-  --fill-hover: rgb(255 255 255 / .10);
+  --surface: #0d0c0c;
+  --surface-raised: #161515;
+  --ink: #f7f5f4;
+  --ink-2: #a39e9c;
+  --ink-3: #6b6665;
+  --hairline: rgb(255 255 255 / .14);
+  --hairline-strong: rgb(255 255 255 / .26);
+  --fill-quiet: rgb(255 255 255 / .055);
+  --fill-hover: rgb(255 255 255 / .11);
   --wrap: min(1240px, calc(100% - 2 * var(--gutter)));
   --mono: var(--font-mono);
-  /* Cleo brand palette: Cleo Crimson + Orange + Solar Yellow + Royal Violet on pure obsidian */
+  /* Cleo brand palette: Cleo Crimson + Orange + Solar Yellow + Warm Royal Violet (zero blue) */
   --accent: #d40000;
   --accent-hover: #ea1515;
   --accent-bright: #ff3b30;
   --accent-text: #ff5b52;
   --accent-orange: #ff7e24;
   --accent-yellow: #ffce44;
-  --accent-violet: #a263ff;
+  --accent-violet: #ce4ce0;
   --accent-fill: rgb(212 0 0 / .16);
-  --accent-wine: rgb(122 6 16 / .26);
-  --accent-violet-glow: rgb(138 66 255 / .14);
+  --accent-wine: rgb(128 8 18 / .28);
+  --accent-violet-glow: rgb(206 76 222 / .14);
   --accent-glow: rgb(212 0 0 / .11);
   --live: #34d399;
   --live-fill: rgb(52 211 153 / .13);
@@ -75,19 +75,20 @@
   --t-lede: 400 clamp(1rem, 1.2vw, 1.125rem) / 1.58 var(--font);
   --t-body: 400 0.9375rem / 1.62 var(--font);
   --t-mono: 500 0.6875rem / 1.4 var(--mono);
-  --glass-bg: rgb(24 24 28 / .60);
-  --glass-bg-thick: rgb(18 18 22 / .76);
-  --glass-rim: rgb(255 255 255 / .19);
-  --glass-catch: rgb(255 255 255 / .09);
-  --glass-inner-shadow: rgb(0 0 0 / .45);
-  --btn-shine: rgb(255 255 255 / .24);
+  /* True pass-through Liquid Glass tints (low opacity so content refracts cleanly through) */
+  --glass-bg: rgb(24 22 22 / .22);
+  --glass-bg-thick: rgb(18 16 16 / .32);
+  --glass-rim: rgb(255 255 255 / .28);
+  --glass-catch: rgb(255 255 255 / .13);
+  --glass-inner-shadow: rgb(0 0 0 / .36);
+  --btn-shine: rgb(255 255 255 / .26);
   --btn-shadow: rgb(0 0 0 / .48);
-  --lens-bg: rgb(255 255 255 / .055);
-  --lens-shadow-a: rgb(0 0 0 / .55);
-  --lens-shadow-b: rgb(0 0 0 / .28);
-  --knob-fill: #f5f5f7;
+  --lens-bg: rgb(255 255 255 / .02);
+  --lens-shadow-a: rgb(0 0 0 / .50);
+  --lens-shadow-b: rgb(0 0 0 / .24);
+  --knob-fill: #f7f5f4;
   --knob-shadow: rgb(0 0 0 / .38);
-  --dialog-bg: #111114;
+  --dialog-bg: #121111;
   --dialog-scrim: rgb(0 0 0 / .72);
   --shot-shadow: rgb(0 0 0 / .65);
   --switch-off: rgb(255 255 255 / .18);
@@ -130,23 +131,49 @@ p { text-wrap: pretty; }
 .skip:focus-visible { transform: translateY(0); }
 :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 6px; }
 
-/* ---------- Liquid Glass Surfaces (Dark Obsidian Specular Refraction) ---------- */
+/* ---------- Holographic Loading Screen ---------- */
+.cleo-loader {
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--void);
+  display: grid; place-items: center;
+  transition: opacity 360ms var(--ease-out), transform 360ms var(--ease-out), visibility 360ms;
+}
+.cleo-loader.is-done {
+  opacity: 0; transform: scale(1.03); visibility: hidden; pointer-events: none;
+}
+.loader-core {
+  display: grid; justify-items: center; gap: 22px; width: min(260px, 80vw);
+}
+.loader-stage { width: 128px; height: 156px; position: relative; }
+.loader-stage canvas { width: 100%; height: 100%; display: block; }
+.loader-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.loader-brand .word {
+  display: block; height: 15px; aspect-ratio: 1890 / 746; background: currentColor;
+  -webkit-mask: url("assets/brand/cleo-wordmark.svg") center / contain no-repeat;
+  mask: url("assets/brand/cleo-wordmark.svg") center / contain no-repeat;
+}
+.loader-meta {
+  display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+  font: var(--t-mono); letter-spacing: 0.12em; color: var(--ink-3);
+}
+
+/* ---------- True Pass-Through Liquid Glass Surfaces (Crystal-Clear Specular Refraction) ---------- */
 .lg {
   position: relative;
-  background: linear-gradient(180deg, rgb(255 255 255 / .08), rgb(255 255 255 / .015) 42%, transparent 65%), var(--glass-bg);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
-  backdrop-filter: blur(22px) saturate(170%) var(--refract,);
-  box-shadow: 0 18px 44px -18px var(--btn-shadow), 0 2px 8px -2px rgb(0 0 0 / .4);
+  background: linear-gradient(180deg, rgb(255 255 255 / .11), rgb(255 255 255 / .02) 48%, rgb(255 255 255 / .04) 100%), var(--glass-bg);
+  -webkit-backdrop-filter: blur(10px) saturate(185%) brightness(1.12);
+  backdrop-filter: blur(10px) saturate(185%) brightness(1.12) var(--refract,);
+  box-shadow: 0 18px 44px -18px var(--btn-shadow), 0 2px 8px -2px rgb(0 0 0 / .35);
 }
 .lg::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 1px var(--glass-catch), inset 0 1px 0 0 var(--glass-rim), inset 0 -10px 24px -16px var(--glass-inner-shadow);
+  box-shadow: inset 0 0 0 1px var(--glass-catch), inset 0 1px 0 0 var(--glass-rim), inset 0 -10px 22px -16px var(--glass-inner-shadow);
 }
 .lg-thick {
   position: relative;
-  background: linear-gradient(180deg, rgb(255 255 255 / .07), rgb(255 255 255 / .01) 46%, transparent 70%), var(--glass-bg-thick);
-  -webkit-backdrop-filter: blur(34px) saturate(175%);
-  backdrop-filter: blur(34px) saturate(175%) var(--refract,);
+  background: linear-gradient(180deg, rgb(255 255 255 / .09), rgb(255 255 255 / .015) 45%, rgb(255 255 255 / .03) 100%), var(--glass-bg-thick);
+  -webkit-backdrop-filter: blur(14px) saturate(180%) brightness(1.08);
+  backdrop-filter: blur(14px) saturate(180%) brightness(1.08) var(--refract,);
   box-shadow: 0 28px 64px -26px var(--btn-shadow);
 }
 .lg-thick::before {
@@ -173,7 +200,7 @@ p { text-wrap: pretty; }
 .btn.small { min-height: 36px; padding: 0 16px; font-size: 0.875rem; }
 @media (hover: hover) and (pointer: fine) {
   .btn.red:hover { background: var(--accent-hover); transform: translateY(-1px); }
-  .btn.glass-btn:hover { background-color: rgb(36 36 42 / .72); transform: translateY(-1px); }
+  .btn.glass-btn:hover { background-color: rgb(44 38 38 / .34); transform: translateY(-1px); }
 }
 
 .arrow-link {
@@ -342,7 +369,7 @@ p { text-wrap: pretty; }
   box-shadow: 0 0 8px var(--accent-bright);
 }
 @media (hover: hover) and (pointer: fine) {
-  .hero-ctrl:hover { color: var(--ink); background-color: rgb(38 38 44 / .72); }
+  .hero-ctrl:hover { color: var(--ink); background-color: rgb(44 38 38 / .34); }
 }
 
 .hero-hud {
@@ -581,19 +608,22 @@ p { text-wrap: pretty; }
 .lens {
   position: absolute; left: 0; top: 0; z-index: 4;
   touch-action: none; cursor: grab; will-change: transform;
-  background: linear-gradient(180deg, rgb(255 255 255 / .14), rgb(255 255 255 / .02) 45%, transparent), var(--lens-bg);
-  -webkit-backdrop-filter: blur(1.5px) saturate(165%);
-  backdrop-filter: blur(1.5px) saturate(165%) var(--refract,);
+  background: radial-gradient(120% 90% at 28% 18%, rgb(255 255 255 / .16), rgb(255 255 255 / .02) 45%, transparent 72%), var(--lens-bg);
+  -webkit-backdrop-filter: blur(0.6px) saturate(175%) contrast(1.06) brightness(1.08);
+  backdrop-filter: blur(0.6px) saturate(175%) contrast(1.06) brightness(1.08) var(--refract,);
   box-shadow: 0 26px 56px -18px var(--lens-shadow-a), 0 6px 16px -6px var(--lens-shadow-b);
   transition: scale var(--dur-short) var(--ease-spring);
 }
 .lens::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .20), inset 1.5px 1.5px 0 -0.5px rgb(255 255 255 / .42), inset -1.5px -1.5px 0 -0.5px rgb(255 255 255 / .16);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .26), inset 1.5px 1.5px 0 0 rgb(255 255 255 / .52), inset -1.5px -1.5px 0 0 rgb(255 255 255 / .18);
 }
 .lens.is-held { cursor: grabbing; scale: 1.05; }
-.lens.l-round { width: clamp(78px, 9.5vw, 124px); aspect-ratio: 1; border-radius: 50%; }
-.lens.l-pill { width: clamp(114px, 13vw, 172px); height: clamp(40px, 4.4vw, 56px); border-radius: var(--radius-pill); }
+.lens.l-round { width: clamp(86px, 10vw, 134px); aspect-ratio: 1; border-radius: 50%; }
+.lens.l-pill { width: clamp(124px, 14vw, 186px); height: clamp(42px, 4.6vw, 58px); border-radius: var(--radius-pill); }
+.lens.l-rect { width: clamp(104px, 11.5vw, 152px); aspect-ratio: 3 / 2; border-radius: var(--radius-lg); }
+.hero-lenses { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.hero-lenses .lens { pointer-events: auto; }
 @media (prefers-reduced-transparency: reduce), (max-width: 780px) { .lens { display: none; } }
 
 .edge-sub-dock {
@@ -650,7 +680,7 @@ p { text-wrap: pretty; }
 }
 .curtain-layer { position: absolute; inset: 0; display: grid; align-items: center; }
 .curtain-ledger {
-  background: linear-gradient(135deg, #111115 0%, #09090c 100%);
+  background: linear-gradient(135deg, #131111 0%, #0a0909 100%);
   clip-path: inset(0 calc(100% - var(--split)) 0 0);
 }
 .curtain-network {
@@ -759,10 +789,12 @@ p { text-wrap: pretty; }
   padding-bottom: clamp(88px, 11vh, 136px);
 }
 .emblem-wrap {
-  width: clamp(190px, 24vw, 270px);
-  aspect-ratio: 980 / 1330;
-  cursor: pointer;
+  width: clamp(320px, 38vw, 460px);
+  aspect-ratio: 1 / 1.12;
+  cursor: grab;
+  touch-action: pan-y;
 }
+.emblem-wrap:active { cursor: grabbing; }
 .emblem-wrap canvas { width: 100%; height: 100%; display: block; }
 .closing h2 {
   font: 500 clamp(2.25rem, 4.8vw, 4.1rem) / 1.04 var(--font);
@@ -845,6 +877,23 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
 </style>
 </head>
 <body>
+<!-- Holographic Cleo Loading Screen (Minimalist, No Loading Bar) -->
+<div class="cleo-loader" id="cleo-loader" role="status" aria-label="Loading Cleo network">
+  <div class="loader-core">
+    <div class="loader-stage">
+      <canvas id="loader-canvas" aria-hidden="true"></canvas>
+    </div>
+    <div class="loader-brand">
+      <span class="word" aria-hidden="true"></span>
+    </div>
+    <div class="loader-meta">
+      <span>CLEO NETWORK</span>
+      <span aria-hidden="true">·</span>
+      <span class="num" id="loader-pct">00%</span>
+    </div>
+  </div>
+</div>
+
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- Floating Refractive Liquid Glass Capsule Navigation -->
@@ -885,8 +934,13 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
   <!-- ACT I: Pure-Void Cleo Crimson & Silver 3D Stippled Point-Cloud Hero + Interactive First-Idea Network Controls -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-canvas-layer" id="hero-stage">
-      <canvas id="hero-cloud" role="img" aria-label="Interactive 3D stippled point-cloud network in Cleo Crimson and titanium silver representing Cleo Edge live and five connected systems"></canvas>
+      <canvas id="hero-cloud" role="img" aria-label="Interactive 3D stippled point-cloud network in Cleo Crimson, Orange, Yellow, and Warm Violet representing Cleo Edge live and five connected systems"></canvas>
       <canvas id="hero-overlay" aria-hidden="true"></canvas>
+    </div>
+    <div class="hero-lenses" data-lens-stage="hero" aria-hidden="true">
+      <span class="lens l-round"></span>
+      <span class="lens l-pill"></span>
+      <span class="lens l-rect"></span>
     </div>
     <div class="hero-vignette" aria-hidden="true"></div>
 
@@ -1204,8 +1258,8 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     <canvas class="closing-bg" id="closing-bg" aria-hidden="true"></canvas>
 
     <div class="wrap closing-inner">
-      <div class="emblem-wrap" id="emblem-wrap" title="Hover or click">
-        <canvas id="emblem-cloud" role="img" aria-label="Interactive stippled point-cloud rendering of the Cleo emblem in Cleo Crimson"></canvas>
+      <div class="emblem-wrap" id="emblem-wrap" title="Drag to orbit in 3D or click to pulse">
+        <canvas id="emblem-cloud" role="img" aria-label="Interactive 3D volumetric hologram of the Cleo emblem"></canvas>
       </div>
       <h2 id="closing-title">Cleo begins at your <span class="crimson-word">counter.</span></h2>
       <p>Run Cleo Edge Beta today on Windows, Android, or the web. Your ledger is already shaped for every system taking form around it.</p>
@@ -1305,14 +1359,14 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     };
   }
 
-  /* Curated Cleo Palette: Cleo Crimson -> Warm Orange -> Solar Yellow -> Royal Violet */
+  /* Zero-Blue Cleo Palette: Deep Crimson -> Live Red -> Warm Orange -> Solar Yellow -> Warm Royal Violet */
   const CLEO_RAMP = [
     [218, 18, 22],   // 0.00 Deep Cleo Crimson
-    [255, 59, 48],   // 0.20 Cleo Red (Edge)
+    [255, 59, 48],   // 0.20 Live Cleo Red (Edge)
     [255, 126, 36],  // 0.42 Warm Orange (Reach)
     [255, 206, 68],  // 0.64 Solar Yellow (Flow / Core)
-    [162, 99, 255],  // 0.84 Royal Violet (Mesh)
-    [218, 166, 255]  // 1.00 Luminous Violet Highlight (Spark)
+    [206, 76, 222],  // 0.84 Warm Royal Violet (Mesh - zero blue cast)
+    [240, 148, 236]  // 1.00 Warm Orchid Highlight (Spark - zero blue cast)
   ];
   function sampleCleo(t) {
     const u = clamp(t, 0, 1) * (CLEO_RAMP.length - 1);
@@ -1325,6 +1379,102 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       Math.round(a[2] + (b[2] - a[2]) * f)
     ];
   }
+
+  /* ---------- 0. Holographic Loading Screen (3D Coalescing Stippled Cleo Mark) ---------- */
+  (() => {
+    const loader = $('#cleo-loader');
+    const c = $('#loader-canvas');
+    const fill = $('#loader-fill');
+    const pctEl = $('#loader-pct');
+    if (!loader || !c) return;
+
+    const dismiss = () => {
+      loader.classList.add('is-done');
+      setTimeout(() => { loader.hidden = true; }, 560);
+    };
+    if (reducedMotion.matches) {
+      if (fill) fill.style.width = '100%';
+      if (pctEl) pctEl.textContent = '100%';
+      dismiss();
+      return;
+    }
+
+    const ctx = c.getContext('2d');
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const W = 128, H = 156;
+    c.width = W * dpr; c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // 3D volumetric tri-lobe Cleo emblem coordinates for instant zero-network loader startup
+    const rand = mulberry32(9901);
+    const lobes = [
+      { cx:  0.22, cy: -0.56, r: 0.34 },
+      { cx: -0.34, cy:  0.00, r: 0.36 },
+      { cx:  0.22, cy:  0.56, r: 0.34 }
+    ];
+    const dots = [];
+    for (let i = 0; i < 620; i++) {
+      const L = lobes[i % 3];
+      const u = rand(), v = rand();
+      const th = u * TAU, ph = Math.acos(2 * v - 1);
+      const rad = L.r * (0.62 + rand() * 0.38);
+      const tx = L.cx + Math.sin(ph) * Math.cos(th) * rad;
+      const ty = L.cy + Math.cos(ph) * rad;
+      const tz = Math.sin(ph) * Math.sin(th) * rad * 0.65;
+      const [r, g, b] = sampleCleo((ty + 0.9) / 1.8);
+      dots.push({
+        sx: (rand() - 0.5) * 3.2, sy: (rand() - 0.5) * 3.2, sz: (rand() - 0.5) * 2.4,
+        tx, ty, tz, r, g, b, szDot: rand() < 0.55 ? 1.8 : 1.3
+      });
+    }
+
+    const minDuration = 620;
+    let start = null;
+    let fontsReady = false;
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      if (pctEl) pctEl.textContent = '100%';
+      setTimeout(dismiss, 60);
+    };
+    (document.fonts?.ready || Promise.resolve()).then(() => { fontsReady = true; });
+    setTimeout(() => { fontsReady = true; }, 640);
+    setTimeout(finish, 760);
+
+    function frame(now) {
+      if (done) return;
+      if (start === null) start = now;
+      const elapsed = Math.max(0, now - start);
+      const raw = clamp(elapsed / minDuration, 0, 1);
+      const ease = 1 - Math.pow(1 - raw, 3);
+      const displayPct = Math.min(100, Math.round((fontsReady ? ease : ease * 0.94) * 100));
+      if (fill) fill.style.width = displayPct + '%';
+      if (pctEl) pctEl.textContent = String(displayPct).padStart(2, '0') + '%';
+
+      ctx.clearRect(0, 0, W, H);
+      const rot = (1 - ease) * -0.55 + Math.sin(elapsed * 0.003) * 0.16;
+      const cy = Math.cos(rot), sy = Math.sin(rot);
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        const x0 = lerp(d.sx, d.tx, ease);
+        const y0 = lerp(d.sy, d.ty, ease);
+        const z0 = lerp(d.sz, d.tz, ease);
+        const x1 = x0 * cy - z0 * sy;
+        const z1 = x0 * sy + z0 * cy;
+        const p = 2.6 / (2.6 - z1);
+        const px = W * 0.5 + x1 * 56 * p;
+        const py = H * 0.5 + y0 * 56 * p;
+        const a = clamp((z1 + 1.1) / 1.8, 0.35, 1);
+        ctx.fillStyle = `rgba(${d.r},${d.g},${d.b},${a.toFixed(2)})`;
+        ctx.fillRect(px, py, d.szDot, d.szDot);
+      }
+
+      if (raw >= 1 && fontsReady) { finish(); return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
 
   /* ---------- 1. True SVG Liquid Glass Rim Refraction (Chromium, graceful fallback elsewhere) ---------- */
   const refract = (() => {
@@ -1752,12 +1902,12 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       }
       ctx.putImageData(imgData, 0, 0);
 
-      /* Gossamer internal filaments drawn cleanly behind the particles */
+      /* Gossamer internal filaments drawn cleanly behind the particles (warm neutral, zero blue) */
       const projAnchors = anchors.map((a) => project(a.x, a.y, a.z, cy, sy, cx, sx, cxPos, cyPos, scale));
       ctx.save();
       ctx.globalCompositeOperation = 'destination-over';
       ctx.lineWidth = 0.7;
-      ctx.strokeStyle = 'rgba(218,218,228,0.085)';
+      ctx.strokeStyle = 'rgba(232,224,220,0.085)';
       ctx.beginPath();
       for (const [i, j] of edges) {
         const a = projAnchors[i], b = projAnchors[j];
@@ -1801,13 +1951,13 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
         octx.font = '500 11px SFMono-Regular, Consolas, Menlo, monospace';
         for (const n of traceNodes) {
           const isHot = n.idx === 0 || n.idx === activeLobe;
-          octx.strokeStyle = isHot ? 'rgba(255,59,48,0.92)' : 'rgba(220,220,230,0.68)';
+          octx.strokeStyle = isHot ? 'rgba(255,59,48,0.92)' : 'rgba(232,224,220,0.68)';
           octx.lineWidth = 1.25;
           octx.beginPath();
           octx.arc(n.sx, n.sy, isHot ? 8 : 5.5, 0, TAU);
           octx.stroke();
 
-          octx.fillStyle = isHot ? '#ff3b30' : '#e5e5ea';
+          octx.fillStyle = isHot ? '#ff3b30' : '#f2ece9';
           octx.beginPath();
           octx.arc(n.sx, n.sy, 2.2, 0, TAU);
           octx.fill();
@@ -1818,7 +1968,7 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
           const lyPos = clamp(n.sy - 6, 86, H - 180);
           octx.fillStyle = 'rgba(0,0,0,0.78)';
           octx.fillRect(lxPos - 6, lyPos - 11, tw + 12, 18);
-          octx.fillStyle = isHot ? '#ffffff' : 'rgba(220,220,228,0.88)';
+          octx.fillStyle = isHot ? '#ffffff' : 'rgba(236,228,224,0.88)';
           octx.fillText(label, lxPos, lyPos + 2);
         }
       }
@@ -1875,8 +2025,8 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     const ctx = c.getContext('2d');
     const rand = mulberry32(9103);
     const layers = [
-      { z: -2, label: 'RLS',     col: [126, 98, 188]  },
-      { z: -1, label: 'AUDIT',   col: [168, 108, 255] },
+      { z: -2, label: 'RLS',     col: [176, 68, 184]  },
+      { z: -1, label: 'AUDIT',   col: [216, 92, 224]  },
       { z:  0, label: 'STOCK',   col: [255, 206, 68]  },
       { z:  1, label: 'JOURNAL', col: [255, 126, 36]  },
       { z:  2, label: 'EDGE',    col: [255, 59, 48]   }
@@ -1960,8 +2110,8 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       { id: 'REACH', x: 0.48, y: 0.22, col: [255, 126, 36]  },
       { id: 'FLOW',  x: 0.56, y: 0.54, col: [255, 206, 68]  },
       { id: 'CORE',  x: 0.50, y: 0.82, col: [255, 172, 64]  },
-      { id: 'MESH',  x: 0.82, y: 0.34, col: [162, 99, 255]  },
-      { id: 'SPARK', x: 0.84, y: 0.70, col: [216, 152, 255] }
+      { id: 'MESH',  x: 0.82, y: 0.34, col: [206, 76, 222]  },
+      { id: 'SPARK', x: 0.84, y: 0.70, col: [240, 148, 236] }
     ];
     const links = [[0,1],[0,2],[0,3],[1,4],[2,4],[2,5],[3,5],[4,5]];
     const cloud = [];
@@ -2025,7 +2175,7 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
 
       ctx.font = '500 10px SFMono-Regular, Consolas, Menlo, monospace';
       for (const n of nodes) {
-        ctx.fillStyle = n.id === 'EDGE' ? '#ff5b52' : 'rgba(220,220,228,0.74)';
+        ctx.fillStyle = n.id === 'EDGE' ? '#ff5b52' : 'rgba(234,226,222,0.76)';
         ctx.fillText(n.id, n.x * W - 14, n.y * H + 20);
       }
     }
@@ -2122,8 +2272,8 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
       for (const d of cloudDots) {
         const drift = reducedMotion.matches ? 0 : Math.cos(t * 1.2 + d.ph) * 2;
         ctx.fillStyle = offline
-          ? `rgba(148,140,164,${(d.a * cloudAlpha).toFixed(2)})`
-          : `rgba(176,122,255,${(d.a * cloudAlpha).toFixed(2)})`;
+          ? `rgba(156,144,152,${(d.a * cloudAlpha).toFixed(2)})`
+          : `rgba(214,96,226,${(d.a * cloudAlpha).toFixed(2)})`;
         ctx.fillRect(cx + d.dx * W + drift, cy + d.dy * H, 1.4, 1.4);
       }
 
@@ -2199,7 +2349,7 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     if (!stage || !canvas || !showcase) return;
     const ctx = canvas.getContext('2d');
 
-    const COUNT = 4600;
+    const COUNT = 5600;
     const rand = mulberry32(314159);
 
     function genShape(kind) {
@@ -2208,49 +2358,45 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
         let x = 0, y = 0, z = 0;
         const u = rand(), v = rand();
         if (kind === 'edge_aura') {
-          // Expanded ambient particle field framing the live Cleo Edge UI screen
           const ang = u * TAU, rad = 0.85 + rand() * 0.92;
           x = Math.cos(ang) * rad * 1.48;
           y = Math.sin(ang) * rad * 0.74;
           z = (v - 0.5) * 0.9;
         } else if (kind === 'edge') {
-          // Volumetric 3D Cleo Edge Counter Hologram: tilted POS tablet deck with illuminated tile grid + orbital ring + beacon
-          if (i < COUNT * 0.58) {
-            const pMode = rand();
-            let gx, gy, gz = (rand() - 0.5) * 0.05;
-            if (pMode < 0.34) {
-              // Crisp luminous bezel outline
-              if (rand() < 0.5) { gx = rand() < 0.5 ? -0.94 : 0.94; gy = (v - 0.5) * 1.12; }
-              else { gx = (u - 0.5) * 1.88; gy = rand() < 0.5 ? -0.56 : 0.56; }
-            } else if (pMode < 0.68) {
-              // Internal POS product tiles + right-side order receipt column
-              const col = Math.floor(u * 4);
-              const row = Math.floor(v * 3);
-              gx = -0.78 + col * 0.48 + (rand() - 0.5) * 0.34;
-              gy = -0.36 + row * 0.34 + (rand() - 0.5) * 0.22;
-              gz = 0.04 + (rand() - 0.5) * 0.03;
-            } else {
-              gx = (u - 0.5) * 1.78;
-              gy = (v - 0.5) * 1.02;
-            }
-            const tilt = 0.28;
-            x = gx;
-            y = gy * Math.cos(tilt) - gz * Math.sin(tilt) - 0.08;
-            z = gy * Math.sin(tilt) + gz * Math.cos(tilt);
-          } else if (i < COUNT * 0.80) {
-            // Sweeping orbital transaction ring around the counter
+          // Abstract 3D Concept Hologram for Cleo Edge: Radiating Fibonacci Gyro-Sphere + 3 Tilted Orbital Rings + Pulsing Core
+          const frac = i / COUNT;
+          if (frac < 0.48) {
+            // Golden-angle Fibonacci geodesic sphere shell
+            const idx = i;
+            const n = Math.floor(COUNT * 0.48);
+            const phi = Math.acos(1 - 2 * (idx + 0.5) / n);
+            const theta = Math.PI * (1 + Math.sqrt(5)) * idx;
+            const r = 0.72 + Math.sin(phi * 6) * 0.05 + (rand() - 0.5) * 0.035;
+            x = Math.sin(phi) * Math.cos(theta) * r;
+            y = Math.cos(phi) * r;
+            z = Math.sin(phi) * Math.sin(theta) * r;
+          } else if (frac < 0.84) {
+            // Three intersecting tilted gyroscopic transaction rings
+            const ringIdx = i % 3;
             const ang = u * TAU;
-            const r = 1.12 + (v - 0.5) * 0.12;
-            x = Math.cos(ang) * r;
-            y = Math.sin(ang) * r * 0.30 + 0.16;
-            z = Math.sin(ang) * r * 0.86;
+            const r = (ringIdx === 0 ? 1.04 : (ringIdx === 1 ? 1.14 : 0.94)) + (v - 0.5) * 0.055;
+            const rx0 = Math.cos(ang) * r;
+            const ry0 = (rand() - 0.5) * 0.04;
+            const rz0 = Math.sin(ang) * r;
+            const tiltX = ringIdx === 0 ? 0.42 : (ringIdx === 1 ? -0.68 : 1.08);
+            const tiltZ = ringIdx === 0 ? 0.25 : (ringIdx === 1 ? -0.52 : 0.62);
+            const y1 = ry0 * Math.cos(tiltX) - rz0 * Math.sin(tiltX);
+            const z1 = ry0 * Math.sin(tiltX) + rz0 * Math.cos(tiltX);
+            x = rx0 * Math.cos(tiltZ) - y1 * Math.sin(tiltZ);
+            y = rx0 * Math.sin(tiltZ) + y1 * Math.cos(tiltZ);
+            z = z1;
           } else {
-            // Sculpted Cleo counter pedestal & beacon
+            // Dense glowing inner nucleus
             const ang = u * TAU, p = Math.acos(2 * v - 1);
-            const r = Math.pow(rand(), 0.65) * 0.30;
-            x = Math.sin(p) * Math.cos(ang) * r * 1.25;
-            y = 0.54 + Math.cos(p) * r * 0.48;
-            z = Math.sin(p) * Math.sin(ang) * r * 1.25;
+            const r = Math.pow(rand(), 0.6) * 0.34;
+            x = Math.sin(p) * Math.cos(ang) * r;
+            y = Math.cos(p) * r;
+            z = Math.sin(p) * Math.sin(ang) * r;
           }
         } else if (kind === 'reach') {
           const arm = i % 2 === 0 ? 0 : Math.PI;
@@ -2481,65 +2627,91 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     }
   })();
 
-  /* ---------- 7. Draggable Refractive Liquid Glass Lenses ---------- */
+  /* ---------- 7. Floating, Draggable & Throwable Refractive Liquid Glass Shapes (Hero + Edge UI) ---------- */
   (() => {
-    const stage = $('[data-lens-stage]');
-    if (!stage || matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
-    const lenses = $$('.lens', stage);
-    const homes = [
-      { rx: 0.78, ry: 0.14 },
-      { rx: 0.08, ry: 0.64 }
+    if (matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+    const PLAN_HERO = [
+      { rx: 0.48, ry: 0.20, ax: 24, ay: 16, px: 11.4, py: 8.8, ph: 0.4, strength: 0.85 },
+      { rx: 0.78, ry: 0.26, ax: 18, ay: 22, px: 9.6,  py: 12.6, ph: 2.1, strength: 0.72 },
+      { rx: 0.63, ry: 0.56, ax: 22, ay: 14, px: 12.8, py: 10.2, ph: 4.0, strength: 0.68 }
     ];
-    lenses.forEach((el, idx) => {
-      refract.attach(el, 0.72);
-      const state = { x: 0, y: 0, vx: 0, vy: 0, held: false, moved: false };
-      const placeHome = () => {
-        if (state.moved) return;
-        const b = stage.getBoundingClientRect();
-        if (b.width < 10 || b.height < 10) return;
-        state.x = Math.max(8, b.width * homes[idx].rx);
-        state.y = Math.max(8, (b.height - 60) * homes[idx].ry);
-        el.style.transform = `translate3d(${state.x}px, ${state.y}px, 0)`;
-      };
-      placeHome();
-      new ResizeObserver(placeHome).observe(stage);
+    const PLAN_EDGE = [
+      { rx: 0.78, ry: 0.16, ax: 14, ay: 10, px: 10.5, py: 8.6, ph: 0.6, strength: 0.80 },
+      { rx: 0.12, ry: 0.62, ax: 12, ay: 12, px: 11.8, py: 9.4, ph: 2.4, strength: 0.72 }
+    ];
 
-      let ox = 0, oy = 0, lx = 0, ly = 0;
-      el.addEventListener('pointerdown', (e) => {
-        state.held = true; state.moved = true; el.classList.add('is-held');
-        el.setPointerCapture(e.pointerId);
-        ox = e.clientX - state.x; oy = e.clientY - state.y;
-        lx = e.clientX; ly = e.clientY; state.vx = 0; state.vy = 0;
+    $$('[data-lens-stage]').forEach((stage) => {
+      const isHero = stage.dataset.lensStage === 'hero';
+      const plan = isHero ? PLAN_HERO : PLAN_EDGE;
+      const lenses = $$('.lens', stage);
+      if (!lenses.length) return;
+      const bottomPad = isHero ? 24 : 64;
+      const items = lenses.map((el, i) => {
+        const cfg = plan[i % plan.length];
+        refract.attach(el, cfg.strength);
+        return { el, ...cfg, ox: 0, oy: 0, x: 0, y: 0, vx: 0, vy: 0, held: false };
       });
-      el.addEventListener('pointermove', (e) => {
-        if (!state.held) return;
+      let W = 0, H = 0, inView = true;
+      const measure = () => {
         const b = stage.getBoundingClientRect();
-        const maxX = Math.max(0, b.width - el.offsetWidth);
-        const maxY = Math.max(0, b.height - 64 - el.offsetHeight);
-        state.vx = e.clientX - lx; state.vy = e.clientY - ly;
-        lx = e.clientX; ly = e.clientY;
-        state.x = clamp(e.clientX - ox, 0, maxX);
-        state.y = clamp(e.clientY - oy, 0, maxY);
-        el.style.transform = `translate3d(${state.x}px, ${state.y}px, 0)`;
-      });
-      const release = () => {
-        if (!state.held) return;
-        state.held = false; el.classList.remove('is-held');
-        if (reducedMotion.matches) return;
-        const glide = () => {
-          if (state.held) return;
-          state.vx *= 0.92; state.vy *= 0.92;
-          if (Math.hypot(state.vx, state.vy) < 0.25) return;
-          const b = stage.getBoundingClientRect();
-          state.x = clamp(state.x + state.vx, 0, Math.max(0, b.width - el.offsetWidth));
-          state.y = clamp(state.y + state.vy, 0, Math.max(0, b.height - 64 - el.offsetHeight));
-          el.style.transform = `translate3d(${state.x}px, ${state.y}px, 0)`;
-          requestAnimationFrame(glide);
-        };
-        requestAnimationFrame(glide);
+        W = b.width; H = b.height;
       };
-      el.addEventListener('pointerup', release);
-      el.addEventListener('pointercancel', release);
+      measure();
+      new ResizeObserver(measure).observe(stage);
+      new IntersectionObserver((es) => { inView = es[0].isIntersecting; }).observe(stage);
+
+      items.forEach((s) => {
+        let gx = 0, gy = 0, lx = 0, ly = 0;
+        s.el.addEventListener('pointerdown', (e) => {
+          s.held = true; s.el.classList.add('is-held');
+          s.el.setPointerCapture(e.pointerId);
+          gx = e.clientX - s.x; gy = e.clientY - s.y;
+          lx = e.clientX; ly = e.clientY; s.vx = 0; s.vy = 0;
+        });
+        s.el.addEventListener('pointermove', (e) => {
+          if (!s.held) return;
+          const maxX = Math.max(0, W - s.el.offsetWidth);
+          const maxY = Math.max(0, H - bottomPad - s.el.offsetHeight);
+          s.vx = e.clientX - lx; s.vy = e.clientY - ly;
+          lx = e.clientX; ly = e.clientY;
+          const nx = clamp(e.clientX - gx, 0, maxX);
+          const ny = clamp(e.clientY - gy, 0, maxY);
+          s.ox += nx - s.x; s.oy += ny - s.y;
+          s.x = nx; s.y = ny;
+          s.el.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0)`;
+        });
+        const release = () => {
+          if (!s.held) return;
+          s.held = false; s.el.classList.remove('is-held');
+        };
+        s.el.addEventListener('pointerup', release);
+        s.el.addEventListener('pointercancel', release);
+      });
+
+      function tick(now) {
+        if (inView && W > 20 && H > 20) {
+          const t = now * 0.001;
+          const rm = reducedMotion.matches;
+          for (const s of items) {
+            if (s.held) continue;
+            if (!rm && (Math.abs(s.vx) > 0.12 || Math.abs(s.vy) > 0.12)) {
+              s.vx *= 0.92; s.vy *= 0.92;
+              s.ox += s.vx; s.oy += s.vy;
+            }
+            const lw = s.el.offsetWidth, lh = s.el.offsetHeight;
+            const dx = rm ? 0 : Math.sin(t * (TAU / s.px) + s.ph) * s.ax;
+            const dy = rm ? 0 : Math.sin(t * (TAU / s.py) + s.ph * 1.7) * s.ay;
+            const maxX = Math.max(0, W - lw);
+            const maxY = Math.max(0, H - bottomPad - lh);
+            s.x = clamp(s.rx * W - lw * 0.5 + dx + s.ox, 0, maxX);
+            s.y = clamp(s.ry * H - lh * 0.5 + dy + s.oy, 0, maxY);
+            s.el.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0)`;
+          }
+        }
+        if (!reducedMotion.matches) requestAnimationFrame(tick);
+      }
+      tick(performance.now());
+      if (!reducedMotion.matches) requestAnimationFrame(tick);
     });
   })();
 
@@ -2625,8 +2797,8 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     let W = 0, H = 0, inView = false;
     let pointerX = -999, pointerY = -999;
 
-    // Drifting luminous Crimson, Orange, Yellow, and Violet signal pulses gliding across the architectural grid
-    const PULSE_COLS = ['255,59,48', '255,126,36', '255,206,68', '162,99,255'];
+    // Drifting luminous Crimson, Orange, Yellow, and Warm Violet signal pulses (zero blue)
+    const PULSE_COLS = ['255,59,48', '255,126,36', '255,206,68', '206,76,222'];
     const pulses = Array.from({ length: 16 }, (_, i) => ({
       horiz: i % 2 === 0,
       lane: rand(),
@@ -2731,101 +2903,164 @@ dialog::backdrop { background: var(--dialog-scrim); -webkit-backdrop-filter: blu
     draw(0); if (!reducedMotion.matches) requestAnimationFrame(loop);
   })();
 
-  /* ---------- 11. ACT VI: Interactive Stippled Point-Cloud Cleo Emblem (Pure Cleo Crimson) ---------- */
+  /* ---------- 11. ACT VI: Big Smooth Round Edgeless 3D Metaball Cleo Emblem Hologram (No Ring) ---------- */
   (() => {
     const wrap = $('#emblem-wrap'), c = $('#emblem-cloud');
     if (!wrap || !c) return;
     const ctx = c.getContext('2d');
     const rand = mulberry32(202612);
-    let W = 0, H = 0, dpr = 1, inView = false;
-    let dots = [];
-    let pointerX = -999, pointerY = -999, rippleAt = 0;
+    let W = 0, H = 0, inView = false, eImg = null;
+    let rotY = -0.28, rotX = 0.12, velY = 0.0044, velX = 0;
+    let dragging = false, lx = 0, ly = 0, rippleAt = -9999;
 
-    const img = new Image();
-    img.src = 'assets/brand/cleo-emblem.svg';
-
-    function sampleEmblem() {
-      const r = wrap.getBoundingClientRect();
-      dpr = Math.min(devicePixelRatio || 1, 2);
-      W = Math.max(160, Math.round(r.width));
-      H = Math.max(210, Math.round(r.height));
-      c.width = W * dpr; c.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!img.complete || !img.naturalWidth) return;
-
-      const off = document.createElement('canvas');
-      off.width = W; off.height = H;
-      const octx = off.getContext('2d');
-      const pad = Math.round(W * 0.12);
-      octx.drawImage(img, pad, pad, W - pad * 2, H - pad * 2);
-      const data = octx.getImageData(0, 0, W, H).data;
-
-      const next = [];
-      const step = Math.max(2, Math.round(W / 86));
-      for (let y = 0; y < H; y += step) {
-        for (let x = 0; x < W; x += step) {
-          const alpha = data[(y * W + x) * 4 + 3];
-          if (alpha > 48) {
-            const jx = (rand() - 0.5) * step * 0.85;
-            const jy = (rand() - 0.5) * step * 0.85;
-            const t = clamp((x / W) * 0.45 + (y / H) * 0.55, 0, 1);
-            const [cr, cg, cb] = sampleCleo(lerp(0.02, 0.36, t));
-            next.push({
-              bx: x + jx, by: y + jy, x: x + jx, y: y + jy,
-              r: cr, g: cg, b: cb,
-              sz: rand() < 0.65 ? 1.65 : 2.25,
-              a: clamp((0.66 + rand() * 0.34) * (alpha / 255), 0.38, 1),
-              ph: rand() * TAU
-            });
-          }
-        }
+    /* Smooth analytic 3D metaball field sculpting the exact iconic 3-lobe Cleo emblem
+       with distinct deep right notch, organic waisted necks, and 100% round edgeless curvature */
+    const BLOBS = [
+      { x:  0.34, y: -0.60, z: 0, s: 0.105 }, // Top-right orb
+      { x: -0.38, y:  0.00, z: 0, s: 0.116 }, // Center-left orb
+      { x:  0.34, y:  0.60, z: 0, s: 0.105 }, // Bottom-right orb
+      { x: -0.02, y: -0.31, z: 0, s: 0.024 }, // Sculpted upper bridge
+      { x: -0.02, y:  0.31, z: 0, s: 0.024 }  // Sculpted lower bridge
+    ];
+    const ISO = 1.38;
+    const fieldVal = (x, y, z) => {
+      let sum = 0;
+      for (let i = 0; i < BLOBS.length; i++) {
+        const b = BLOBS[i];
+        const dx = x - b.x, dy = y - b.y, dz = z - b.z;
+        sum += b.s / (dx * dx + dy * dy + dz * dz + 0.010);
       }
-      dots = next;
+      return sum;
+    };
+
+    const pts = [];
+    const TARGET_PTS = 7200;
+    let attempts = 0;
+    while (pts.length < TARGET_PTS && attempts < 28000) {
+      attempts++;
+      const seed = BLOBS[pts.length % 3 === 0 ? (pts.length % 5) : (pts.length % 3)];
+      const u = rand(), v = rand();
+      const th = u * TAU, ph = Math.acos(2 * v - 1);
+      const dx = Math.sin(ph) * Math.cos(th);
+      const dy = Math.cos(ph);
+      const dz = Math.sin(ph) * Math.sin(th);
+      let lo = 0.05, hi = 0.85;
+      if (fieldVal(seed.x + dx * hi, seed.y + dy * hi, seed.z + dz * hi) >= ISO) continue;
+      if (fieldVal(seed.x + dx * lo, seed.y + dy * lo, seed.z + dz * lo) < ISO) continue;
+      for (let step = 0; step < 12; step++) {
+        const mid = (lo + hi) * 0.5;
+        if (fieldVal(seed.x + dx * mid, seed.y + dy * mid, seed.z + dz * mid) >= ISO) lo = mid;
+        else hi = mid;
+      }
+      const px = seed.x + dx * lo;
+      const py = seed.y + dy * lo;
+      const pz = seed.z + dz * lo;
+      const tone = clamp((py + 0.92) * 0.46 + (px + 0.55) * 0.14 + (rand() - 0.5) * 0.08, 0, 0.94);
+      const [r, g, b] = sampleCleo(tone);
+      pts.push({ x: px, y: py, z: pz, r, g, b, big: rand() < 0.52, ph: rand() * TAU });
     }
 
-    img.addEventListener('load', () => { sampleEmblem(); draw(performance.now()); });
-    new ResizeObserver(() => { sampleEmblem(); if (dots.length) draw(performance.now()); }).observe(wrap);
+    function resize() {
+      const r = wrap.getBoundingClientRect();
+      W = Math.max(260, Math.round(r.width));
+      H = Math.max(280, Math.round(r.height));
+      c.width = W; c.height = H;
+      eImg = ctx.createImageData(W, H);
+    }
+    resize();
+    new ResizeObserver(resize).observe(wrap);
     new IntersectionObserver((es) => { inView = es[0].isIntersecting; }).observe(wrap);
 
-    wrap.addEventListener('pointermove', (e) => {
-      const r = wrap.getBoundingClientRect();
-      pointerX = e.clientX - r.left; pointerY = e.clientY - r.top;
+    wrap.addEventListener('pointerdown', (e) => {
+      dragging = true; lx = e.clientX; ly = e.clientY;
+      rippleAt = performance.now();
+      wrap.setPointerCapture(e.pointerId);
     });
-    wrap.addEventListener('pointerleave', () => { pointerX = -999; pointerY = -999; });
-    wrap.addEventListener('pointerdown', () => { rippleAt = performance.now(); });
+    wrap.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lx, dy = e.clientY - ly;
+      lx = e.clientX; ly = e.clientY;
+      rotY += dx * 0.0085;
+      rotX = clamp(rotX + dy * 0.0065, -0.85, 0.85);
+      velY = dx * 0.00055;
+      velX = dy * 0.00035;
+    });
+    const endD = () => { dragging = false; };
+    wrap.addEventListener('pointerup', endD);
+    wrap.addEventListener('pointercancel', endD);
 
     function draw(now) {
-      if (!dots.length) return;
+      if (!eImg || !pts.length) return;
       const t = now * 0.001;
-      const rip = clamp((now - rippleAt) / 900, 0, 1);
-      const ripR = rip * Math.max(W, H) * 0.75;
-      const ripActive = rippleAt > 0 && rip < 1;
-
-      ctx.clearRect(0, 0, W, H);
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
-        let tx = d.bx, ty = d.by;
-        const dx = d.bx - pointerX, dy = d.by - pointerY;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 54 && dist > 0.1) {
-          const push = (1 - dist / 54) * 16;
-          tx += (dx / dist) * push;
-          ty += (dy / dist) * push;
-        }
-        if (ripActive) {
-          const cdx = d.bx - W * 0.5, cdy = d.by - H * 0.5;
-          const cd = Math.hypot(cdx, cdy) || 1;
-          const band = Math.exp(-Math.pow((cd - ripR) / 22, 2));
-          tx += (cdx / cd) * band * 14 * (1 - rip);
-          ty += (cdy / cd) * band * 14 * (1 - rip);
-        }
-        d.x = lerp(d.x, tx, reducedMotion.matches ? 1 : 0.18);
-        d.y = lerp(d.y, ty, reducedMotion.matches ? 1 : 0.18);
-        const shimmer = reducedMotion.matches ? 1 : 0.8 + 0.2 * Math.sin(t * 1.8 + d.ph);
-        ctx.fillStyle = `rgba(${d.r},${d.g},${d.b},${(d.a * shimmer).toFixed(3)})`;
-        ctx.fillRect(d.x, d.y, d.sz, d.sz);
+      const rm = reducedMotion.matches;
+      if (!dragging && !rm) {
+        rotY += velY;
+        rotX = clamp(rotX + velX, -0.85, 0.85);
+        velY = lerp(velY, 0.0044, 0.03);
+        velX *= 0.94;
       }
+
+      const data = eImg.data;
+      data.fill(0);
+      const cy = Math.cos(rotY), sy = Math.sin(rotY);
+      const cx = Math.cos(rotX), sx = Math.sin(rotX);
+      const scale = Math.min(W, H) * 0.43;
+      const cx0 = W * 0.5, cy0 = H * 0.5;
+
+      const scanY = Math.sin(t * 1.15) * 1.1;
+      const ripElapsed = (now - rippleAt) * 0.001;
+      const ripActive = ripElapsed >= 0 && ripElapsed < 1.2;
+
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        let x0 = p.x, y0 = p.y, z0 = p.z;
+        if (ripActive) {
+          const d = Math.hypot(x0, y0, z0);
+          const wave = Math.exp(-Math.pow((d - ripElapsed * 1.6) / 0.22, 2)) * (1 - ripElapsed / 1.2);
+          x0 *= 1 + wave * 0.16;
+          y0 *= 1 + wave * 0.16;
+          z0 *= 1 + wave * 0.22;
+        }
+
+        const x1 = x0 * cy - z0 * sy;
+        const z1 = x0 * sy + z0 * cy;
+        const y2 = y0 * cx - z1 * sx;
+        const z2 = y0 * sx + z1 * cx;
+        const persp = 3.2 / (3.2 - z2);
+        const ix = (cx0 + x1 * scale * persp) | 0;
+        const iy = (cy0 + y2 * scale * persp) | 0;
+        if (ix < 1 || ix >= W - 2 || iy < 1 || iy >= H - 2) continue;
+
+        const scanBoost = rm ? 0 : Math.exp(-Math.pow((y0 - scanY) / 0.20, 2)) * 0.42;
+        const depth = clamp((z2 + 1.05) / 1.65, 0.36, 1);
+        const lum = clamp(depth * 1.08 + scanBoost, 0.28, 1);
+        const rr = (lerp(p.r, 255, scanBoost * 0.55) * lum) | 0;
+        const gg = (lerp(p.g, 224, scanBoost * 0.45) * lum) | 0;
+        const bb = (lerp(p.b, 185, scanBoost * 0.35) * lum) | 0;
+
+        const k = (iy * W + ix) * 4;
+        data[k] = data[k] + rr > 255 ? 255 : data[k] + rr;
+        data[k + 1] = data[k + 1] + gg > 255 ? 255 : data[k + 1] + gg;
+        data[k + 2] = data[k + 2] + bb > 255 ? 255 : data[k + 2] + bb;
+        data[k + 3] = 255;
+
+        if (p.big) {
+          const k1 = k + 4, k2 = k + W * 4;
+          const hr = (rr * 0.78) | 0, hg = (gg * 0.78) | 0, hb = (bb * 0.78) | 0;
+          data[k1] = data[k1] + rr > 255 ? 255 : data[k1] + rr;
+          data[k1 + 1] = data[k1 + 1] + gg > 255 ? 255 : data[k1 + 1] + gg;
+          data[k1 + 2] = data[k1 + 2] + bb > 255 ? 255 : data[k1 + 2] + bb;
+          data[k1 + 3] = 255;
+          data[k2] = data[k2] + hr > 255 ? 255 : data[k2] + hr;
+          data[k2 + 1] = data[k2 + 1] + hg > 255 ? 255 : data[k2 + 1] + hg;
+          data[k2 + 2] = data[k2 + 2] + hb > 255 ? 255 : data[k2 + 2] + hb;
+          data[k2 + 3] = 255;
+        }
+      }
+      ctx.putImageData(eImg, 0, 0);
     }
+
+    draw(performance.now());
     const loop = (now) => { if (inView) draw(now); if (!reducedMotion.matches) requestAnimationFrame(loop); };
     if (!reducedMotion.matches) requestAnimationFrame(loop);
   })();
